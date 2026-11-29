@@ -2526,7 +2526,9 @@ export default function CRAccountancy() {
         }
       `}</style>
       <NavBar />
-      <div ref={contentRef} style={{ opacity: fadeIn ? 1 : 0, transform: fadeIn ? "translateY(0)" : "translateY(12px)", transition: "opacity 0.5s ease, transform 0.5s ease" }}>
+      {/* transform must end as "none": any transform here would stop position:fixed bars inside a page
+          (the construction page's bottom bar on phones) from sticking to the screen */}
+      <div ref={contentRef} style={{ opacity: fadeIn ? 1 : 0, transform: fadeIn ? "none" : "translateY(12px)", transition: "opacity 0.5s ease, transform 0.5s ease" }}>
         {currentPage}
       </div>
       <Footer />
