@@ -13,7 +13,7 @@ const CONFIG = {
   phone: "213-325-9800",
   email: "info.dkcpa@gmail.com",
   kakaoUrl: "", // 카카오 채널 주소. 비워두면 버튼이 표시되지 않습니다.
-  photo: "",    // 프로필 사진 URL. 비워두면 이니셜이 표시됩니다.
+  photo: "/danny-kim.jpg", // 프로필 사진 URL. 비워두면 이니셜이 표시됩니다.
   brand: "DK CPA Consulting",
   site: "dkcpala.com",
 };

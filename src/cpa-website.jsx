@@ -9,9 +9,8 @@ import SCorpCalculator from "./components/SCorpCalculator";
 import ClientInfoPage from "./components/ClientInfoPage";
 import CaseStudies, { HAS_PUBLISHED_CASES } from "./components/CaseStudies";
 
-// About page photo. Put the file in public/ (e.g. public/danny-kim.jpg) and write "/danny-kim.jpg" here.
-// Left empty, the DK monogram is shown.
-const FOUNDER_PHOTO = "";
+// About page photo (public/danny-kim.jpg). Left empty, the DK monogram is shown.
+const FOUNDER_PHOTO = "/danny-kim.jpg";
 
 const translations = {
   en: {
@@ -1562,6 +1561,7 @@ export default function CRAccountancy() {
       <section className="hero2" data-ko={lang === "ko" ? "1" : "0"}>
         <div className="hero2-glow" aria-hidden="true" />
         <div className="hero2-rings" aria-hidden="true"><span /><span /><span /></div>
+        <img className="hero2-sky" src="/hero-skyline.svg" alt="" aria-hidden="true" />
         <div className="hero2-in">
           <div className="hero2-who">{lang === "ko" ? "Danny Kim, CPA · LA 코리아타운" : "Danny Kim, CPA · Koreatown, Los Angeles"}</div>
           <h1 className="hero2-h1">
@@ -1596,6 +1596,26 @@ export default function CRAccountancy() {
               <><span className="hero2-star">★</span>{lang === "ko" ? "Google 리뷰 읽어 보기" : "Read Google reviews"}</>
             )}
           </button>
+        </div>
+        {/* What a client receives each month. Illustrative numbers, labelled as an example;
+            hidden from screen readers and search snippets so nobody reads them as real results. */}
+        <div className="hero2-sample" aria-hidden="true" data-nosnippet="">
+          <div className="hs-card">
+            <div className="hs-h"><b>{lang === "ko" ? "월간 보고서" : "Monthly report"}</b><span>{lang === "ko" ? "예시" : "Sample"}</span></div>
+            <div className="hs-kpi">
+              <div><small>{lang === "ko" ? "매출" : "Revenue"}</small><strong>$128,400</strong></div>
+              <div><small>{lang === "ko" ? "비용" : "Expenses"}</small><strong>$97,150</strong></div>
+              <div className="g"><small>{lang === "ko" ? "남는 돈" : "Left over"}</small><strong>$31,250</strong></div>
+            </div>
+            <div className="hs-bars">{[52, 61, 48, 70, 66, 84].map((h, k) => <i key={k} style={{ height: `${h}%` }} />)}</div>
+            <ul className="hs-list">
+              <li><span className="ok">✓</span>{lang === "ko" ? "판매세 신고 (CDTFA) · 완료" : "Sales tax (CDTFA) · Filed"}</li>
+              <li><span className="ok">✓</span>{lang === "ko" ? "급여세 941 · DE 9 · 완료" : "Payroll tax 941 · DE 9 · Filed"}</li>
+              <li><span className="due">→</span>{lang === "ko" ? "다음 기한: 1월 31일 W-2 · 1099" : "Next due: Jan 31, W-2s and 1099s"}</li>
+            </ul>
+            <div className="hs-note">{lang === "ko" ? "화면의 숫자는 예시입니다." : "Figures shown are an example."}</div>
+          </div>
+          <div className="hs-chip"><b>✉</b> {lang === "ko" ? "이메일 문의 무료" : "Email questions are free"}</div>
         </div>
       </section>
 
@@ -1739,6 +1759,7 @@ export default function CRAccountancy() {
 
       {/* CTA */}
       <section className="cta-final" data-ko={lang === "ko" ? "1" : "0"}>
+        <img className="cta-final-bg" src="/la-skyline-bw.jpg" alt="" aria-hidden="true" loading="lazy" width="1600" height="895" />
         <div className="hero2-glow" aria-hidden="true" />
         <div className="cta-final-in">
           <h2 className="cta-final-h">{lang === "en" ? "Let's start with your numbers." : "숫자부터 같이 보시죠."}</h2>
@@ -1764,8 +1785,9 @@ export default function CRAccountancy() {
     const spotlight = t.industrySpotlight;
     const ko = lang === "ko";
     const cols = [
-      { key: "construction", icon: "hardhat", go: "industries/construction", link: ko ? "건설업 전문 서비스 보기 →" : "Construction services →" },
-      { key: "bbq", icon: "utensils", go: "industries/korean-bbq-franchise", link: ko ? "한식 BBQ·프랜차이즈 서비스 보기 →" : "Korean BBQ & franchise services →" },
+      // Photos: Unsplash License (free, no credit required), turned black and white and softened
+      { key: "construction", icon: "hardhat", img: "/construction-bw.jpg", go: "industries/construction", link: ko ? "건설업 전문 서비스 보기 →" : "Construction services →" },
+      { key: "bbq", icon: "utensils", img: "/bbq-bw.jpg", go: "industries/korean-bbq-franchise", link: ko ? "한식 BBQ·프랜차이즈 서비스 보기 →" : "Korean BBQ & franchise services →" },
     ];
     return (
       <section className="ind2" data-ko={ko ? "1" : "0"}>
@@ -1777,6 +1799,7 @@ export default function CRAccountancy() {
               const d = spotlight[c.key];
               return (
                 <div key={c.key} className="ind2-col">
+                  <div className="ind2-img"><img src={c.img} alt="" aria-hidden="true" loading="lazy" width="1000" height="618" /></div>
                   <div className="ind2-top">
                     <LineIcon name={c.icon} size={30} color={colors.gold} stroke={1.5} />
                     <h3 className="ind2-title">{d.title}</h3>
@@ -1989,7 +2012,7 @@ export default function CRAccountancy() {
         <div className="stack-mobile" style={{ display: "grid", gridTemplateColumns: "1fr 1.5fr", gap: 60, alignItems: "start" }}>
           <div className="about-card" style={{ background: colors.cream, padding: "40px 36px 36px", borderRadius: 4, textAlign: "center", position: "sticky", top: 108 }}>
             {FOUNDER_PHOTO
-              ? <img src={FOUNDER_PHOTO} alt="Danny Kim, CPA" width="120" height="120" style={{ width: 120, height: 120, borderRadius: "50%", objectFit: "cover", display: "block", margin: "0 auto 24px" }} />
+              ? <img src={FOUNDER_PHOTO} alt="Danny Kim, CPA" width="140" height="140" style={{ width: 140, height: 140, borderRadius: "50%", objectFit: "cover", display: "block", margin: "0 auto 24px", border: "3px solid #fff", boxShadow: `0 0 0 1px ${colors.lightGold}88, 0 10px 30px rgba(26,35,50,.15)` }} />
               : <div style={{ width: 120, height: 120, borderRadius: "50%", background: `linear-gradient(135deg, ${colors.gold}, ${colors.lightGold})`, margin: "0 auto 24px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 40, fontFamily: fonts.display, color: colors.darkNavy, fontWeight: 700 }}>DK</div>}
             <h3 style={{ fontFamily: fonts.display, fontSize: 24, color: colors.navy, marginBottom: 8 }}>Danny Kim</h3>
             <div style={{ fontSize: 13, color: colors.gold, letterSpacing: 2, textTransform: "uppercase", marginBottom: 16 }}>CPA</div>
@@ -2261,6 +2284,30 @@ export default function CRAccountancy() {
         .hero2-rings span:nth-child(2) { inset: 90px; border-color: ${colors.gold}22; }
         .hero2-rings span:nth-child(3) { inset: 180px; border-color: ${colors.gold}18; }
         .hero2-in { position: relative; z-index: 1; width: 100%; max-width: 1200px; margin: 0 auto; }
+        .hero2 { padding-bottom: 200px; }
+        .hero2-rings { opacity: .45; }
+        .hero2-sky { position: absolute; left: 0; bottom: 0; width: 100%; height: 190px; object-fit: cover; object-position: center bottom; opacity: .42; pointer-events: none; z-index: 0; }
+        .hero2-sample { display: none; }
+        @media (min-width: 1200px) {
+          .hero2-in { padding-right: min(420px, 31vw); }
+          .hero2-sample { display: block; position: absolute; z-index: 2; top: 50%; transform: translateY(-50%); margin-top: -40px;
+            right: max(40px, calc((100vw - 1200px) / 2 + 10px)); width: 360px; font-family: ${fonts.sans}; }
+        }
+        .hs-card { background: #FBF8F3; color: ${colors.navy}; border-radius: 18px; padding: 24px 24px 18px; box-shadow: 0 40px 90px rgba(0,0,0,.45); border: 1px solid ${colors.lightGold}55; }
+        .hs-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+        .hs-h b { font-size: 15px; } .hs-h span { font-size: 11px; letter-spacing: 1.5px; color: ${colors.gold}; font-weight: 700; text-transform: uppercase; }
+        .hs-kpi { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+        .hs-kpi div { background: #fff; border: 1px solid #ECE6DC; border-radius: 10px; padding: 10px; }
+        .hs-kpi small { display: block; font-size: 11px; color: ${colors.gray}; margin-bottom: 4px; } .hs-kpi strong { font-size: 16px; }
+        .hs-kpi .g strong { color: #8C6D3F; }
+        .hs-bars { display: flex; align-items: flex-end; gap: 8px; height: 70px; padding: 0 4px 8px; border-bottom: 1px solid #ECE6DC; margin-bottom: 12px; }
+        .hs-bars i { flex: 1; background: #D9CBB4; border-radius: 4px 4px 0 0; } .hs-bars i:last-child { background: ${colors.gold}; }
+        .hs-list { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+        .hs-list li { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px dashed #ECE6DC; } .hs-list li:last-child { border: 0; }
+        .hs-list .ok { color: #1F7A4D; font-weight: 800; } .hs-list .due { color: ${colors.gold}; font-weight: 800; }
+        .hs-note { font-size: 10.5px; color: #9CA3AF; margin-top: 8px; }
+        .hs-chip { position: absolute; left: -46px; bottom: -22px; background: ${colors.navy}; color: #fff; border: 1px solid ${colors.lightGold}88; border-radius: 999px; padding: 10px 16px; font-size: 13px; font-weight: 600; box-shadow: 0 14px 30px rgba(0,0,0,.35); }
+        .hs-chip b { color: ${colors.lightGold}; }
         .hero2-who { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 1.5px;
           color: ${colors.lightGold}; margin-bottom: 28px; }
         .hero2-who::before { content: ""; width: 32px; height: 1px; background: ${colors.lightGold}; }
@@ -2298,6 +2345,10 @@ export default function CRAccountancy() {
         .ind2[data-ko="1"] .svc2-h2 { font-family: ${fonts.sans}; font-weight: 700; letter-spacing: -0.5px; }
         .ind2-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 6vw, 88px); }
         .ind2-col { border-top: 1.5px solid ${colors.navy}; padding-top: 26px; display: flex; flex-direction: column; }
+        .ind2-img { position: relative; height: 190px; margin-bottom: 22px; border-radius: 12px; overflow: hidden; background: ${colors.navy}; }
+        .ind2-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .ind2-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, ${colors.navy}0d, ${colors.navy}59); }
+        .cta-final-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; opacity: .24; pointer-events: none; z-index: 0; }
         .ind2-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
         .ind2-title { font-family: ${fonts.sans}; font-size: 22px; font-weight: 700; color: ${colors.navy}; letter-spacing: -0.3px; line-height: 1.3; margin: 0; }
         .ind2-desc { font-size: 15.5px; color: #4B5563; line-height: 1.75; margin: 0 0 20px; }
@@ -2485,6 +2536,7 @@ export default function CRAccountancy() {
           .nav-inner { padding: 0 16px !important; }
           .brand { --s: 0.8; margin-right: 12px; }
           .ind2-cols { grid-template-columns: 1fr; gap: 44px; }
+          .ind2-img { height: 160px; }
           .fin2-row { grid-template-columns: 34px 1fr; }
           .fin2-d { grid-column: 2; }
           .fy2-head { flex-direction: column; align-items: flex-start; }
@@ -2497,7 +2549,8 @@ export default function CRAccountancy() {
           .svc2-head { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 32px; }
           .svc2-cols { grid-template-columns: 1fr; gap: 40px; }
           .svc2-row { font-size: 16px; padding: 16px 2px; }
-          .hero2 { min-height: auto; padding: 120px 16px 64px; }
+          .hero2 { min-height: auto; padding: 120px 16px 150px; }
+          .hero2-sky { height: 120px; }
           .hero2-rings { width: 420px; height: 420px; right: -220px; top: 30%; opacity: .6; }
           .hero2-who { font-size: 12px; margin-bottom: 22px; }
           .hero2-sub { margin-bottom: 32px; }
