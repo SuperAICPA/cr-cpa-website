@@ -1,20 +1,42 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "build",
   "rewrites": [
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    {
+      "source": "/:page(services|about|resources|contact|construction|client-info|s-corp-calculator|bookkeeping-payroll|restaurant-tax|irs-ftb-letter|svc_1|svc_2|svc_3|svc_4|svc_5|svc_6|svc_7|svc_8|svc_10|svc_11|svc_12|svc_13|svc_14)",
+      "destination": "/:page/index.html"
+    },
+    {
+      "source": "/:page(services|about|resources|contact|construction|client-info|s-corp-calculator|bookkeeping-payroll|restaurant-tax|irs-ftb-letter|svc_1|svc_2|svc_3|svc_4|svc_5|svc_6|svc_7|svc_8|svc_10|svc_11|svc_12|svc_13|svc_14)/",
+      "destination": "/:page/index.html"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {
       "source": "/static/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     }
   ]

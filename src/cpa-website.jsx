@@ -1217,7 +1217,9 @@ function ServiceDetailPage({ service, lang, colors, fonts, navigate }) {
 // ============================================================
 const ROUTES = ["home", "services", "about", "resources", "contact", "construction", "client-info", "s-corp-calculator", ...Object.keys(LANDINGS)];
 function pathToPage() {
-  const p = window.location.pathname.replace(/^\/|\/$/g, "");
+  // At build time (scripts/prerender.mjs) there is no window: the page path comes from the build script.
+  const raw = typeof window !== "undefined" ? window.location.pathname : ((typeof global !== "undefined" && global.__PRERENDER_PATH__) || "/");
+  const p = raw.replace(/^\/|\/$/g, "");
   if (ROUTES.includes(p) || /^svc_\d+$/.test(p)) return p;
   return "home";
 }
@@ -1226,6 +1228,41 @@ const DEFAULT_HEAD = {
   title: typeof document !== "undefined" ? document.title : "",
   desc: typeof document !== "undefined" ? (document.querySelector('meta[name="description"]') || {}).content || "" : "",
 };
+
+// Every page that gets its own HTML file at build time
+export const PRERENDER_ROUTES = () => [
+  ...ROUTES.filter(r => r !== "home"),
+  ...serviceDetails.map(s => s.id),
+];
+
+// Per-page title, description and canonical address. title/desc are null when the page
+// keeps the ones written in public/index.html.
+export function pageHead(page, lang) {
+  const ko = lang === "ko";
+  const brand = "Danny Kim, CPA";
+  const svcItem = serviceDetails.find(s => s.id === page);
+  const landing = LANDINGS[page];
+  const titles = {
+    services: ko ? "서비스 안내" : "Services",
+    about: ko ? "사무실 소개" : "About",
+    contact: ko ? "문의하기" : "Contact",
+    resources: ko ? "자료실" : "Resources",
+    construction: ko ? "건설업 회계·현장별 원가 관리" : "Construction Accounting & Job Costing in LA",
+    "client-info": ko ? "고객 안내" : "Client Info",
+    "s-corp-calculator": ko ? "S corp 계산기 (캘리포니아)" : "S Corp Tax Calculator for California",
+  };
+  const descs = {
+    "client-info": ko ? "처음 맡기실 때의 순서, 서류와 결제 안내, 2027년 세금 마감일, 자주 묻는 질문." : "How to get started, sending documents, paying your fee, 2027 tax deadlines and common questions.",
+    "s-corp-calculator": ko ? "개인 사업자·1인 LLC의 자영업세와 S corp 급여세·캘리포니아 세금을 비교하는 계산기." : "Compare self-employment tax with S corp payroll and California taxes. A quick estimate for California business owners.",
+  };
+  let title = null;
+  let desc = null;
+  if (landing) { title = ko ? landing.seo.title.ko : landing.seo.title.en; desc = ko ? landing.seo.desc.ko : landing.seo.desc.en; }
+  else if (svcItem) title = `${ko ? svcItem.title.ko : svcItem.title.en} | ${brand}`;
+  else if (titles[page]) { title = `${titles[page]} | ${brand}`; if (descs[page]) desc = descs[page]; }
+  const url = "https://dkcpala.com" + (page === "home" ? "" : `/${page}`);
+  return { title, desc, url };
+}
 
 export default function CRAccountancy() {
   // ?lang=ko opens the Korean version (used for Korean-language ads and KakaoTalk links)
@@ -1242,11 +1279,16 @@ export default function CRAccountancy() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [industryOpen, setIndustryOpen] = useState(null); // About: industry card that is open
   const [scrolled, setScrolled] = useState(false);
-  const [fadeIn, setFadeIn] = useState(false);
+  // A page built ahead of time (scripts/prerender.mjs) is already on screen: don't fade it in again
+  const skipFirstFade = useRef(typeof window !== "undefined" && !!window.__DK_PRERENDERED__);
+  const [fadeIn, setFadeIn] = useState(() => typeof window === "undefined" || !!window.__DK_PRERENDERED__);
   const t = translations[lang];
   const contentRef = useRef(null);
 
-  useEffect(() => { setFadeIn(false); const timer = setTimeout(() => setFadeIn(true), 50); return () => clearTimeout(timer); }, [page]);
+  useEffect(() => {
+    if (skipFirstFade.current) { skipFirstFade.current = false; return; }
+    setFadeIn(false); const timer = setTimeout(() => setFadeIn(true), 50); return () => clearTimeout(timer);
+  }, [page]);
   useEffect(() => { const handleScroll = () => setScrolled(window.scrollY > 50); window.addEventListener("scroll", handleScroll); return () => window.removeEventListener("scroll", handleScroll); }, []);
 
   const navigate = (p) => {
@@ -1267,32 +1309,13 @@ export default function CRAccountancy() {
 
   // Per-page title, description and canonical address for search engines
   useEffect(() => {
-    const ko = lang === "ko";
-    const brand = "Danny Kim, CPA";
-    const svcItem = serviceDetails.find(s => s.id === page);
-    const landing = LANDINGS[page];
-    const titles = {
-      services: ko ? "서비스 안내" : "Services",
-      about: ko ? "사무실 소개" : "About",
-      contact: ko ? "문의하기" : "Contact",
-      resources: ko ? "자료실" : "Resources",
-      construction: ko ? "건설업 회계·현장별 원가 관리" : "Construction Accounting & Job Costing in LA",
-      "client-info": ko ? "고객 안내" : "Client Info",
-      "s-corp-calculator": ko ? "S corp 계산기 (캘리포니아)" : "S Corp Tax Calculator for California",
-    };
-    const descs = {
-      "client-info": ko ? "처음 맡기실 때의 순서, 서류와 결제 안내, 2027년 세금 마감일, 자주 묻는 질문." : "How to get started, sending documents, paying your fee, 2027 tax deadlines and common questions.",
-      "s-corp-calculator": ko ? "개인 사업자·1인 LLC의 자영업세와 S corp 급여세·캘리포니아 세금을 비교하는 계산기." : "Compare self-employment tax with S corp payroll and California taxes. A quick estimate for California business owners.",
-    };
-    let title = DEFAULT_HEAD.title;
-    let desc = DEFAULT_HEAD.desc;
-    if (landing) { title = ko ? landing.seo.title.ko : landing.seo.title.en; desc = ko ? landing.seo.desc.ko : landing.seo.desc.en; }
-    else if (svcItem) title = `${ko ? svcItem.title.ko : svcItem.title.en} | ${brand}`;
-    else if (titles[page]) { title = `${titles[page]} | ${brand}`; if (descs[page]) desc = descs[page]; }
+    const head = pageHead(page, lang);
+    const title = head.title || DEFAULT_HEAD.title;
+    const desc = head.desc || DEFAULT_HEAD.desc;
+    const url = head.url;
     document.title = title;
     const set = (sel, attr, val) => { const el = document.querySelector(sel); if (el && val) el.setAttribute(attr, val); };
     set('meta[name="description"]', "content", desc);
-    const url = "https://dkcpala.com" + (page === "home" ? "" : `/${page}`);
     set('link[rel="canonical"]', "href", url);
     set('meta[property="og:url"]', "content", url);
     set('meta[property="og:title"]', "content", title);
