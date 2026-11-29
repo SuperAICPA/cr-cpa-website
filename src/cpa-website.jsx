@@ -7,6 +7,11 @@ import IndustryPicker from "./components/IndustryPicker";
 import ClientStories from "./components/ClientStories";
 import SCorpCalculator from "./components/SCorpCalculator";
 import ClientInfoPage from "./components/ClientInfoPage";
+import CaseStudies, { HAS_PUBLISHED_CASES } from "./components/CaseStudies";
+
+// About page photo. Put the file in public/ (e.g. public/danny-kim.jpg) and write "/danny-kim.jpg" here.
+// Left empty, the DK monogram is shown.
+const FOUNDER_PHOTO = "";
 
 const translations = {
   en: {
@@ -73,6 +78,7 @@ const translations = {
       title: "About",
       subtitle: "An engineer turned CPA, who looks at the numbers and the system behind them",
       bio: "Danny Kim, CPA brings over 25 years of experience serving individuals and businesses across diverse industries. Tax and bookkeeping aren't treated as separate jobs here: I follow the numbers from the way the books are kept to the return that gets filed.",
+      bioEng: "I started out in civil and structural engineering before becoming a CPA. That is a big part of why construction is one of the industries I focus on: job costing, progress billing and change orders are easier to keep straight in the books when you know how a project actually gets built.",
       bio2: "I mainly work with small and mid-sized LA businesses and their owners. It's a one-CPA office, so the person you meet at the first consultation is the person who reviews your books and signs your return. Repetitive work runs on automated tools, and the time saved goes into review.",
       values: [
         { title: "I do the work myself", desc: "The CPA you talk to is the one who reviews your books and signs your return." },
@@ -185,6 +191,7 @@ const translations = {
       title: "사무실 소개",
       subtitle: "엔지니어로 시작해, 숫자와 그 숫자가 만들어지는 과정을 함께 보는 CPA",
       bio: "Danny Kim, CPA는 25년 이상의 경력으로 다양한 산업의 개인 및 기업 고객에게 서비스를 제공하고 있습니다. 세무와 회계를 따로 보지 않고, 장부가 만들어지는 과정부터 신고서까지 한 사람이 끝까지 봅니다.",
+      bioEng: "CPA가 되기 전에는 토목·구조 엔지니어링 일을 했습니다. 건설업을 주력 업종으로 삼는 것도 그 때문입니다. 공사가 실제로 어떻게 진행되는지 알면 현장별 원가, 기성 청구, 변경 계약(change order)을 장부에 맞게 정리하기가 훨씬 수월합니다.",
       bio2: "주로 LA의 중소기업과 사업주 개인을 맡습니다. 1인 사무소라서 처음 상담한 사람이 장부를 검토하고 신고서에 서명합니다. 반복 작업은 자동화 도구로 처리하고, 그렇게 아낀 시간을 검토에 씁니다.",
       values: [
         { title: "직접 합니다", desc: "상담한 사람이 장부를 검토하고, 신고서에 서명합니다." },
@@ -270,6 +277,10 @@ const serviceDetails = [
   },
   {
     id: "svc_2", icon: "📒", category: "CORE TAX & ACCOUNTING",
+    related: [
+      { to: "bookkeeping-payroll", en: "Monthly books, payroll and tax in one place", ko: "장부·급여·세금 월 관리" },
+      { to: "services/cdtfa-sales-tax", en: "Sales tax (CDTFA)", ko: "판매세 (CDTFA)" },
+    ],
     title: { en: "Bookkeeping & Accounting", ko: "장부 관리 & 회계" },
     tagline: { en: "Books closed every month, so the numbers are ready when you need them.", ko: "매달 마감하는 장부. 필요할 때 숫자가 준비돼 있습니다." },
     intro: { en: "I close your books every month. Transactions are categorized, bank and card accounts are reconciled, and you get monthly financial statements. If the books are behind, I start by catching them up.", ko: "매달 장부를 마감합니다. 거래를 분류하고 은행·카드 계좌를 맞춘 뒤 월별 재무제표를 보내 드립니다. 장부가 밀려 있다면 밀린 기간부터 정리합니다." },
@@ -295,7 +306,8 @@ const serviceDetails = [
     ]
   },
   {
-    id: "svc_3", icon: "💰", category: "CORE TAX & ACCOUNTING",
+    id: "svc_3", goto: "services/payroll-tax", // its own page now: /svc_3 redirects there
+    icon: "💰", category: "CORE TAX & ACCOUNTING",
     title: { en: "Payroll Management", ko: "급여 관리" },
     tagline: { en: "Payroll, payroll taxes and quarterly filings, on schedule.", ko: "급여와 급여세, 분기 신고를 기한 안에." },
     intro: { en: "I run payroll and file the federal and California payroll returns that come with it (941, 940, DE 9 and DE 9C), plus W-2s and 1099s at year end. New hires, terminations and wage garnishments are handled in the same place.", ko: "급여 계산과 지급, 그에 따르는 연방·캘리포니아 급여세 신고(941, 940, DE 9, DE 9C), 연말 W-2·1099 발행까지 맡습니다. 신규 채용, 퇴사, 임금 압류 처리도 같은 곳에서 봅니다." },
@@ -322,6 +334,11 @@ const serviceDetails = [
   },
   {
     id: "svc_4", icon: "⚖️", category: "CORE TAX & ACCOUNTING",
+    related: [
+      { to: "services/irs-ftb-notice-response", en: "Got an IRS or FTB letter?", ko: "IRS·FTB 통지서를 받으셨다면" },
+      { to: "services/cdtfa-sales-tax", en: "CDTFA sales tax notices and audits", ko: "CDTFA 판매세 통지서와 감사" },
+      { to: "services/payroll-tax", en: "IRS and EDD payroll tax notices", ko: "IRS·EDD 급여세 통지서" },
+    ],
     title: { en: "Tax Resolution", ko: "세금 분쟁 해결" },
     tagline: { en: "When the IRS, FTB, EDD or CDTFA writes, I respond as your representative.", ko: "IRS·FTB·EDD·CDTFA에서 연락이 오면, 대리인으로 대응합니다." },
     intro: { en: "I handle IRS, FTB, EDD and CDTFA problems. If you've received an audit notice, had wages or a bank account levied, or have a tax lien, call before the next deadline.", ko: "IRS·FTB·EDD·CDTFA와 얽힌 세금 문제를 맡습니다. 세무조사 통지를 받았거나, 임금이나 은행 계좌가 압류됐거나, 세금 담보(Lien)가 설정됐다면 다음 기한 전에 연락 주세요. 조사 대응부터 담보 해제까지 맡습니다." },
@@ -528,6 +545,11 @@ const serviceDetails = [
   },
   {
     id: "svc_13", icon: "🏗️", category: "SPECIALTY SERVICES",
+    related: [
+      { to: "industries/construction", en: "Construction accounting and job costing", ko: "건설업 회계·현장별 원가" },
+      { to: "industries/korean-bbq-franchise", en: "Korean BBQ and franchise restaurants", ko: "한식 BBQ·프랜차이즈 식당" },
+      { to: "services/cdtfa-sales-tax", en: "Sales tax (CDTFA)", ko: "판매세 (CDTFA)" },
+    ],
     title: { en: "Industry-Specific CPA", ko: "업종별 전문 CPA" },
     tagline: { en: "Accounting set up the way your industry actually runs.", ko: "업종이 실제로 돌아가는 방식에 맞춘 회계." },
     intro: { en: "Construction, real estate, medical practices, restaurants and online sellers each have their own rules, and their numbers go wrong in different places. I set up the books and the tax work around how your industry actually runs.", ko: "건설, 부동산, 병원, 식당, 온라인 판매는 업종마다 규정도 다르고 숫자가 틀어지는 지점도 다릅니다. 업종이 실제로 돌아가는 방식에 맞춰 장부와 세무를 잡습니다." },
@@ -1182,6 +1204,17 @@ function ServiceDetailPage({ service, lang, colors, fonts, navigate }) {
           </div>
         </div>
 
+        {service.related && (
+          <nav className="sd-related" aria-label={isKo ? "관련 페이지" : "Related pages"}>
+            <span className="sd-related-k">{isKo ? "관련 페이지" : "Related"}</span>
+            {service.related.map((r) => (
+              <a key={r.to} href={`/${r.to}${isKo ? "?lang=ko" : ""}`} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); navigate(r.to); }}>
+                {isKo ? r.ko : r.en} →
+              </a>
+            ))}
+          </nav>
+        )}
+
         {/* CTA */}
         <div style={{ background: `linear-gradient(135deg, ${catColor}, ${catColor}bb)`, borderRadius: 8, padding: "clamp(32px, 5vw, 48px) clamp(20px, 5vw, 48px)", textAlign: "center" }}>
           <h3 style={{ fontFamily: fonts.display, fontSize: 26, color: "#fff", marginBottom: 12 }}>
@@ -1213,55 +1246,127 @@ function ServiceDetailPage({ service, lang, colors, fonts, navigate }) {
 // MAIN COMPONENT
 // ============================================================
 // ============================================================
-// URL routing: /services, /contact, /construction, /svc_1, landing pages …
+// URL routing: /services, /contact, /industries/construction, /services/payroll-tax, /svc_1 …
 // ============================================================
-const ROUTES = ["home", "services", "about", "resources", "contact", "construction", "client-info", "s-corp-calculator", ...Object.keys(LANDINGS)];
+const ROUTES = ["home", "services", "about", "resources", "contact", "industries/construction", "client-info", "s-corp-calculator", "case-studies", ...Object.keys(LANDINGS)];
+// Old addresses → new ones. vercel.json sends a permanent redirect for these too; this only covers local runs.
+export const LEGACY_ROUTES = {
+  construction: "industries/construction",
+  "restaurant-tax": "industries/korean-bbq-franchise",
+  "irs-ftb-letter": "services/irs-ftb-notice-response",
+  svc_3: "services/payroll-tax",
+};
 function pathToPage() {
   // At build time (scripts/prerender.mjs) there is no window: the page path comes from the build script.
   const raw = typeof window !== "undefined" ? window.location.pathname : ((typeof global !== "undefined" && global.__PRERENDER_PATH__) || "/");
-  const p = raw.replace(/^\/|\/$/g, "");
-  if (ROUTES.includes(p) || /^svc_\d+$/.test(p)) return p;
+  const p = raw.replace(/^\/+|\/+$/g, "");
+  if (LEGACY_ROUTES[p]) return LEGACY_ROUTES[p];
+  if (ROUTES.includes(p) || serviceDetails.some(s => s.id === p && !s.goto)) return p;
   return "home";
 }
-// The home page keeps the title and description written in public/index.html
-const DEFAULT_HEAD = {
-  title: typeof document !== "undefined" ? document.title : "",
-  desc: typeof document !== "undefined" ? (document.querySelector('meta[name="description"]') || {}).content || "" : "",
-};
 
 // Every page that gets its own HTML file at build time
 export const PRERENDER_ROUTES = () => [
   ...ROUTES.filter(r => r !== "home"),
-  ...serviceDetails.map(s => s.id),
+  ...serviceDetails.filter(s => !s.goto).map(s => s.id),
 ];
 
-// Per-page title, description and canonical address. title/desc are null when the page
-// keeps the ones written in public/index.html.
+// Per-page title, description and canonical address (English and Korean).
+// noindex: the page is built but kept out of search results and the sitemap.
+const BRAND = "Danny Kim, CPA";
+const SITE = "https://dkcpala.com";
+const PAGE_HEAD = {
+  home: {
+    title: { en: "Danny Kim, CPA | LA Korean CPA — Construction & Franchise Accounting", ko: "Danny Kim, CPA | LA 한인 CPA, 건설업·프랜차이즈 회계" },
+    desc: {
+      en: "CR Accountancy & Consulting — LA's CPA for Korean-owned businesses. Specialized in construction job costing, BBQ franchise accounting, and high-net-worth tax planning. 한인 비즈니스 전문 세무·회계사. 건설업·프랜차이즈 특화. Los Angeles, CA.",
+      ko: "LA 코리아타운의 캘리포니아 CPA. 한인 사업체와 개인의 세금 신고, 장부, 급여, 판매세, IRS·FTB 통지서 대응을 맡습니다. 건설업 현장별 원가와 BBQ·프랜차이즈 다점포 회계. 한국어와 영어로 상담합니다.",
+    },
+  },
+  services: {
+    title: { en: "Tax, Bookkeeping & Payroll Services in Los Angeles", ko: "세금·회계·급여 서비스 안내" },
+    desc: {
+      en: "Tax returns, bookkeeping, payroll, tax resolution, business formation, FBAR, crypto, estate planning and nonprofit work for individuals and businesses in Los Angeles. Korean and English.",
+      ko: "LA 개인과 사업체를 위한 세금 신고, 장부, 급여, 세금 문제 해결, 법인 설립, 해외 계좌(FBAR), 암호화폐, 상속 계획, 비영리단체 업무. 한국어와 영어로 상담합니다.",
+    },
+  },
+  about: {
+    title: { en: "About Danny Kim, CPA | Engineer Turned CPA in Koreatown LA", ko: "Danny Kim, CPA 소개 | 엔지니어 출신 LA 코리아타운 CPA" },
+    desc: {
+      en: "Danny Kim is a California CPA in Koreatown, Los Angeles, with a background in civil and structural engineering. A one-CPA office for small businesses and their owners, in Korean and English.",
+      ko: "토목·구조 엔지니어링을 거친 LA 코리아타운의 캘리포니아 CPA Danny Kim. 중소 사업체와 사업주를 맡는 1인 CPA 사무소로, 한국어와 영어로 상담합니다.",
+    },
+  },
+  contact: {
+    title: { en: "Contact Danny Kim, CPA | Koreatown, Los Angeles", ko: "문의하기 | LA 코리아타운 CPA Danny Kim" },
+    desc: {
+      en: "Email info.dkcpa@gmail.com or call 213-325-9800. Email questions are answered at no charge, and the first 30-minute consultation is free. Koreatown, Los Angeles.",
+      ko: "info.dkcpa@gmail.com 또는 213-325-9800. 이메일 문의는 무료로 답변드리고, 첫 30분 상담도 무료입니다. LA 코리아타운.",
+    },
+  },
+  resources: {
+    title: { en: "How to Pay the IRS, FTB and EDD | Tax Resources", ko: "IRS·FTB·EDD 납부 방법 | 세금 자료실" },
+    desc: {
+      en: "How to pay the IRS, the California FTB and the EDD online or by check, with mailing addresses for returns and payments.",
+      ko: "IRS, 캘리포니아 FTB, EDD에 온라인이나 수표로 세금을 내는 방법과 신고서·납부 우편 주소.",
+    },
+  },
+  "industries/construction": {
+    title: { en: "Construction Accounting & Job Costing in LA", ko: "건설업 회계·현장별 원가 관리" },
+    desc: {
+      en: "Job costing, WIP and retainage, bank and surety packages, and tax for Los Angeles contractors, from a CPA with a civil and structural engineering background. Korean and English.",
+      ko: "LA 건설업체의 현장별 원가, WIP와 유보금(retainage), 은행·보증 서류, 세금 신고. 토목·구조 엔지니어링 출신 CPA가 한국어와 영어로 맡습니다.",
+    },
+  },
+  "client-info": {
+    title: { en: "Client Info", ko: "고객 안내" },
+    desc: {
+      en: "How to get started, sending documents, paying your fee, 2027 tax deadlines and common questions.",
+      ko: "처음 맡기실 때의 순서, 서류와 결제 안내, 2027년 세금 마감일, 자주 묻는 질문.",
+    },
+  },
+  "s-corp-calculator": {
+    title: { en: "S Corp Tax Calculator for California", ko: "S corp 계산기 (캘리포니아)" },
+    desc: {
+      en: "Compare self-employment tax with S corp payroll and California taxes. A quick estimate for California business owners.",
+      ko: "개인 사업자·1인 LLC의 자영업세와 S corp 급여세·캘리포니아 세금을 비교하는 계산기.",
+    },
+  },
+  "case-studies": {
+    title: { en: "Case Studies", ko: "처리 사례" },
+    desc: {
+      en: "Anonymized client cases: the starting point, the work done and the result, published with each client's consent.",
+      ko: "익명으로 정리한 처리 사례. 처음 상황, 한 일, 결과를 고객 동의를 받아 공개합니다.",
+    },
+    noindex: !HAS_PUBLISHED_CASES,
+  },
+};
+
 export function pageHead(page, lang) {
   const ko = lang === "ko";
-  const brand = "Danny Kim, CPA";
+  const pick = (o) => (o ? (ko ? o.ko : o.en) : null);
   const svcItem = serviceDetails.find(s => s.id === page);
   const landing = LANDINGS[page];
-  const titles = {
-    services: ko ? "서비스 안내" : "Services",
-    about: ko ? "사무실 소개" : "About",
-    contact: ko ? "문의하기" : "Contact",
-    resources: ko ? "자료실" : "Resources",
-    construction: ko ? "건설업 회계·현장별 원가 관리" : "Construction Accounting & Job Costing in LA",
-    "client-info": ko ? "고객 안내" : "Client Info",
-    "s-corp-calculator": ko ? "S corp 계산기 (캘리포니아)" : "S Corp Tax Calculator for California",
-  };
-  const descs = {
-    "client-info": ko ? "처음 맡기실 때의 순서, 서류와 결제 안내, 2027년 세금 마감일, 자주 묻는 질문." : "How to get started, sending documents, paying your fee, 2027 tax deadlines and common questions.",
-    "s-corp-calculator": ko ? "개인 사업자·1인 LLC의 자영업세와 S corp 급여세·캘리포니아 세금을 비교하는 계산기." : "Compare self-employment tax with S corp payroll and California taxes. A quick estimate for California business owners.",
-  };
+  const fixed = PAGE_HEAD[page];
   let title = null;
   let desc = null;
-  if (landing) { title = ko ? landing.seo.title.ko : landing.seo.title.en; desc = ko ? landing.seo.desc.ko : landing.seo.desc.en; }
-  else if (svcItem) title = `${ko ? svcItem.title.ko : svcItem.title.en} | ${brand}`;
-  else if (titles[page]) { title = `${titles[page]} | ${brand}`; if (descs[page]) desc = descs[page]; }
-  const url = "https://dkcpala.com" + (page === "home" ? "" : `/${page}`);
-  return { title, desc, url };
+  let noindex = false;
+  if (landing) { title = pick(landing.seo.title); desc = pick(landing.seo.desc); }
+  else if (svcItem) {
+    title = `${pick(svcItem.title)} | ${BRAND}`;
+    desc = ko
+      ? `${svcItem.tagline.ko} LA 코리아타운의 캘리포니아 CPA Danny Kim이 한국어와 영어로 맡습니다.`
+      : `${svcItem.tagline.en} Danny Kim, a California CPA in Koreatown, Los Angeles, in Korean and English.`;
+  }
+  else if (fixed) {
+    const t = pick(fixed.title);
+    title = /Danny Kim/.test(t) ? t : `${t} | ${BRAND}`; // no second "| Danny Kim, CPA" when the name is already in it
+    desc = pick(fixed.desc);
+    noindex = !!fixed.noindex;
+  }
+  else { title = pick(PAGE_HEAD.home.title); desc = pick(PAGE_HEAD.home.desc); }
+  const url = SITE + (page === "home" ? "" : `/${page}`);
+  return { title, desc, url, noindex };
 }
 
 export default function CRAccountancy() {
@@ -1299,6 +1404,13 @@ export default function CRAccountancy() {
     if (window.location.pathname !== url) window.history.pushState({ page: p }, "", url);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+  // Real links (crawlers follow href), opened in place by navigate()
+  const hrefFor = (p) => (p === "home" ? "/" : `/${p}`) + (lang === "ko" ? "?lang=ko" : "");
+  const goTo = (p) => (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // new tab / window
+    e.preventDefault();
+    navigate(p);
+  };
 
   // Back / forward buttons
   useEffect(() => {
@@ -1309,10 +1421,7 @@ export default function CRAccountancy() {
 
   // Per-page title, description and canonical address for search engines
   useEffect(() => {
-    const head = pageHead(page, lang);
-    const title = head.title || DEFAULT_HEAD.title;
-    const desc = head.desc || DEFAULT_HEAD.desc;
-    const url = head.url;
+    const { title, desc, url, noindex } = pageHead(page, lang);
     document.title = title;
     const set = (sel, attr, val) => { const el = document.querySelector(sel); if (el && val) el.setAttribute(attr, val); };
     set('meta[name="description"]', "content", desc);
@@ -1320,7 +1429,18 @@ export default function CRAccountancy() {
     set('meta[property="og:url"]', "content", url);
     set('meta[property="og:title"]', "content", title);
     set('meta[property="og:description"]', "content", desc);
+    set('meta[name="twitter:title"]', "content", title);
+    set('meta[name="twitter:description"]', "content", desc);
+    let robots = document.querySelector('meta[name="robots"]');
+    if (noindex && !robots) { robots = document.createElement("meta"); robots.setAttribute("name", "robots"); document.head.appendChild(robots); }
+    if (robots) { if (noindex) robots.setAttribute("content", "noindex"); else robots.remove(); }
   }, [page, lang]);
+
+  // An old address (/construction, /irs-ftb-letter …) shows the new one in the address bar
+  useEffect(() => {
+    const p = window.location.pathname.replace(/^\/+|\/+$/g, "");
+    if (LEGACY_ROUTES[p]) window.history.replaceState({ page }, "", `/${LEGACY_ROUTES[p]}${window.location.search}`);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const colors = {
     navy: "#1A2332", darkNavy: "#0F1720", blue: "#2563EB", lightBlue: "#3B82F6",
@@ -1490,7 +1610,7 @@ export default function CRAccountancy() {
                 en: "For individuals", ko: "개인",
                 links: [
                   { id: "svc_1", en: "Tax preparation", ko: "세금 신고" },
-                  { id: "irs-ftb-letter", en: "IRS and FTB letters", ko: "IRS·FTB 통지서" },
+                  { id: "services/irs-ftb-notice-response", en: "IRS and FTB letters", ko: "IRS·FTB 통지서" },
                   { id: "svc_10", en: "Foreign accounts (FBAR)", ko: "해외 계좌 신고 (FBAR)" },
                   { id: "svc_11", en: "Crypto tax", ko: "암호화폐 세금" },
                   { id: "svc_7", en: "Wealth planning", ko: "자산 플래닝" },
@@ -1501,11 +1621,11 @@ export default function CRAccountancy() {
                 en: "For businesses", ko: "사업체",
                 links: [
                   { id: "svc_2", en: "Bookkeeping", ko: "장부 관리" },
-                  { id: "svc_3", en: "Payroll", ko: "급여 관리" },
+                  { id: "services/payroll-tax", en: "Payroll and payroll tax", ko: "급여·급여세" },
+                  { id: "services/cdtfa-sales-tax", en: "Sales tax (CDTFA)", ko: "판매세 (CDTFA)" },
                   { id: "svc_5", en: "Business formation", ko: "법인 설립" },
                   { id: "svc_4", en: "Tax resolution", ko: "세금 분쟁 해결" },
                   { id: "svc_12", en: "Nonprofits and churches", ko: "비영리·교회" },
-                  { id: "svc_13", en: "Services by industry", ko: "업종별 서비스" },
                 ]
               }
             ].map((g) => (
@@ -1514,10 +1634,10 @@ export default function CRAccountancy() {
                 <ul className="svc2-list">
                   {g.links.map((l) => (
                     <li key={l.id}>
-                      <button type="button" className="svc2-row" onClick={() => navigate(l.id)}>
+                      <a className="svc2-row" href={hrefFor(l.id)} onClick={goTo(l.id)}>
                         <span>{lang === "ko" ? l.ko : l.en}</span>
                         <span className="svc2-arrow" aria-hidden="true">→</span>
-                      </button>
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -1634,8 +1754,8 @@ export default function CRAccountancy() {
     const spotlight = t.industrySpotlight;
     const ko = lang === "ko";
     const cols = [
-      { key: "construction", icon: "hardhat", go: "construction", link: ko ? "건설업 전문 서비스 보기 →" : "Construction services →" },
-      { key: "bbq", icon: "utensils", go: "restaurant-tax", link: ko ? "식당 세무 서비스 보기 →" : "Restaurant services →" },
+      { key: "construction", icon: "hardhat", go: "industries/construction", link: ko ? "건설업 전문 서비스 보기 →" : "Construction services →" },
+      { key: "bbq", icon: "utensils", go: "industries/korean-bbq-franchise", link: ko ? "한식 BBQ·프랜차이즈 서비스 보기 →" : "Korean BBQ & franchise services →" },
     ];
     return (
       <section className="ind2" data-ko={ko ? "1" : "0"}>
@@ -1655,7 +1775,7 @@ export default function CRAccountancy() {
                   <ul className="ind2-list">
                     {d.features.map((f) => <li key={f}>{f}</li>)}
                   </ul>
-                  <button type="button" className="svc2-all ind2-link" onClick={() => navigate(c.go)}>{c.link}</button>
+                  <a className="svc2-all ind2-link" href={hrefFor(c.go)} onClick={goTo(c.go)}>{c.link}</a>
                 </div>
               );
             })}
@@ -1804,9 +1924,9 @@ export default function CRAccountancy() {
                 </div>
                 <div className="svc-grid">
                   {catSvcs.map((svc) => (
-                    <div key={svc.id}
-                      onClick={() => navigate(svc.id)}
-                      style={{ background: colors.white, border: `1px solid ${colors.lightGray}`, borderRadius: 6, padding: "28px 28px 24px", cursor: "pointer", transition: "all 0.3s ease", position: "relative", overflow: "hidden" }}
+                    <a key={svc.id} href={hrefFor(svc.goto || svc.id)}
+                      onClick={goTo(svc.goto || svc.id)}
+                      style={{ display: "block", textDecoration: "none", background: colors.white, border: `1px solid ${colors.lightGray}`, borderRadius: 6, padding: "28px 28px 24px", cursor: "pointer", transition: "all 0.3s ease", position: "relative", overflow: "hidden" }}
                       onMouseEnter={(e) => { e.currentTarget.style.transform = "translateY(-4px)"; e.currentTarget.style.boxShadow = "0 12px 40px rgba(0,0,0,0.09)"; e.currentTarget.style.borderColor = colors.lightGold; }}
                       onMouseLeave={(e) => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "none"; e.currentTarget.style.borderColor = colors.lightGray; }}
                     >
@@ -1815,7 +1935,7 @@ export default function CRAccountancy() {
                       <h3 style={{ fontFamily: fonts.display, fontSize: 17, fontWeight: 700, color: colors.navy, marginBottom: 8 }}>{lang === "ko" ? svc.title.ko : svc.title.en}</h3>
                       <p style={{ fontSize: 12, color: colors.gray, lineHeight: 1.6, marginBottom: 16 }}>{lang === "ko" ? svc.tagline.ko : svc.tagline.en}</p>
                       <div style={{ fontSize: 12, fontWeight: 700, color: label.color, letterSpacing: 1 }}>{lang === "ko" ? "자세히 보기 →" : "Learn More →"}</div>
-                    </div>
+                    </a>
                   ))}
                   {fill && (n % 3 !== 0 || n % 2 !== 0) && (
                     <button type="button" onClick={() => navigate(fill.to)}
@@ -1858,12 +1978,15 @@ export default function CRAccountancy() {
       <div style={{ ...baseStyles.section, padding: "48px clamp(16px, 5vw, 40px) 88px" }}>
         <div className="stack-mobile" style={{ display: "grid", gridTemplateColumns: "1fr 1.5fr", gap: 60, alignItems: "start" }}>
           <div className="about-card" style={{ background: colors.cream, padding: "40px 36px 36px", borderRadius: 4, textAlign: "center", position: "sticky", top: 108 }}>
-            <div style={{ width: 120, height: 120, borderRadius: "50%", background: `linear-gradient(135deg, ${colors.gold}, ${colors.lightGold})`, margin: "0 auto 24px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 40, fontFamily: fonts.display, color: colors.darkNavy, fontWeight: 700 }}>DK</div>
+            {FOUNDER_PHOTO
+              ? <img src={FOUNDER_PHOTO} alt="Danny Kim, CPA" width="120" height="120" style={{ width: 120, height: 120, borderRadius: "50%", objectFit: "cover", display: "block", margin: "0 auto 24px" }} />
+              : <div style={{ width: 120, height: 120, borderRadius: "50%", background: `linear-gradient(135deg, ${colors.gold}, ${colors.lightGold})`, margin: "0 auto 24px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 40, fontFamily: fonts.display, color: colors.darkNavy, fontWeight: 700 }}>DK</div>}
             <h3 style={{ fontFamily: fonts.display, fontSize: 24, color: colors.navy, marginBottom: 8 }}>Danny Kim</h3>
             <div style={{ fontSize: 13, color: colors.gold, letterSpacing: 2, textTransform: "uppercase", marginBottom: 16 }}>CPA</div>
             <div style={{ width: 40, height: 1, background: colors.gold, margin: "0 auto 16px" }} />
             <p style={{ fontSize: 13, color: colors.gray, lineHeight: 1.6 }}>{t.about.credentials}</p>
             <div className="about-facts">
+              <div><LineIcon name="hardhat" size={16} color={colors.gold} /><span>{lang === "en" ? "Civil & structural engineering background" : "토목·구조 엔지니어링 출신"}</span></div>
               <div><LineIcon name="globe" size={16} color={colors.gold} /><span>{lang === "en" ? "Korean · English" : "한국어 · English"}</span></div>
               <div><LineIcon name="pin" size={16} color={colors.gold} /><span>611 S Catalina St #216, Los Angeles</span></div>
               <div><LineIcon name="phone" size={16} color={colors.gold} /><a href="tel:2133259800">213-325-9800</a></div>
@@ -1874,6 +1997,12 @@ export default function CRAccountancy() {
           <div>
             <h2 style={{ fontFamily: fonts.display, fontSize: 28, color: colors.navy, marginBottom: 24 }}>{t.about.subtitle}</h2>
             <p style={{ fontSize: 16, color: colors.gray, lineHeight: 1.9, marginBottom: 24, fontFamily: fonts.body }}>{t.about.bio}</p>
+            <p style={{ fontSize: 16, color: colors.gray, lineHeight: 1.9, marginBottom: 24, fontFamily: fonts.body }}>
+              {t.about.bioEng}{" "}
+              <a className="about-inline" href={hrefFor("industries/construction")} onClick={goTo("industries/construction")}>
+                {lang === "en" ? "Construction accounting →" : "건설업 서비스 보기 →"}
+              </a>
+            </p>
             <p style={{ fontSize: 16, color: colors.gray, lineHeight: 1.9, marginBottom: 40, fontFamily: fonts.body }}>{t.about.bio2}</p>
             <div className="two-col-sm" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
               {t.about.values.map((v, i) => (
@@ -2009,12 +2138,15 @@ export default function CRAccountancy() {
             </div>
             {[
               { p: "bookkeeping-payroll", en: "Monthly Books & Payroll", ko: "장부·급여 월 관리" },
-              { p: "restaurant-tax", en: "Restaurants", ko: "식당 세무" },
-              { p: "construction", en: "Construction", ko: "건설업" },
-              { p: "irs-ftb-letter", en: "IRS · FTB Letters", ko: "IRS·FTB 통지서" },
+              { p: "industries/construction", en: "Construction", ko: "건설업" },
+              { p: "industries/korean-bbq-franchise", en: "Korean BBQ & Franchise", ko: "한식 BBQ·프랜차이즈" },
+              { p: "services/irs-ftb-notice-response", en: "IRS · FTB Letters", ko: "IRS·FTB 통지서" },
+              { p: "services/cdtfa-sales-tax", en: "Sales Tax (CDTFA)", ko: "판매세 (CDTFA)" },
+              { p: "services/payroll-tax", en: "Payroll Tax", ko: "급여세 신고" },
               { p: "s-corp-calculator", en: "S Corp Calculator", ko: "S corp 계산기" },
+              ...(HAS_PUBLISHED_CASES ? [{ p: "case-studies", en: "Case Studies", ko: "처리 사례" }] : []),
             ].map((l) => (
-              <a key={l.p} href={`/${l.p}`} onClick={(e) => { e.preventDefault(); navigate(l.p); }} style={{
+              <a key={l.p} href={hrefFor(l.p)} onClick={goTo(l.p)} style={{
                 display: "block", color: colors.gray, fontSize: 13, padding: "6px 0", textDecoration: "none", fontFamily: fonts.sans
               }}>
                 {lang === "en" ? l.en : l.ko}
@@ -2046,7 +2178,8 @@ export default function CRAccountancy() {
     ? <ServiceDetailPage service={svc} lang={lang} colors={colors} fonts={fonts} navigate={navigate} />
     : page === "resources"
     ? <ResourcesPage lang={lang} colors={colors} fonts={fonts} />
-    : page === "construction" ? <ConstructionPage lang={lang} />
+    : page === "industries/construction" ? <ConstructionPage lang={lang} />
+    : page === "case-studies" ? <CaseStudies lang={lang} colors={colors} fonts={fonts} navigate={navigate} />
     : page === "client-info" ? <ClientInfoPage lang={lang} colors={colors} fonts={fonts} navigate={navigate} />
     : page === "s-corp-calculator" ? <SCorpCalculator lang={lang} colors={colors} fonts={fonts} navigate={navigate} />
     : LANDINGS[page] ? <LandingPage id={page} lang={lang} colors={colors} fonts={fonts}
@@ -2085,14 +2218,14 @@ export default function CRAccountancy() {
         .svc2-eyebrow { font-size: 12px; letter-spacing: 3px; color: ${colors.gold}; font-weight: 700; text-transform: uppercase; margin-bottom: 12px; }
         .svc2-h2 { font-family: ${fonts.display}; font-weight: 400; font-size: clamp(30px, 3.8vw, 44px); line-height: 1.15; color: ${colors.navy}; margin: 0; }
         .svc2[data-ko="1"] .svc2-h2 { font-family: ${fonts.sans}; font-weight: 700; letter-spacing: -0.5px; }
-        .svc2-all { flex-shrink: 0; background: none; border: 0; border-bottom: 1px solid ${colors.navy}40; padding: 0 0 3px; cursor: pointer;
+        .svc2-all { flex-shrink: 0; background: none; border: 0; border-bottom: 1px solid ${colors.navy}40; padding: 0 0 3px; cursor: pointer; text-decoration: none;
           color: ${colors.navy}; font-family: ${fonts.sans}; font-size: 14px; font-weight: 600; white-space: nowrap; }
         .svc2-all:hover { border-color: ${colors.navy}; }
         .svc2-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 6vw, 88px); }
         .svc2-label { font-family: ${fonts.sans}; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: ${colors.gold};
           margin: 0; padding-bottom: 14px; border-bottom: 1.5px solid ${colors.navy}; }
         .svc2-list { list-style: none; margin: 0; padding: 0; }
-        .svc2-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; cursor: pointer;
+        .svc2-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; cursor: pointer; text-decoration: none;
           background: none; border: 0; border-bottom: 1px solid ${colors.lightGray}; padding: 19px 4px;
           font-family: ${fonts.sans}; font-size: 17px; font-weight: 500; color: ${colors.navy}; transition: background .2s, padding .2s; }
         .svc2-arrow { color: #B8BDC6; transition: transform .2s, color .2s; }
@@ -2245,6 +2378,10 @@ export default function CRAccountancy() {
         }
 
         /* Service detail: items and steps */
+        .sd-related { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 22px; margin: -24px 0 40px; padding: 18px 22px; background: #fff; border: 1px solid ${colors.lightGray}; border-radius: 6px; }
+        .sd-related-k { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: ${colors.gold}; font-weight: 700; }
+        .sd-related a { font-size: 14.5px; font-weight: 600; color: ${colors.navy}; text-decoration: none; border-bottom: 1px solid ${colors.navy}33; }
+        .sd-related a:hover { border-color: ${colors.gold}; color: ${colors.gold}; }
         .sd-items { display: grid; grid-template-columns: 1fr; gap: 20px; }
         .sd-steps { display: grid; grid-template-columns: 1fr; gap: 20px; }
         .sd-step { display: flex; gap: 16px; align-items: flex-start; text-align: left; }
@@ -2266,6 +2403,8 @@ export default function CRAccountancy() {
         .about-facts span, .about-facts a { overflow-wrap: anywhere; }
         .about-cta { margin-top: 24px; width: 100%; max-width: 280px; background: ${colors.navy}; color: ${colors.white}; border: 0; border-radius: 4px; padding: 13px 18px; font-family: ${fonts.sans}; font-size: 14px; font-weight: 600; cursor: pointer; }
         .about-cta:hover { background: ${colors.darkNavy}; }
+        .about-inline { color: ${colors.navy}; font-family: ${fonts.sans}; font-size: 14.5px; font-weight: 600; text-decoration: none; border-bottom: 1px solid ${colors.gold}; white-space: nowrap; }
+        .about-inline:hover { color: ${colors.gold}; }
 
         /* Contact: languages */
         .lang-sec { margin-top: 64px; padding-top: 40px; border-top: 1px solid ${colors.lightGray}; }

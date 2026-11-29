@@ -5,7 +5,8 @@
 // but most AI search crawlers (ChatGPT, Perplexity …) do not, so they saw no text.
 // This script renders each page once at build time and writes
 //   build/index.html            (home)
-//   build/<page>/index.html     (services, about, svc_1 …)
+//   build/<page>/index.html     (services, about, industries/construction, svc_1 …)
+//   build/sitemap.xml           (every page except those marked noindex)
 // with the page text, title, description and canonical address filled in.
 // In the browser the app then renders itself as before (see src/index.js).
 //
@@ -61,13 +62,16 @@ function pageHtml(route) {
   if (head.title) {
     html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(head.title)}</title>`);
     html = setTag(html, /<meta property="og:title" content="[^"]*"\s*\/?>/, head.title);
+    html = setTag(html, /<meta name="twitter:title" content="[^"]*"\s*\/?>/, head.title);
   }
   if (head.desc) {
     html = setTag(html, /<meta name="description" content="[^"]*"\s*\/?>/, head.desc);
     html = setTag(html, /<meta property="og:description" content="[^"]*"\s*\/?>/, head.desc);
+    html = setTag(html, /<meta name="twitter:description" content="[^"]*"\s*\/?>/, head.desc);
   }
   html = setTag(html, /<link rel="canonical" href="[^"]*"\s*\/?>/, head.url);
   html = setTag(html, /<meta property="og:url" content="[^"]*"\s*\/?>/, head.url);
+  if (head.noindex) html = html.replace("</head>", '<meta name="robots" content="noindex" />\n  </head>');
   return html;
 }
 
@@ -79,16 +83,31 @@ for (const route of routes) {
   fs.writeFileSync(path.join(dir, "index.html"), pageHtml(route));
 }
 fs.writeFileSync(path.join(OUT, "index.html"), pageHtml("home"));
-fs.rmSync(TMP, { recursive: true, force: true });
-console.log(`prerender: wrote ${routes.length + 1} pages (home + ${routes.join(", ")})`);
 
-// 4. Each page needs a matching rewrite in vercel.json, or a refresh on that page would show the home HTML first.
+// 4. sitemap.xml from the same page list, so a new page is listed automatically.
+//    Pages marked noindex (case-studies until a case is published) are left out.
+const urls = ["home", ...routes]
+  .map((r) => site.pageHead(r, "en"))
+  .filter((h) => !h.noindex)
+  .map((h) => (h.url === "https://dkcpala.com" ? "https://dkcpala.com/" : h.url))
+  .concat(["https://dkcpala.com/privacy.html"]);
+fs.writeFileSync(
+  path.join(OUT, "sitemap.xml"),
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    urls.map((u) => `  <url><loc>${u}</loc></url>`).join("\n") +
+    "\n</urlset>\n"
+);
+fs.rmSync(TMP, { recursive: true, force: true });
+console.log(`prerender: wrote ${routes.length + 1} pages (home + ${routes.join(", ")}) and sitemap.xml (${urls.length} URLs)`);
+
+// 5. Each page needs a matching rewrite in vercel.json, or a refresh on that page would show the home HTML first.
 try {
   const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8"));
-  const rule = (vercel.rewrites || []).find((r) => r.destination === "/:page/index.html");
-  const listed = rule ? (rule.source.match(/\(([^)]*)\)/) || [, ""])[1].split("|") : [];
-  const missing = routes.filter((r) => !listed.includes(r));
-  if (missing.length) console.warn(`prerender: WARNING – add these pages to the "/:page(...)" rewrite in vercel.json: ${missing.join(", ")}`);
+  const patterns = (vercel.rewrites || [])
+    .filter((r) => r.destination !== "/index.html")
+    .map((r) => new RegExp("^" + r.source.replace(/:\w+\(([^)]*)\)/g, "($1)") + "$"));
+  const missing = routes.filter((r) => !patterns.some((re) => re.test(`/${r}`)));
+  if (missing.length) console.warn(`prerender: WARNING – add a rewrite in vercel.json for: ${missing.join(", ")}`);
 } catch (e) {
   console.warn("prerender: could not check vercel.json:", e.message);
 }

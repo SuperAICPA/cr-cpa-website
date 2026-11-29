@@ -143,7 +143,7 @@ export default function ClientInfoPage({ lang, colors, fonts, navigate }) {
             <p>{ko
               ? "편지 오른쪽 위나 아래에 있는 번호(CP2000, LT11 같은)와 날짜를 먼저 알려 주세요. 대부분 답변 기한이 있습니다. 전화로 상품권이나 송금으로 돈을 내라고 하면 사기입니다."
               : "Send me the notice number (top or bottom right, like CP2000 or LT11) and the date first. Most letters have a response deadline. A phone call demanding payment by gift card or wire is a scam."}{" "}
-              <button type="button" className="ci-link" onClick={() => navigate("irs-ftb-letter")}>{ko ? "통지서 대응 안내 →" : "More on IRS and FTB letters →"}</button></p>
+              <button type="button" className="ci-link" onClick={() => navigate("services/irs-ftb-notice-response")}>{ko ? "통지서 대응 안내 →" : "More on IRS and FTB letters →"}</button></p>
           </div>
         </div>
       </section>

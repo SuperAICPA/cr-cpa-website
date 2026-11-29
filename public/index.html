@@ -39,11 +39,13 @@
     {
       "@context": "https://schema.org",
       "@type": "AccountingService",
+      "@id": "https://dkcpala.com/#business",
       "name": "CR Accountancy & Consulting",
       "alternateName": "Danny Kim CPA",
       "url": "https://dkcpala.com",
       "logo": "https://dkcpala.com/Logo_Dark_Final.png",
-      "description": "LA Korean-owned business CPA specializing in construction accounting, BBQ franchise multi-location accounting, and high-net-worth tax planning.",
+      "image": "https://dkcpala.com/og-image.png",
+      "description": "California CPA office in Koreatown, Los Angeles for Korean-American businesses and individuals: tax returns, bookkeeping, payroll and payroll tax, CDTFA sales tax, IRS and FTB notices, construction job costing and multi-location restaurant accounting. Korean and English.",
       "telephone": "+1-213-325-9800",
       "email": "info.dkcpa@gmail.com",
       "address": {
@@ -59,10 +61,99 @@
         "latitude": 34.0563,
         "longitude": -118.3088
       },
-      "openingHours": ["Mo-Fr 09:00-18:00"],
+      "openingHours": [
+        "Mo-Fr 09:00-18:00"
+      ],
       "priceRange": "$$",
-      "areaServed": "Los Angeles, CA",
-      "knowsLanguage": ["en", "ko"],
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Los Angeles"
+        },
+        {
+          "@type": "State",
+          "name": "California"
+        }
+      ],
+      "knowsLanguage": [
+        "en",
+        "ko"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "telephone": "+1-213-325-9800",
+        "email": "info.dkcpa@gmail.com",
+        "availableLanguage": [
+          "English",
+          "Korean"
+        ]
+      },
+      "founder": {
+        "@type": "Person",
+        "name": "Danny Kim",
+        "jobTitle": "Certified Public Accountant (California)",
+        "description": "California CPA with a civil and structural engineering background",
+        "knowsLanguage": [
+          "en",
+          "ko"
+        ],
+        "url": "https://dkcpala.com/about"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "IRS and FTB notice response",
+              "url": "https://dkcpala.com/services/irs-ftb-notice-response"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "California sales and use tax (CDTFA)",
+              "url": "https://dkcpala.com/services/cdtfa-sales-tax"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Payroll and payroll tax filings",
+              "url": "https://dkcpala.com/services/payroll-tax"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Monthly bookkeeping, payroll and business tax",
+              "url": "https://dkcpala.com/bookkeeping-payroll"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Construction accounting and job costing",
+              "url": "https://dkcpala.com/industries/construction"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Korean BBQ and franchise restaurant accounting",
+              "url": "https://dkcpala.com/industries/korean-bbq-franchise"
+            }
+          }
+        ]
+      },
       "sameAs": [
         "https://g.page/r/CbBcrZOvjfxzEBM/review"
       ]

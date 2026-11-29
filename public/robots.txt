@@ -1,3 +1,6 @@
-# https://www.robotstxt.org/robotstxt.html
+# dkcpala.com — all pages are open to search engines and AI search crawlers.
+# sitemap.xml is generated at build time (scripts/prerender.mjs).
 User-agent: *
-Disallow:
+Allow: /
+
+Sitemap: https://dkcpala.com/sitemap.xml

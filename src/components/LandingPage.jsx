@@ -1,10 +1,15 @@
 /* ============================================================
    Landing pages for ads and search
-     /bookkeeping-payroll   business monthly books, payroll, tax
-     /restaurant-tax        restaurants: sales tax, tips, payroll
-     /irs-ftb-letter        IRS / FTB / EDD / CDTFA letters
+     /bookkeeping-payroll                business monthly books, payroll, tax
+     /industries/korean-bbq-franchise    Korean BBQ, franchise, multi-location restaurants
+     /services/irs-ftb-notice-response   IRS / FTB / EDD / CDTFA letters
+     /services/cdtfa-sales-tax           California sales and use tax
+     /services/payroll-tax               payroll and payroll tax filings
+   (Old addresses /restaurant-tax, /irs-ftb-letter and /svc_3 redirect here, see vercel.json.)
    Copy lives in LANDINGS below. To show a starting price later,
    fill in `price` for that page (leave null to hide it).
+   Optional blocks: fit (who it's for), docs (what to have ready),
+   includesFill (an email card that fills the last spot in the grid).
    ============================================================ */
 
 import ReviewsSection from "./ReviewsSection";
@@ -104,23 +109,23 @@ export const LANDINGS = {
     ],
   },
 
-  "restaurant-tax": {
+  "industries/korean-bbq-franchise": {
     price: null,
     seo: {
       title: {
-        en: "Restaurant Sales Tax, Tip Reporting & Payroll in LA | Danny Kim, CPA",
-        ko: "LA 식당 판매세·팁 신고·급여 | Danny Kim, CPA",
+        en: "Korean BBQ & Franchise Restaurant Accounting in LA | Danny Kim, CPA",
+        ko: "한식 BBQ·프랜차이즈 식당 회계·세무 | LA CPA Danny Kim",
       },
       desc: {
-        en: "CDTFA sales tax, tip reporting, payroll and monthly books for Los Angeles restaurants, including Korean BBQ and multi-location owners. Korean and English.",
-        ko: "LA 식당의 CDTFA 판매세, 팁 신고, 급여, 월별 장부. 한식 BBQ와 다점포 사장님. 한국어와 영어로 상담합니다.",
+        en: "Korean BBQ, franchise and multi-location restaurants in LA: CDTFA sales tax, tip reporting, payroll, franchise royalties and P&L by store. Korean and English.",
+        ko: "LA 한식 BBQ·프랜차이즈·다점포 식당의 CDTFA 판매세, 팁 신고, 급여, 프랜차이즈 로열티, 매장별 손익. 한국어와 영어로 상담합니다.",
       },
     },
-    eyebrow: { en: "Restaurants", ko: "식당·요식업" },
-    h1: { en: "Sales tax, tips and payroll for restaurants", ko: "식당 판매세, 팁, 급여를 한 번에" },
+    eyebrow: { en: "Korean BBQ · Franchise · Multi-location", ko: "한식 BBQ · 프랜차이즈 · 다점포" },
+    h1: { en: "Accounting for Korean BBQ and franchise restaurants", ko: "한식 BBQ·프랜차이즈 식당의 회계와 세무" },
     lede: {
-      en: "Restaurants are a common target for CDTFA sales tax audits, and 2026 changes how tips go on W-2s. I keep your POS sales, bank deposits, sales tax returns and payroll lined up so the numbers agree when someone asks.",
-      ko: "식당은 CDTFA 판매세 감사를 자주 받는 업종이고, 2026년부터는 W-2의 팁 신고 방식도 바뀝니다. POS 매출, 은행 입금, 판매세 신고, 급여가 서로 맞도록 관리해서 누가 물어도 숫자가 일치하게 해 드립니다.",
+      en: "Restaurants are a common target for CDTFA sales tax audits, and 2026 changes how tips go on W-2s. With more than one store or a franchise unit, the numbers also have to agree store by store and with what you report to the franchisor. I keep POS sales, bank deposits, sales tax returns and payroll lined up so they match when someone asks.",
+      ko: "식당은 CDTFA 판매세 감사를 자주 받는 업종이고, 2026년부터는 W-2의 팁 신고 방식도 바뀝니다. 매장이 여러 곳이거나 프랜차이즈 가맹점이라면 매장별 숫자, 본사에 보고하는 매출까지 서로 맞아야 합니다. POS 매출, 은행 입금, 판매세 신고, 급여가 서로 맞도록 관리해서 누가 물어도 숫자가 일치하게 해 드립니다.",
     },
     note: {
       title: { en: "Tips in 2026", ko: "2026년 팁 신고" },
@@ -149,6 +154,9 @@ export const LANDINGS = {
       { t: { en: "Monthly numbers by store", ko: "매장별 월 숫자" },
         d: { en: "Food cost and labor by month and by location, so you can see which store is carrying the others.",
              ko: "월별·매장별 식자재비와 인건비. 어느 매장이 다른 매장을 먹여 살리는지 보입니다." } },
+      { t: { en: "Franchise royalties and fees", ko: "프랜차이즈 로열티·수수료" },
+        d: { en: "Royalty and ad fund payments recorded by store and checked against the gross sales you report to the franchisor. The initial franchise fee is amortized over 15 years for tax.",
+             ko: "로열티와 광고 분담금을 매장별로 기록하고, 본사에 보고하는 총매출과 맞춰 봅니다. 처음 낸 가맹비는 세법상 15년에 걸쳐 나눠 비용 처리합니다." } },
       { t: { en: "Year-end returns", ko: "연말 세금 신고" },
         d: { en: "Business and California returns, and the owners' personal returns.",
              ko: "법인 신고서, 캘리포니아 신고서, 사장님 개인 신고서." } },
@@ -156,11 +164,24 @@ export const LANDINGS = {
         d: { en: "If a CDTFA audit letter or an IRS or EDD notice arrives, I prepare the records and deal with the agency.",
              ko: "CDTFA 감사 통지나 IRS·EDD 편지가 오면 자료를 준비하고 기관을 직접 상대합니다." } },
     ],
+    includesFill: { t: { en: "Email questions are free", ko: "이메일 문의는 무료입니다" },
+      d: { en: "Send a question about your restaurant's sales tax, tips or payroll and I'll answer it at no charge.",
+           ko: "식당 판매세, 팁, 급여에 관한 질문을 보내 주세요. 비용 없이 답변드립니다." } },
     fitTitle: { en: "A good fit if", ko: "이런 식당에 맞습니다" },
     fit: [
       { en: "You run a Korean BBQ or another full-service restaurant with tipped staff.", ko: "한식 BBQ나 팁을 받는 직원이 있는 풀서비스 식당을 운영합니다." },
       { en: "You own several locations or franchise units and need each one's numbers separately.", ko: "여러 매장이나 프랜차이즈 지점을 갖고 있어 매장별 숫자가 필요합니다." },
+      { en: "You pay royalties and ad fund fees based on gross sales.", ko: "총매출을 기준으로 로열티와 광고 분담금을 냅니다." },
       { en: "Nobody has compared your POS reports with your sales tax returns.", ko: "POS 보고서와 판매세 신고 금액을 아무도 맞춰 본 적이 없습니다." },
+    ],
+    docsTitle: { en: "What to have ready", ko: "준비할 서류" },
+    docs: [
+      { en: "POS sales and tip reports by store", ko: "매장별 POS 매출·팁 보고서" },
+      { en: "Recent sales tax returns for each location", ko: "매장별 최근 판매세 신고서" },
+      { en: "Bank and credit card statements", ko: "은행·카드 명세서" },
+      { en: "Payroll reports and the latest 941 and DE 9", ko: "급여 보고서와 최근 941, DE 9" },
+      { en: "Franchise agreement and royalty statements, if you are a franchisee", ko: "가맹점이라면 가맹 계약서와 로열티 정산서" },
+      { en: "Last year's business and personal tax returns", ko: "작년 법인·개인 세금 신고서" },
     ],
     steps: [
       { t: { en: "A short call", ko: "짧은 통화" },
@@ -186,19 +207,22 @@ export const LANDINGS = {
       { q: { en: "We have several locations. Can you keep them separate?", ko: "매장이 여러 곳인데 따로 관리되나요?" },
         a: { en: "Yes. Each location gets its own sales, food cost and labor in the monthly report, and sales tax is reported by location.",
              ko: "네. 월 보고서에 매장별 매출, 식자재비, 인건비가 따로 나오고, 판매세도 매장별로 신고합니다." } },
+      { q: { en: "How are franchise fees and royalties handled for tax?", ko: "가맹비와 로열티는 세금에서 어떻게 처리되나요?" },
+        a: { en: "The initial franchise fee is generally amortized over 15 years rather than deducted all at once. Royalties and ad fund fees based on sales are deducted in the year you pay them.",
+             ko: "처음 낸 가맹비는 보통 한 번에 비용 처리하지 않고 15년에 걸쳐 나눠 공제합니다. 매출에 따라 내는 로열티와 광고 분담금은 낸 해에 공제합니다." } },
       { q: { en: "How much does it cost?", ko: "비용은 얼마인가요?" },
         a: { en: "It depends on locations, employees and transactions. After the first call I quote a fixed monthly fee in writing.",
              ko: "매장 수, 직원 수, 거래량에 따라 다릅니다. 첫 통화 후 월 고정 비용을 서면으로 드립니다." } },
     ],
   },
 
-  "irs-ftb-letter": {
+  "services/irs-ftb-notice-response": {
     stories: ["levy", "parents"],
     price: null,
     seo: {
       title: {
-        en: "Got an IRS or FTB Letter? Notice Help in Koreatown LA | Danny Kim, CPA",
-        ko: "IRS·FTB 통지서 대응 | LA 한인 CPA Danny Kim",
+        en: "IRS & FTB Notice Response in Koreatown LA | Danny Kim, CPA",
+        ko: "IRS·FTB 통지서 대응 | LA 코리아타운 CPA Danny Kim",
       },
       desc: {
         en: "Help with IRS, California FTB, EDD and CDTFA letters: response deadlines, payment plans, penalty relief, unfiled returns and audits. Korean and English.",
@@ -260,6 +284,25 @@ export const LANDINGS = {
       { en: "Tax Court cases and criminal tax matters belong with a tax attorney. If your case needs one, I will tell you on the first call.",
         ko: "조세법원 소송과 형사 세무 사건은 세무 변호사의 일입니다. 변호사가 필요한 사건이면 첫 통화에서 말씀드립니다." },
     ],
+    fitTitle: { en: "Who this is for", ko: "이런 분께 필요합니다" },
+    fit: [
+      { en: "You got a letter from the IRS or FTB and aren't sure what it is asking for.", ko: "IRS나 FTB에서 편지를 받았는데 무엇을 요구하는지 잘 모르겠습니다." },
+      { en: "The notice shows a balance you can't pay in full right now.", ko: "통지서에 적힌 금액을 지금 한 번에 낼 수 없습니다." },
+      { en: "Your bank account or wages were levied, or you got a final notice before levy.", ko: "은행 계좌나 급여가 압류됐거나, 압류 전 최종 통지를 받았습니다." },
+      { en: "Some years were never filed.", ko: "신고하지 않은 연도가 있습니다." },
+      { en: "You are dealing with a letter on behalf of an elderly parent.", ko: "연로한 부모님 앞으로 온 편지를 대신 처리해야 합니다." },
+    ],
+    docsTitle: { en: "What to have ready", ko: "준비할 서류" },
+    docsNote: { en: "To start, the notice number and date are enough. The rest can come after we talk.",
+                ko: "처음에는 편지 번호와 날짜만 있으면 됩니다. 나머지는 상담 후에 보내 주셔도 됩니다." },
+    docs: [
+      { en: "The letter itself, every page", ko: "받은 편지 전체 (모든 페이지)" },
+      { en: "The tax return for the year on the letter", ko: "편지에 적힌 연도의 세금 신고서" },
+      { en: "W-2s, 1099s and other income forms for that year", ko: "그해 W-2, 1099 등 소득 서류" },
+      { en: "Records of any payments already made", ko: "이미 낸 세금이 있다면 납부 기록" },
+      { en: "Earlier letters about the same year", ko: "같은 연도로 받은 이전 편지" },
+      { en: "For a payment plan: recent pay stubs, bank statements and monthly bills", ko: "분할 납부를 원하시면 최근 급여명세서, 은행 명세서, 매달 나가는 비용" },
+    ],
     steps: [
       { t: { en: "Tell me the notice", ko: "편지 번호 알려 주기" },
         d: { en: "Send the notice number and date with the form below, or call. Telling you what the letter is costs nothing.",
@@ -282,8 +325,201 @@ export const LANDINGS = {
         a: { en: "No. Once you sign a power of attorney, I deal with them directly.",
              ko: "아니요. 위임장에 서명하시면 제가 직접 상대합니다." } },
       { q: { en: "Should I send a photo of the letter?", ko: "편지 사진을 보내도 되나요?" },
-        a: { en: "Not through the form or regular email. The notice number and date are enough to start. If we work together, I will give you a secure way to send the full letter.",
-             ko: "문의 양식이나 일반 이메일로는 보내지 마세요. 처음에는 편지 번호와 날짜면 충분합니다. 함께 일하게 되면 편지 전체를 안전하게 보내실 방법을 따로 드립니다." } },
+        a: { en: "You can email a photo to info.dkcpa@gmail.com once you cover your SSN and account numbers. The notice number and date are often enough to start. If we work together, I will give you a secure way to send the full letter.",
+             ko: "SSN과 계좌번호를 가린 뒤 info.dkcpa@gmail.com으로 사진을 보내 주시면 됩니다. 처음에는 편지 번호와 날짜만으로도 충분한 경우가 많습니다. 함께 일하게 되면 편지 전체를 안전하게 보내실 방법을 따로 드립니다." } },
+    ],
+  },
+  "services/cdtfa-sales-tax": {
+    price: null,
+    seo: {
+      title: {
+        en: "CDTFA Sales Tax Returns, Notices & Audits in LA | Danny Kim, CPA",
+        ko: "캘리포니아 판매세(CDTFA) 신고·통지서·감사 대응 | Danny Kim, CPA",
+      },
+      desc: {
+        en: "CDTFA sales and use tax returns, seller's permits, late periods, notices and audits for LA restaurants, retail stores and auto dealers. Korean and English.",
+        ko: "LA 식당, 소매점, 자동차 딜러의 CDTFA 판매세 신고, 판매세 허가(seller's permit), 밀린 신고, 통지서와 감사 대응. 한국어와 영어로 상담합니다.",
+      },
+    },
+    eyebrow: { en: "California sales and use tax · CDTFA", ko: "캘리포니아 판매세 · CDTFA" },
+    h1: { en: "Sales tax returns that agree with your POS and your bank", ko: "POS 매출, 은행 입금과 맞아떨어지는 판매세 신고" },
+    lede: {
+      en: "CDTFA checks what you report against your deposits and your purchases. I file your sales and use tax returns on the schedule CDTFA assigns and keep the numbers tied out, so a notice or an audit doesn't start from a gap nobody knew about.",
+      ko: "CDTFA는 신고한 매출을 은행 입금액과 매입액에 비춰 봅니다. CDTFA가 정한 주기에 맞춰 판매세를 신고하고 숫자를 서로 맞춰 두어서, 아무도 몰랐던 차이 때문에 통지서나 감사가 시작되지 않게 합니다.",
+    },
+    note: {
+      title: { en: "Filing basics", ko: "신고 기본" },
+      items: [
+        { en: "CDTFA assigns each account a filing schedule: monthly, quarterly, quarterly with prepayments, or yearly. Returns are generally due by the last day of the month after the period ends.",
+          ko: "CDTFA는 계정마다 신고 주기(월별, 분기별, 분기별+선납, 연간)를 정합니다. 신고 기한은 보통 기간이 끝난 다음 달 말일입니다." },
+        { en: "A late return or a late payment adds a 10% penalty, plus interest.",
+          ko: "신고나 납부가 늦으면 10% 벌금과 이자가 붙습니다." },
+        { en: "Sales records have to be kept for at least four years, longer if an audit is open. If your POS deletes old data, export it before it does.",
+          ko: "판매 기록은 최소 4년, 감사가 진행 중이면 그보다 오래 보관해야 합니다. POS가 오래된 자료를 지운다면 지워지기 전에 따로 받아 두세요." },
+      ],
+    },
+    includesTitle: { en: "What I handle", ko: "제가 맡는 일" },
+    includes: [
+      { t: { en: "Seller's permits", ko: "판매세 허가" },
+        d: { en: "Registering a new business or location with CDTFA, and closing out a permit when a location shuts down.",
+             ko: "새 사업체나 새 매장을 CDTFA에 등록하고, 문을 닫는 매장의 허가를 정리합니다." } },
+      { t: { en: "Returns on schedule", ko: "기한 내 신고" },
+        d: { en: "Monthly, quarterly or yearly returns, and prepayments, filed and paid online by the due date.",
+             ko: "월별, 분기별, 연간 신고와 선납을 기한 안에 온라인으로 신고·납부합니다." } },
+      { t: { en: "Tie-out to POS and bank", ko: "POS·은행 대조" },
+        d: { en: "Taxable and nontaxable sales checked against POS reports and deposits before each return goes in.",
+             ko: "신고 전에 과세·비과세 매출을 POS 보고서와 입금액에 맞춰 봅니다." } },
+      { t: { en: "Use tax", ko: "사용세" },
+        d: { en: "Use tax on items bought without California tax and used in the business, reported on the same return.",
+             ko: "캘리포니아 세금 없이 사서 사업에 쓴 물건의 사용세를 같은 신고서에 반영합니다." } },
+      { t: { en: "Late or missed periods", ko: "밀린 신고" },
+        d: { en: "Missing periods filed, and a request for penalty relief when there is a reason that qualifies.",
+             ko: "빠진 기간을 신고하고, 해당되는 사유가 있으면 벌금 감면을 요청합니다." } },
+      { t: { en: "Notices and audits", ko: "통지서와 감사" },
+        d: { en: "With a power of attorney (CDTFA-392) I answer CDTFA letters, prepare the records an auditor asks for, and deal with CDTFA for you.",
+             ko: "위임장(CDTFA-392)을 받아 CDTFA 편지에 답하고, 감사관이 요청하는 자료를 준비하며, CDTFA를 직접 상대합니다." } },
+    ],
+    fitTitle: { en: "Who this is for", ko: "이런 사업체에 필요합니다" },
+    fit: [
+      { en: "Restaurants and cafés, where voids, gift cards, delivery apps and catering make POS totals differ from the return.", ko: "취소, 상품권, 배달앱, 케이터링 때문에 POS 합계와 신고 금액이 달라지는 식당·카페." },
+      { en: "Retail stores with both taxable and nontaxable items, or a lot of cash sales.", ko: "과세·비과세 상품이 섞여 있거나 현금 매출이 많은 소매점." },
+      { en: "Used car dealers reporting retail vehicle sales and wholesale sales to other dealers.", ko: "소매 차량 판매와 다른 딜러에게 하는 도매 판매를 신고하는 중고차 딜러." },
+      { en: "Any business that got a CDTFA notice, missed a return, or was picked for an audit.", ko: "CDTFA 통지서를 받았거나, 신고를 빠뜨렸거나, 감사 대상이 된 사업체." },
+    ],
+    steps: [
+      { t: { en: "A short call", ko: "짧은 통화" },
+        d: { en: "Tell me what you sell, how many locations you have, your filing schedule and which POS you use. No charge.",
+             ko: "무엇을 파는지, 매장 수, 신고 주기, 쓰시는 POS를 알려 주세요. 무료입니다." } },
+      { t: { en: "Scope and fee in writing", ko: "범위와 비용을 서면으로" },
+        d: { en: "The returns I will file and a fixed fee go into an engagement letter before work starts.",
+             ko: "일을 시작하기 전에 맡을 신고와 고정 비용을 업무 계약서로 정리합니다." } },
+      { t: { en: "First tie-out", ko: "첫 대조" },
+        d: { en: "I compare your last few returns with POS reports and deposits and show you any gaps.",
+             ko: "최근 몇 번의 신고를 POS 보고서, 입금액과 비교해서 차이가 있으면 보여 드립니다." } },
+      { t: { en: "Every period", ko: "매 신고 기간" },
+        d: { en: "Returns filed and paid by the due date, with the tie-out kept on file.",
+             ko: "기한 안에 신고·납부하고, 대조 자료는 보관해 둡니다." } },
+    ],
+    docsTitle: { en: "What to have ready", ko: "준비할 서류" },
+    docs: [
+      { en: "Seller's permit number and your recent sales tax returns", ko: "판매세 허가 번호(seller's permit)와 최근 판매세 신고서" },
+      { en: "POS reports for the same periods: sales, voids, discounts, gift cards", ko: "같은 기간의 POS 보고서 (매출, 취소, 할인, 상품권)" },
+      { en: "Bank statements for the account your sales go into", ko: "매출이 들어오는 계좌의 은행 명세서" },
+      { en: "Resale certificates from customers who bought for resale", ko: "재판매 목적으로 산 거래처의 재판매 증명서 (resale certificate)" },
+      { en: "Invoices for purchases made without California tax", ko: "캘리포니아 세금 없이 산 물품의 인보이스" },
+      { en: "Any CDTFA letters or audit notices", ko: "받은 CDTFA 편지나 감사 통지서" },
+    ],
+    faq: [
+      { q: { en: "I missed a sales tax return. What should I do first?", ko: "판매세 신고를 놓쳤습니다. 먼저 뭘 해야 하나요?" },
+        a: { en: "File the missing return as soon as you can, even if you can't pay all of it yet. Penalties and interest keep growing, and if a return isn't filed, CDTFA can estimate the tax on its own. If there is a qualifying reason, I ask for penalty relief at the same time.",
+             ko: "다 낼 수 없더라도 빠진 신고부터 최대한 빨리 하세요. 벌금과 이자는 계속 늘어나고, 신고가 없으면 CDTFA가 세금을 추정해서 부과할 수 있습니다. 해당되는 사유가 있으면 벌금 감면도 함께 요청합니다." } },
+      { q: { en: "Why would my return differ from what my POS says?", ko: "POS에 나온 숫자와 신고 금액이 왜 다를 수 있나요?" },
+        a: { en: "Voids, refunds, gift card sales, delivery app orders, catering, discounts and nontaxable items all move the numbers. The difference is fine as long as you can explain it. An auditor will ask.",
+             ko: "취소, 환불, 상품권 판매, 배달앱 주문, 케이터링, 할인, 비과세 상품이 모두 숫자를 바꿉니다. 차이 자체는 괜찮지만, 설명할 수 있어야 합니다. 감사관은 반드시 묻습니다." } },
+      { q: { en: "Can you deal with CDTFA for me?", ko: "CDTFA를 대신 상대해 주실 수 있나요?" },
+        a: { en: "Yes. Once you sign a power of attorney (CDTFA-392), I talk to CDTFA, answer their letters and work through the audit with you.",
+             ko: "네. 위임장(CDTFA-392)에 서명하시면 제가 CDTFA와 직접 이야기하고, 편지에 답하고, 감사도 함께 진행합니다." } },
+      { q: { en: "How much does it cost?", ko: "비용은 얼마인가요?" },
+        a: { en: "It depends on how often you file, how many locations you have and whether past periods need fixing. After the first call I quote a fixed fee in writing.",
+             ko: "신고 주기, 매장 수, 고쳐야 할 과거 기간이 있는지에 따라 다릅니다. 첫 통화 후 고정 비용을 서면으로 드립니다." } },
+    ],
+  },
+
+  "services/payroll-tax": {
+    price: null,
+    seo: {
+      title: {
+        en: "Payroll & Payroll Tax Filings in LA (941, DE 9, W-2) | Danny Kim, CPA",
+        ko: "급여·급여세 신고 (941, DE 9, W-2) | LA 코리아타운 CPA Danny Kim",
+      },
+      desc: {
+        en: "Payroll and payroll tax filings for LA businesses: 941, 940, DE 9, DE 9C, W-2s and 1099s, missed quarters, and IRS or EDD payroll notices. Korean and English.",
+        ko: "LA 사업체의 급여와 급여세 신고. 941, 940, DE 9, DE 9C, W-2와 1099, 밀린 분기 정리, IRS·EDD 급여세 통지서 대응. 한국어와 영어로 상담합니다.",
+      },
+    },
+    eyebrow: { en: "Payroll · 941 · DE 9 · W-2", ko: "급여 · 급여세 신고" },
+    h1: { en: "Payroll and payroll tax, filed on time every quarter", ko: "급여와 급여세, 분기마다 기한 안에" },
+    lede: {
+      en: "Payroll tax runs on a lot of deadlines: deposits during the quarter, the 941 and DE 9 after it, W-2s in January. I run payroll and file the federal and California returns that come with it. If quarters were missed, I start by catching them up.",
+      ko: "급여세는 기한이 많습니다. 분기 중에는 세금 납부, 분기가 끝나면 941과 DE 9, 1월에는 W-2가 있습니다. 급여를 처리하고 그에 따르는 연방·캘리포니아 신고를 맡습니다. 빠진 분기가 있으면 그것부터 정리합니다.",
+    },
+    note: {
+      title: { en: "Due dates to know", ko: "알아 두실 기한" },
+      items: [
+        { en: "Form 941 and California DE 9 and DE 9C are due April 30, July 31, October 31 and January 31.",
+          ko: "Form 941과 캘리포니아 DE 9, DE 9C는 4월 30일, 7월 31일, 10월 31일, 1월 31일까지입니다." },
+        { en: "Form 940, W-2s and 1099-NEC for the prior year are due January 31.",
+          ko: "전년도 Form 940, W-2, 1099-NEC는 1월 31일까지입니다." },
+        { en: "Starting with 2026 W-2s, tips and overtime are reported separately in box 12 (codes TP and TT).",
+          ko: "2026년분 W-2부터 팁과 초과근무 수당을 12번 칸에 따로 적습니다 (코드 TP, TT)." },
+      ],
+    },
+    includesTitle: { en: "What I handle", ko: "제가 맡는 일" },
+    includes: [
+      { t: { en: "Payroll runs", ko: "급여 처리" },
+        d: { en: "Weekly, biweekly or monthly payroll with direct deposit.",
+             ko: "주급, 격주급, 월급 계산과 직접 입금." } },
+      { t: { en: "Federal filings", ko: "연방 신고" },
+        d: { en: "Form 941 every quarter, Form 940 for federal unemployment, and the tax deposits that go with them.",
+             ko: "분기별 Form 941, 연방 실업세 Form 940, 그에 따른 세금 납부." } },
+      { t: { en: "California filings", ko: "캘리포니아 신고" },
+        d: { en: "DE 9 and DE 9C every quarter, EDD registration, and state deposits for UI, ETT, SDI and withholding.",
+             ko: "분기별 DE 9·DE 9C, EDD 등록, UI·ETT·SDI·주 원천징수 납부." } },
+      { t: { en: "Year-end forms", ko: "연말 서류" },
+        d: { en: "W-2s and W-3 for employees, and 1099-NEC for contractors.",
+             ko: "직원 W-2와 W-3, 독립 계약자 1099-NEC 발행." } },
+      { t: { en: "New hires and changes", ko: "신규 직원과 변경 사항" },
+        d: { en: "W-4, DE 4 and I-9 paperwork, new hire reports, and wage garnishment orders.",
+             ko: "W-4, DE 4, I-9 서류, 신규 직원 신고, 임금 압류 명령 처리." } },
+      { t: { en: "Missed quarters and notices", ko: "밀린 분기와 통지서" },
+        d: { en: "Missing 941 or DE 9 quarters filed, IRS and EDD payroll notices answered, and penalty relief requested where it applies.",
+             ko: "빠진 941·DE 9 분기를 신고하고, IRS·EDD 급여세 통지서에 답하며, 해당되면 벌금 감면을 요청합니다." } },
+    ],
+    fitTitle: { en: "Who this is for", ko: "이런 분께 필요합니다" },
+    fit: [
+      { en: "You have employees, or you own an S corp and pay yourself a salary.", ko: "직원이 있거나, S corp 오너로 본인 급여를 받습니다." },
+      { en: "You run payroll yourself and aren't sure every quarter's filings went in.", ko: "급여를 직접 처리하는데 매 분기 신고가 제대로 들어갔는지 확실하지 않습니다." },
+      { en: "A quarter was missed, or you got a payroll tax notice from the IRS or EDD.", ko: "빠진 분기가 있거나, IRS·EDD에서 급여세 통지서를 받았습니다." },
+      { en: "You want to move off Gusto, ADP or another payroll provider.", ko: "Gusto, ADP 등 지금 쓰는 급여 업체에서 옮기고 싶습니다." },
+    ],
+    steps: [
+      { t: { en: "A short call", ko: "짧은 통화" },
+        d: { en: "Tell me how many employees you have, how often you pay and what you use now. No charge.",
+             ko: "직원 수, 급여 주기, 지금 쓰는 방법을 알려 주세요. 무료입니다." } },
+      { t: { en: "Setup", ko: "초기 설정" },
+        d: { en: "EIN, EDD account, employees and pay schedule set up. If you switch mid-year, the year-to-date numbers come over first.",
+             ko: "EIN, EDD 계정, 직원 정보, 급여 일정을 설정합니다. 연중에 옮기시면 그해 누적 금액부터 옮깁니다." } },
+      { t: { en: "Every payday and quarter", ko: "급여일과 분기마다" },
+        d: { en: "Payroll run, taxes deposited and quarterly returns filed by the due date.",
+             ko: "급여 처리, 세금 납부, 분기 신고를 기한 안에 마칩니다." } },
+      { t: { en: "Year end", ko: "연말" },
+        d: { en: "W-2s and 1099s prepared and filed in January.",
+             ko: "1월에 W-2와 1099를 작성해 제출합니다." } },
+    ],
+    docsTitle: { en: "What to have ready", ko: "준비할 서류" },
+    docs: [
+      { en: "EIN confirmation letter (CP 575 or 147C)", ko: "EIN 확인서 (CP 575 또는 147C)" },
+      { en: "California EDD employer account number", ko: "캘리포니아 EDD 고용주 계정 번호" },
+      { en: "Each employee's W-4, DE 4 and pay rate", ko: "직원별 W-4, DE 4, 급여 조건" },
+      { en: "Payroll registers or pay stubs for this year so far", ko: "올해 지금까지의 급여 대장이나 급여명세서" },
+      { en: "Recent 941, 940, DE 9 and DE 9C filings", ko: "최근 941, 940, DE 9, DE 9C 신고서" },
+      { en: "Any IRS or EDD letters about payroll", ko: "받은 IRS·EDD 급여세 관련 편지" },
+    ],
+    faq: [
+      { q: { en: "How many employees do you need to start?", ko: "몇 명부터 맡기실 수 있나요?" },
+        a: { en: "Anyone from a one-person company paying only the owner to businesses with 50 or more employees.", ko: "오너 혼자 급여를 받는 1인 회사부터 직원 50명 이상인 회사까지 맡습니다." } },
+      { q: { en: "I missed a quarter. Is it too late?", ko: "분기 신고를 놓쳤는데 늦었나요?" },
+        a: { en: "No. File the missing 941 or DE 9 as soon as you can, because penalties and interest grow the longer it sits. For federal penalties, first-time abatement may be available.",
+             ko: "늦지 않았습니다. 빠진 941이나 DE 9는 최대한 빨리 신고하세요. 오래 둘수록 벌금과 이자가 늘어납니다. 연방 벌금은 최초 위반 감면(first-time abatement)을 받을 수 있는 경우가 있습니다." } },
+      { q: { en: "Do S corp owners have to be on payroll?", ko: "S corp 오너도 급여를 받아야 하나요?" },
+        a: { en: "If you work in the business and take money out, the IRS expects a reasonable salary through payroll, not only distributions. I help you set a number you can support.",
+             ko: "회사 일을 하면서 돈을 가져가신다면, IRS는 배당(distribution)만이 아니라 급여로 적정한 보수를 받기를 요구합니다. 근거를 댈 수 있는 금액을 함께 정해 드립니다." } },
+      { q: { en: "Can I switch from Gusto, ADP or Paychex?", ko: "Gusto, ADP, Paychex에서 옮길 수 있나요?" },
+        a: { en: "Yes. January 1 or the start of a quarter is the easiest time, because the year-to-date numbers have to come over correctly.",
+             ko: "네. 그해 누적 금액을 정확히 옮겨야 해서 1월 1일이나 분기 시작일이 가장 수월합니다." } },
+      { q: { en: "How much does it cost?", ko: "비용은 얼마인가요?" },
+        a: { en: "It depends on the number of employees and how often you pay. After the first call I quote a fixed monthly fee in writing.",
+             ko: "직원 수와 급여 주기에 따라 다릅니다. 첫 통화 후 월 고정 비용을 서면으로 드립니다." } },
     ],
   },
 };
@@ -345,6 +581,14 @@ export default function LandingPage({ id, lang, colors, fonts, form }) {
         .lp-fit-cta { margin-top: 28px; padding: 20px 22px; background: #fff; border: 1px solid ${colors.lightGray}; border-radius: 4px; }
         .lp-fit-cta p { margin: 0 0 14px; font-size: 15px; line-height: 1.6; color: #374151; }
         .lp-btn-navy { background: ${colors.navy}; color: #fff; padding: 12px 22px; font-size: 14.5px; }
+        .lp-docs { margin-top: 44px; background: #fff; border: 1px solid ${colors.lightGray}; border-radius: 4px; padding: 26px 26px 16px; }
+        .lp-docs h2 { font-family: ${fonts.display}; font-weight: 400; font-size: clamp(22px, 2.6vw, 26px); color: ${colors.navy}; margin: 0 0 6px; }
+        .lp[data-ko="1"] .lp-docs h2 { font-family: ${fonts.sans}; font-weight: 700; }
+        .lp-docs-note { margin: 0 0 6px; font-size: 14.5px; line-height: 1.6; color: ${colors.gray}; }
+        .lp-docs ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; column-gap: 36px; }
+        @media (min-width: 700px) { .lp-docs ul { grid-template-columns: 1fr 1fr; } }
+        .lp-docs li { position: relative; padding: 11px 0 11px 28px; border-top: 1px solid ${colors.lightGray}; font-size: 15px; line-height: 1.55; color: #374151; }
+        .lp-docs li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 12px; height: 12px; border: 1.5px solid ${colors.gold}; border-radius: 2px; }
         .lp-not { margin-top: 28px; font-size: 14.5px; line-height: 1.7; color: #374151; background: #fff; border: 1px dashed #c9c3b8; padding: 16px 18px; }
         .lp-faq details { border-bottom: 1px solid ${colors.lightGray}; padding: 16px 0; }
         .lp-faq summary { cursor: pointer; font-weight: 600; color: ${colors.navy}; font-size: 16px; line-height: 1.5; }
@@ -437,6 +681,15 @@ export default function LandingPage({ id, lang, colors, fonts, form }) {
                   <li key={i}><b>{tx(s.t)}</b><span>{tx(s.d)}</span></li>
                 ))}
               </ol>
+            </div>
+          )}
+          {L.docs && (
+            <div className="lp-in">
+              <div className="lp-docs">
+                <h2>{tx(L.docsTitle)}</h2>
+                {L.docsNote && <p className="lp-docs-note">{tx(L.docsNote)}</p>}
+                <ul>{L.docs.map((d, i) => <li key={i}>{tx(d)}</li>)}</ul>
+              </div>
             </div>
           )}
         </section>

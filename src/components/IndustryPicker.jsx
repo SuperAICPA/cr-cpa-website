@@ -15,7 +15,7 @@ export const INDUSTRY_GROUPS = [
     label: { en: "Service businesses", ko: "서비스업" },
     items: [
       {
-        id: "construction", icon: "hardhat", link: "construction",
+        id: "construction", icon: "hardhat", link: "industries/construction",
         name: { en: "Construction & Contractors", ko: "건설·시공" },
         summary: { en: "Books that show each job's real margin, and subcontractor paperwork that is ready before year end.", ko: "현장마다 실제로 얼마가 남는지 보이게 장부를 잡고, 하청업체 서류는 연말 전에 맞춰 둡니다." },
         points: {
@@ -24,7 +24,7 @@ export const INDUSTRY_GROUPS = [
         },
       },
       {
-        id: "restaurants", icon: "utensils", link: "restaurant-tax",
+        id: "restaurants", icon: "utensils", link: "industries/korean-bbq-franchise",
         name: { en: "Restaurants & Food Service", ko: "식당·외식업" },
         summary: { en: "Sales tax, tips and payroll handled every quarter, with numbers split by location.", ko: "판매세, 팁, 급여를 분기마다 정리하고 매장이 여럿이면 매장별로 숫자를 나눕니다." },
         points: {
@@ -42,7 +42,7 @@ export const INDUSTRY_GROUPS = [
         },
       },
       {
-        id: "beauty", icon: "scissors", link: "svc_3",
+        id: "beauty", icon: "scissors", link: "services/payroll-tax",
         name: { en: "Beauty, Nail & Spa", ko: "미용실·네일·스파" },
         summary: { en: "Staff, booth renters and tips sorted out correctly, so payroll and sales tax match what actually happens in the shop.", ko: "직원과 부스 렌트, 팁을 제대로 구분해서 급여와 판매세가 매장 실제 운영과 맞도록 합니다." },
         points: {
@@ -87,7 +87,7 @@ export const INDUSTRY_GROUPS = [
         },
       },
       {
-        id: "education", icon: "cap", link: "svc_3",
+        id: "education", icon: "cap", link: "services/payroll-tax",
         name: { en: "Tutoring & Education", ko: "학원·교육" },
         summary: { en: "Tuition coming in, instructors paid correctly, and payroll filings kept current.", ko: "수강료 입금을 정리하고, 강사 급여를 제대로 구분하고, 급여 신고를 기한 안에 냅니다." },
         points: {
@@ -111,7 +111,7 @@ export const INDUSTRY_GROUPS = [
     label: { en: "Product businesses: retail, distribution, manufacturing", ko: "제품 판매·유통·제조" },
     items: [
       {
-        id: "retail", icon: "bag", link: "svc_2",
+        id: "retail", icon: "bag", link: "services/cdtfa-sales-tax",
         name: { en: "Retail Stores", ko: "소매·매장" },
         summary: { en: "Sales tax filed on time and inventory counted so the cost of goods is real, not a guess.", ko: "판매세를 기한 안에 내고, 재고를 실제로 세어 매출원가가 추정이 아닌 숫자가 되게 합니다." },
         points: {
@@ -147,7 +147,7 @@ export const INDUSTRY_GROUPS = [
         },
       },
       {
-        id: "autodealer", icon: "car", link: "svc_2",
+        id: "autodealer", icon: "car", link: "services/cdtfa-sales-tax",
         name: { en: "Auto Dealers", ko: "자동차 딜러" },
         summary: { en: "Each car's real cost, purchase plus reconditioning, tracked from purchase to sale, with sales tax reported correctly.", ko: "차 한 대마다 매입가와 수리비를 더한 실제 원가를 매입부터 판매까지 추적하고, 판매세를 정확히 신고합니다." },
         points: {
