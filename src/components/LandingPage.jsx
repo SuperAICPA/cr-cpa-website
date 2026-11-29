@@ -28,8 +28,8 @@ export const LANDINGS = {
         ko: "LA 한인 사업체 장부·급여·세금 월 관리 | Danny Kim, CPA",
       },
       desc: {
-        en: "Monthly bookkeeping, payroll, sales tax and year-end returns for small businesses in Los Angeles, handled by one California CPA in Korean and English.",
-        ko: "LA 소규모 사업체의 월별 장부, 급여, 판매세, 연말 세금 신고를 캘리포니아 CPA 한 사람이 한국어와 영어로 맡습니다.",
+        en: "Monthly bookkeeping, payroll, sales tax and year-end returns for LA small businesses, by one California CPA. Email questions answered free.",
+        ko: "LA 소규모 사업체의 월별 장부, 급여, 판매세, 연말 세금 신고를 캘리포니아 CPA 한 사람이 맡습니다. 이메일 문의는 무료로 답변드립니다.",
       },
     },
     eyebrow: { en: "For business owners", ko: "사업체 월 관리" },
@@ -80,9 +80,9 @@ export const LANDINGS = {
       { en: "You want to talk to the person who does the work, in Korean or English.", ko: "실제로 일하는 사람과 한국어나 영어로 직접 이야기하고 싶습니다." },
     ],
     steps: [
-      { t: { en: "A short call", ko: "짧은 통화" },
+      { t: { en: "Start with an email", ko: "이메일로 시작" },
         d: { en: "Tell me how many companies, employees and bank accounts you have and what software you use now. There is no charge for this.",
-             ko: "회사 수, 직원 수, 은행 계좌 수와 지금 쓰는 프로그램을 알려 주세요. 이 통화는 무료입니다." } },
+             ko: "회사 수, 직원 수, 은행 계좌 수와 지금 쓰는 프로그램을 알려 주세요. 비용은 없습니다." } },
       { t: { en: "Scope and fee in writing", ko: "범위와 비용을 서면으로" },
         d: { en: "Before any work starts, the scope and a fixed monthly fee go into an engagement letter.",
              ko: "일을 시작하기 전에 업무 범위와 월 고정 비용을 업무 계약서(engagement letter)로 정리합니다." } },
@@ -95,14 +95,14 @@ export const LANDINGS = {
     ],
     faq: [
       { q: { en: "Do I have to use QuickBooks?", ko: "꼭 QuickBooks를 써야 하나요?" },
-        a: { en: "QuickBooks Online is what I use most. If you are on Xero or something else, tell me on the call and I will say plainly whether I can work in it.",
-             ko: "제가 가장 많이 쓰는 건 QuickBooks Online입니다. Xero나 다른 프로그램을 쓰신다면 통화 때 말씀해 주세요. 제가 그 프로그램으로 일할 수 있는지 솔직하게 말씀드리겠습니다." } },
+        a: { en: "QuickBooks Online is what I use most. If you are on Xero or something else, tell me when you write and I will say plainly whether I can work in it.",
+             ko: "제가 가장 많이 쓰는 건 QuickBooks Online입니다. Xero나 다른 프로그램을 쓰신다면 문의하실 때 말씀해 주세요. 제가 그 프로그램으로 일할 수 있는지 솔직하게 말씀드리겠습니다." } },
       { q: { en: "Can you take over from Gusto, ADP or my current bookkeeper?", ko: "지금 쓰는 Gusto, ADP나 북키퍼에서 넘겨받을 수 있나요?" },
         a: { en: "Yes. I can keep payroll on Gusto or QuickBooks Payroll, or move it. Switching mid-year means carrying the year-to-date numbers over correctly, so January 1 or the start of a quarter is the easiest time.",
              ko: "네. Gusto나 QuickBooks Payroll을 그대로 쓰거나 옮길 수 있습니다. 연중에 바꾸면 그해 누적 금액을 정확히 옮겨야 해서, 1월 1일이나 분기 시작일이 가장 수월합니다." } },
       { q: { en: "How much does it cost?", ko: "비용은 얼마인가요?" },
-        a: { en: "It depends on the number of companies, employees and monthly transactions. After the first call I quote a fixed monthly fee in writing.",
-             ko: "회사 수, 직원 수, 월 거래량에 따라 다릅니다. 첫 통화 후에 월 고정 비용을 서면으로 드립니다." } },
+        a: { en: "It depends on the number of companies, employees and monthly transactions. Once I know the scope, I quote a fixed monthly fee in writing.",
+             ko: "회사 수, 직원 수, 월 거래량에 따라 다릅니다. 범위를 확인한 뒤 월 고정 비용을 서면으로 드립니다." } },
       { q: { en: "Do I need to come to the office?", ko: "사무실에 가야 하나요?" },
         a: { en: "Most of the work happens online. You are welcome to meet me at the office in Koreatown whenever it helps.",
              ko: "대부분 온라인으로 진행합니다. 필요하시면 언제든 코리아타운 사무실에서 만나실 수 있습니다." } },
@@ -117,8 +117,8 @@ export const LANDINGS = {
         ko: "한식 BBQ·프랜차이즈 식당 회계·세무 | LA CPA Danny Kim",
       },
       desc: {
-        en: "Korean BBQ, franchise and multi-location restaurants in LA: CDTFA sales tax, tip reporting, payroll, franchise royalties and P&L by store. Korean and English.",
-        ko: "LA 한식 BBQ·프랜차이즈·다점포 식당의 CDTFA 판매세, 팁 신고, 급여, 프랜차이즈 로열티, 매장별 손익. 한국어와 영어로 상담합니다.",
+        en: "Korean BBQ, franchise and multi-location restaurants in LA: CDTFA sales tax, tips, payroll, royalties and P&L by store. Email questions answered free.",
+        ko: "LA 한식 BBQ·프랜차이즈·다점포 식당의 판매세, 팁 신고, 급여, 로열티, 매장별 손익. 이메일 문의는 무료로 답변드립니다.",
       },
     },
     eyebrow: { en: "Korean BBQ · Franchise · Multi-location", ko: "한식 BBQ · 프랜차이즈 · 다점포" },
@@ -184,7 +184,7 @@ export const LANDINGS = {
       { en: "Last year's business and personal tax returns", ko: "작년 법인·개인 세금 신고서" },
     ],
     steps: [
-      { t: { en: "A short call", ko: "짧은 통화" },
+      { t: { en: "Start with an email", ko: "이메일로 시작" },
         d: { en: "Tell me how many locations you have, which POS you use and who does payroll now. No charge.",
              ko: "매장 수, 쓰시는 POS, 지금 급여를 누가 하는지 알려 주세요. 무료입니다." } },
       { t: { en: "Scope and fee in writing", ko: "범위와 비용을 서면으로" },
@@ -211,8 +211,8 @@ export const LANDINGS = {
         a: { en: "The initial franchise fee is generally amortized over 15 years rather than deducted all at once. Royalties and ad fund fees based on sales are deducted in the year you pay them.",
              ko: "처음 낸 가맹비는 보통 한 번에 비용 처리하지 않고 15년에 걸쳐 나눠 공제합니다. 매출에 따라 내는 로열티와 광고 분담금은 낸 해에 공제합니다." } },
       { q: { en: "How much does it cost?", ko: "비용은 얼마인가요?" },
-        a: { en: "It depends on locations, employees and transactions. After the first call I quote a fixed monthly fee in writing.",
-             ko: "매장 수, 직원 수, 거래량에 따라 다릅니다. 첫 통화 후 월 고정 비용을 서면으로 드립니다." } },
+        a: { en: "It depends on locations, employees and transactions. Once I know the scope, I quote a fixed monthly fee in writing.",
+             ko: "매장 수, 직원 수, 거래량에 따라 다릅니다. 범위를 확인한 뒤 월 고정 비용을 서면으로 드립니다." } },
     ],
   },
 
@@ -225,8 +225,8 @@ export const LANDINGS = {
         ko: "IRS·FTB 통지서 대응 | LA 코리아타운 CPA Danny Kim",
       },
       desc: {
-        en: "Help with IRS, California FTB, EDD and CDTFA letters: response deadlines, payment plans, penalty relief, unfiled returns and audits. Korean and English.",
-        ko: "IRS, 캘리포니아 FTB, EDD, CDTFA 통지서 대응. 답변 기한, 분할 납부, 벌금 감면, 미신고 연도, 세무조사. 한국어와 영어로 상담합니다.",
+        en: "Help with IRS, FTB, EDD and CDTFA letters: deadlines, payment plans, penalty relief, unfiled years and audits. Email the notice number, answered free.",
+        ko: "IRS, FTB, EDD, CDTFA 통지서 대응. 답변 기한, 분할 납부, 벌금 감면, 미신고 연도, 세무조사. 편지 번호를 이메일로 보내 주시면 무료로 답변드립니다.",
       },
     },
     eyebrow: { en: "IRS · FTB · EDD · CDTFA letters", ko: "세무 당국 통지서" },
@@ -281,8 +281,8 @@ export const LANDINGS = {
     ],
     notTitle: { en: "What I don't take", ko: "맡지 않는 일" },
     not: [
-      { en: "Tax Court cases and criminal tax matters belong with a tax attorney. If your case needs one, I will tell you on the first call.",
-        ko: "조세법원 소송과 형사 세무 사건은 세무 변호사의 일입니다. 변호사가 필요한 사건이면 첫 통화에서 말씀드립니다." },
+      { en: "Tax Court cases and criminal tax matters belong with a tax attorney. If your case needs one, I will tell you at the start.",
+        ko: "조세법원 소송과 형사 세무 사건은 세무 변호사의 일입니다. 변호사가 필요한 사건이면 처음 연락하실 때 말씀드립니다." },
     ],
     fitTitle: { en: "Who this is for", ko: "이런 분께 필요합니다" },
     fit: [
@@ -305,8 +305,8 @@ export const LANDINGS = {
     ],
     steps: [
       { t: { en: "Tell me the notice", ko: "편지 번호 알려 주기" },
-        d: { en: "Send the notice number and date with the form below, or call. Telling you what the letter is costs nothing.",
-             ko: "아래 양식이나 전화로 편지 번호와 날짜를 알려 주세요. 무슨 편지인지 알려 드리는 건 무료입니다." } },
+        d: { en: "Email the notice number and date, or use the form below. Telling you what the letter is costs nothing.",
+             ko: "편지 번호와 날짜를 이메일이나 아래 양식으로 보내 주세요. 무슨 편지인지 알려 드리는 건 무료입니다." } },
       { t: { en: "Fixed fee in writing", ko: "고정 비용을 서면으로" },
         d: { en: "An engagement letter and a power of attorney so I can speak to the agency for you.",
              ko: "업무 계약서와 위임장을 받아 제가 기관과 직접 이야기합니다." } },
@@ -337,8 +337,8 @@ export const LANDINGS = {
         ko: "캘리포니아 판매세(CDTFA) 신고·통지서·감사 대응 | Danny Kim, CPA",
       },
       desc: {
-        en: "CDTFA sales and use tax returns, seller's permits, late periods, notices and audits for LA restaurants, retail stores and auto dealers. Korean and English.",
-        ko: "LA 식당, 소매점, 자동차 딜러의 CDTFA 판매세 신고, 판매세 허가(seller's permit), 밀린 신고, 통지서와 감사 대응. 한국어와 영어로 상담합니다.",
+        en: "CDTFA sales and use tax returns, seller's permits, missed periods, notices and audits for LA restaurants, retailers and auto dealers. Email questions answered free.",
+        ko: "LA 식당, 소매점, 자동차 딜러의 CDTFA 판매세 신고, 판매세 허가, 밀린 신고, 통지서와 감사 대응. 이메일 문의는 무료로 답변드립니다.",
       },
     },
     eyebrow: { en: "California sales and use tax · CDTFA", ko: "캘리포니아 판매세 · CDTFA" },
@@ -387,7 +387,7 @@ export const LANDINGS = {
       { en: "Any business that got a CDTFA notice, missed a return, or was picked for an audit.", ko: "CDTFA 통지서를 받았거나, 신고를 빠뜨렸거나, 감사 대상이 된 사업체." },
     ],
     steps: [
-      { t: { en: "A short call", ko: "짧은 통화" },
+      { t: { en: "Start with an email", ko: "이메일로 시작" },
         d: { en: "Tell me what you sell, how many locations you have, your filing schedule and which POS you use. No charge.",
              ko: "무엇을 파는지, 매장 수, 신고 주기, 쓰시는 POS를 알려 주세요. 무료입니다." } },
       { t: { en: "Scope and fee in writing", ko: "범위와 비용을 서면으로" },
@@ -420,8 +420,8 @@ export const LANDINGS = {
         a: { en: "Yes. Once you sign a power of attorney (CDTFA-392), I talk to CDTFA, answer their letters and work through the audit with you.",
              ko: "네. 위임장(CDTFA-392)에 서명하시면 제가 CDTFA와 직접 이야기하고, 편지에 답하고, 감사도 함께 진행합니다." } },
       { q: { en: "How much does it cost?", ko: "비용은 얼마인가요?" },
-        a: { en: "It depends on how often you file, how many locations you have and whether past periods need fixing. After the first call I quote a fixed fee in writing.",
-             ko: "신고 주기, 매장 수, 고쳐야 할 과거 기간이 있는지에 따라 다릅니다. 첫 통화 후 고정 비용을 서면으로 드립니다." } },
+        a: { en: "It depends on how often you file, how many locations you have and whether past periods need fixing. Once I know the scope, I quote a fixed fee in writing.",
+             ko: "신고 주기, 매장 수, 고쳐야 할 과거 기간이 있는지에 따라 다릅니다. 범위를 확인한 뒤 고정 비용을 서면으로 드립니다." } },
     ],
   },
 
@@ -433,8 +433,8 @@ export const LANDINGS = {
         ko: "급여·급여세 신고 (941, DE 9, W-2) | LA 코리아타운 CPA Danny Kim",
       },
       desc: {
-        en: "Payroll and payroll tax filings for LA businesses: 941, 940, DE 9, DE 9C, W-2s and 1099s, missed quarters, and IRS or EDD payroll notices. Korean and English.",
-        ko: "LA 사업체의 급여와 급여세 신고. 941, 940, DE 9, DE 9C, W-2와 1099, 밀린 분기 정리, IRS·EDD 급여세 통지서 대응. 한국어와 영어로 상담합니다.",
+        en: "Payroll and payroll tax filings for LA businesses: 941, 940, DE 9, DE 9C, W-2s, missed quarters and payroll notices. Email questions answered free.",
+        ko: "LA 사업체의 급여와 급여세 신고. 941, 940, DE 9, DE 9C, W-2, 밀린 분기, IRS·EDD 급여세 통지서. 이메일 문의는 무료로 답변드립니다.",
       },
     },
     eyebrow: { en: "Payroll · 941 · DE 9 · W-2", ko: "급여 · 급여세 신고" },
@@ -483,7 +483,7 @@ export const LANDINGS = {
       { en: "You want to move off Gusto, ADP or another payroll provider.", ko: "Gusto, ADP 등 지금 쓰는 급여 업체에서 옮기고 싶습니다." },
     ],
     steps: [
-      { t: { en: "A short call", ko: "짧은 통화" },
+      { t: { en: "Start with an email", ko: "이메일로 시작" },
         d: { en: "Tell me how many employees you have, how often you pay and what you use now. No charge.",
              ko: "직원 수, 급여 주기, 지금 쓰는 방법을 알려 주세요. 무료입니다." } },
       { t: { en: "Setup", ko: "초기 설정" },
@@ -518,8 +518,8 @@ export const LANDINGS = {
         a: { en: "Yes. January 1 or the start of a quarter is the easiest time, because the year-to-date numbers have to come over correctly.",
              ko: "네. 그해 누적 금액을 정확히 옮겨야 해서 1월 1일이나 분기 시작일이 가장 수월합니다." } },
       { q: { en: "How much does it cost?", ko: "비용은 얼마인가요?" },
-        a: { en: "It depends on the number of employees and how often you pay. After the first call I quote a fixed monthly fee in writing.",
-             ko: "직원 수와 급여 주기에 따라 다릅니다. 첫 통화 후 월 고정 비용을 서면으로 드립니다." } },
+        a: { en: "It depends on the number of employees and how often you pay. Once I know the scope, I quote a fixed monthly fee in writing.",
+             ko: "직원 수와 급여 주기에 따라 다릅니다. 범위를 확인한 뒤 월 고정 비용을 서면으로 드립니다." } },
     ],
   },
 };
@@ -551,6 +551,7 @@ export default function LandingPage({ id, lang, colors, fonts, form }) {
           font-size: 15px; font-weight: 700; padding: 15px 26px; border-radius: 3px; }
         .lp-btn-gold { background: linear-gradient(135deg, ${colors.gold}, ${colors.lightGold}); color: ${colors.darkNavy}; }
         .lp-btn-line { background: transparent; color: #fff; border: 1px solid #ffffff66; }
+        .lp-mailnote { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: #ffffffa6; max-width: 60ch; }
         .lp-price { margin-top: 18px; font-size: 15px; color: ${colors.lightGold}; font-weight: 600; }
         .lp-sec { padding: clamp(48px, 7vw, 80px) clamp(16px, 5vw, 40px); }
         .lp-sec.alt { background: #F6F4F0; }
@@ -596,6 +597,7 @@ export default function LandingPage({ id, lang, colors, fonts, form }) {
         #lp-form { scroll-margin-top: 80px; }
         .lp-contact { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: start; }
         .lp-contact .lp-ph { font-size: 26px; font-weight: 700; color: ${colors.navy}; text-decoration: none; }
+        .lp-contact .lp-mail { font-size: clamp(20px, 2.4vw, 24px); border-bottom: 2px solid ${colors.gold}; padding-bottom: 2px; overflow-wrap: anywhere; }
         .lp-small { font-size: 12.5px; color: ${colors.gray}; line-height: 1.6; margin-top: 28px; }
         @media (max-width: 820px) {
           .lp-two, .lp-contact { grid-template-columns: 1fr; gap: 28px; }
@@ -610,9 +612,12 @@ export default function LandingPage({ id, lang, colors, fonts, form }) {
             <h1 className="lp-h1">{tx(L.h1)}</h1>
             <p className="lp-lede">{tx(L.lede)}</p>
             <div className="lp-cta">
-              <a className="lp-btn lp-btn-gold" href={TEL}>{ko ? `전화 ${PHONE}` : `Call ${PHONE}`}</a>
-              <button type="button" className="lp-btn lp-btn-line" onClick={goForm}>{ko ? "문의 남기기" : "Send a message"}</button>
+              <button type="button" className="lp-btn lp-btn-gold" onClick={goForm}>{ko ? "이메일로 문의하기" : "Email your question"}</button>
+              <a className="lp-btn lp-btn-line" href={TEL}>{ko ? `전화 ${PHONE}` : `Call ${PHONE}`}</a>
             </div>
+            <p className="lp-mailnote">{ko
+              ? "이메일 문의는 무료로 답변드리며, 전화보다 대개 더 빠르고 정확합니다."
+              : "Email questions are answered at no charge, usually faster and more precisely than a call."}</p>
             {L.price && <div className="lp-price">{tx(L.price)}</div>}
           </div>
         </header>
@@ -660,8 +665,8 @@ export default function LandingPage({ id, lang, colors, fonts, form }) {
                 <h2 className="lp-h2">{tx(L.fitTitle)}</h2>
                 <ul>{L.fit.map((f, i) => <li key={i}>{tx(f)}</li>)}</ul>
                 <div className="lp-fit-cta">
-                  <p>{ko ? "해당된다면 먼저 짧게 통화해 보세요. 상담은 무료입니다." : "If this sounds like you, start with a short call. It's free."}</p>
-                  <button type="button" className="lp-btn lp-btn-navy" onClick={goForm}>{ko ? "무료 상담 신청" : "Request a free call"}</button>
+                  <p>{ko ? "해당된다면 먼저 이메일로 물어보세요. 이메일 문의는 무료입니다." : "If this sounds like you, email me first. Email questions are free."}</p>
+                  <button type="button" className="lp-btn lp-btn-navy" onClick={goForm}>{ko ? "이메일로 문의하기" : "Email your question"}</button>
                 </div>
               </div>
               <div>
@@ -713,15 +718,15 @@ export default function LandingPage({ id, lang, colors, fonts, form }) {
         <section className="lp-sec alt" id="lp-form">
           <div className="lp-in lp-contact">
             <div>
-              <h2 className="lp-h2">{ko ? "연락 주세요" : "Get in touch"}</h2>
+              <h2 className="lp-h2">{ko ? "이메일로 문의해 주세요" : "Email me your question"}</h2>
               <p style={{ fontSize: 15.5, lineHeight: 1.7, color: "#374151", margin: "0 0 18px" }}>
                 {ko
-                  ? "전화가 연결되지 않으면 양식으로 남겨 주세요. 한국어나 영어로 답장 드립니다."
-                  : "If I can't pick up, leave a message with the form. I reply in Korean or English."}
+                  ? "이메일 문의는 무료로 답변드립니다. 내용을 확인하고 답할 수 있어서 전화보다 대개 더 빠르고 정확합니다. 한국어나 영어로 쓰시거나 옆의 양식을 이용해 주세요."
+                  : "Email questions are answered at no charge, usually faster and more precisely than a call, because I can check the details before I reply. Write in Korean or English, or use the form."}
               </p>
-              <a className="lp-ph" href={TEL}>{PHONE}</a>
+              <a className="lp-ph lp-mail" href="mailto:info.dkcpa@gmail.com">info.dkcpa@gmail.com</a>
               <p style={{ fontSize: 14.5, lineHeight: 1.8, color: colors.gray, marginTop: 14 }}>
-                info.dkcpa@gmail.com<br />611 S Catalina St #216<br />Los Angeles, CA 90005
+                {ko ? "전화" : "Phone"} <a href={TEL} style={{ color: colors.navy, fontWeight: 600, textDecoration: "none" }}>{PHONE}</a><br />611 S Catalina St, Ste 216<br />Los Angeles, CA 90005
               </p>
               <p className="lp-small">
                 {ko

@@ -38,9 +38,11 @@ const T = {
     h1b: "어느 현장이 까먹는지.",
     lede: "현장별로 얼마 받고, 얼마 나가고, 얼마 남는지 — 매달 이 한 장이 사장님 숫자로 채워집니다.",
     free: "첫 상담 무료",
-    emailFirst: "전화 연결이 안 되면 이메일로 주십시오. 전화보다 빠르고 정확하게 답변드립니다.",
-    emailBtn: "이메일 보내기",
-    call: "전화 상담",
+    emailFirst: "이메일 문의는 무료로 답변드립니다. 내용을 확인하고 답할 수 있어서 전화보다 대개 더 빠르고 정확합니다.",
+    emailBtn: "이메일로 문의하기",
+    call: "전화",
+    stickL: "이메일 문의 무료",
+    formLink: "문의 양식",
     kpi: ["진행 중 현장", "지금 남는 돈", "위험 현장"],
     boardTitle: "4주 뒤, 사장님 현장이 이렇게 보입니다",
     boardSub: "현장 하나하나가 계약금액을 어디로 내보내고 있는지, 그리고 얼마가 손에 남는지. 매달 같은 날 받아보십니다.",
@@ -78,7 +80,7 @@ const T = {
     gutTail: "지금은 준공하고 나서야 아시는 것들입니다.",
     howTitle: "진행 방식",
     how: [
-      { k: "1단계", t: "통화 10분", d: "현장 몇 개인지, 어디가 걸리는지. 범위와 요율을 정리해 드립니다 — 여기까지 무료" },
+      { k: "1단계", t: "이메일 또는 통화 10분", d: "현장 몇 개인지, 어디가 걸리는지. 범위와 요율을 정리해 드립니다 — 여기까지 무료" },
       { k: "2단계", t: "첫 현장 4주", d: "계약 후 착수. 매니저는 하루 5분, 앱은 저희가 드립니다" },
       { k: "3단계", t: "매달", d: "위 화면을 전 현장으로. 은행·보증사 제출 서류까지 함께" },
     ],
@@ -95,8 +97,8 @@ const T = {
       "캘리포니아 CPA — 은행·보증사 제출 서류까지",
       "상담과 보고서 모두 한국어 · 영어 — 스페인어는 지원하지 않습니다",
     ],
-    lastTitle: "통화 10분이면 정리됩니다",
-    lastBody: "현장 몇 개인지, 어디가 걸리는지만 알려주십시오. 어느 현장부터 볼지, 범위와 요율이 어떻게 되는지 그 자리에서 정리해 드립니다. 상담 자체는 비용이 없습니다.",
+    lastTitle: "이메일 한 통이면 정리됩니다",
+    lastBody: "현장 몇 개인지, 어디가 걸리는지만 이메일로 알려주십시오. 어느 현장부터 볼지, 범위와 요율이 어떻게 되는지 정리해 드립니다. 문의 자체는 비용이 없습니다.",
     kakao: "카카오톡",
     disc:
       "화면의 현장명과 금액은 예시이며 실제 고객 자료가 아닙니다. 본 서비스는 자문의견(advisory review)으로 제공되며 재무제표에 대한 인증(assurance)을 제공하지 않습니다. 개별 결과를 보장하지 않습니다.",
@@ -106,10 +108,12 @@ const T = {
     h1a: "Which jobs make money.",
     h1b: "Which jobs bleed.",
     lede: "What each job brings in, what goes out, what's left — one page, filled with your numbers, every month.",
-    free: "First call is free",
-    emailFirst: "If we don't pick up, email us. You'll get a faster and more precise answer than by phone.",
-    emailBtn: "Send an email",
+    free: "First consultation is free",
+    emailFirst: "Email questions are answered at no charge, usually faster and more precisely than a phone call, because the details can be checked before the reply.",
+    emailBtn: "Email your question",
     call: "Call",
+    stickL: "Email questions are free",
+    formLink: "Contact form",
     kpi: ["Active jobs", "Left on the table", "At risk"],
     boardTitle: "In four weeks, your jobs look like this",
     boardSub: "Where each job is sending its contract value, and how much actually stays with you. Same day every month.",
@@ -147,7 +151,7 @@ const T = {
     gutTail: "Today you find these out at closeout.",
     howTitle: "How it works",
     how: [
-      { k: "Step 1", t: "A ten-minute call", d: "How many jobs, where it hurts. We set scope and quote — no charge for this" },
+      { k: "Step 1", t: "An email or a ten-minute call", d: "How many jobs, where it hurts. We set scope and quote — no charge for this" },
       { k: "Step 2", t: "First job, four weeks", d: "Begins once we're engaged. Five minutes a day from your manager. We provide the app" },
       { k: "Step 3", t: "Every month", d: "The screen above across all jobs, plus bank and surety packages" },
     ],
@@ -164,8 +168,8 @@ const T = {
       "California CPA — through to bank and surety submissions",
       "Consultations and reports in Korean and English — Spanish is not supported",
     ],
-    lastTitle: "Ten minutes to know where you stand",
-    lastBody: "Tell us how many jobs you're running and where it hurts. On that call we'll pick the first job, set the scope, and give you the number. The call itself costs nothing.",
+    lastTitle: "One email to know where you stand",
+    lastBody: "Email us how many jobs you're running and where it hurts. We'll pick the first job, set the scope, and give you the number. Asking costs nothing.",
     kakao: "KakaoTalk",
     disc:
       "Job names and figures shown are illustrative, not actual client data. These services are provided as an advisory review and give no assurance on any financial information. Individual results are not guaranteed.",
@@ -177,13 +181,26 @@ const short = (n) =>
   n >= 1000000 ? "$" + (n / 1000000).toFixed(2) + "M" : "$" + Math.round(n / 1000) + "K";
 const TEL = "tel:" + CONFIG.phone.replace(/[^\d+]/g, "");
 
-export default function ConstructionPage({ lang: langProp }) {
+export default function ConstructionPage({ lang: langProp, navigate }) {
   // CPA 사이트 안에 붙으면 상위 언어 설정을 따르고 자체 상단바를 숨깁니다.
   const embedded = typeof langProp === "string";
   const [ownLang, setOwnLang] = useState("en");
   const lang = embedded ? (langProp === "ko" ? "ko" : "en") : ownLang;
   const setLang = setOwnLang;
   const t = T[lang];
+  // The email button opens the contact page (email address and form); without the main site, mailto
+  const contactHref = navigate ? (lang === "ko" ? "/contact?lang=ko" : "/contact") : `mailto:${CONFIG.email}`;
+  const goContact = (e) => {
+    if (!navigate || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    navigate("contact");
+  };
+  const MailIcon = ({ size = 19 }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M3 6h18v12H3z" stroke="currentColor" strokeWidth="1.9" />
+      <path d="m3 7 9 6 9-6" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" />
+    </svg>
+  );
   const initials = CONFIG.name.split(" ").map((w) => w[0]).join("");
 
   const rows = JOBS.map((j) => {
@@ -250,6 +267,9 @@ export default function ConstructionPage({ lang: langProp }) {
   border-bottom:1.5px solid var(--blue);padding-bottom:2px;}
 .cn-maillink:hover{color:var(--ink);border-bottom-color:var(--ink);}
 .cn-maillink:focus-visible{outline:2px solid var(--blue);outline-offset:3px;}
+.cn-tellink{display:block;width:fit-content;margin-top:10px;color:var(--mute);font-size:14px;text-decoration:none;border-bottom:1px solid var(--rule);}
+.cn-tellink:hover{color:var(--ink);}
+.cn-num{overflow-wrap:anywhere;}
 .cn-kpi{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:32px;
   border:1px solid var(--rule);background:var(--white);}
 @media (max-width:420px){ .cn-kc{padding:14px 10px;} .cn-kk{font-size:11px;} .cn-ks{font-size:10.5px;} }
@@ -403,12 +423,9 @@ export default function ConstructionPage({ lang: langProp }) {
           </h1>
           <p className="cn-lede">{t.lede}</p>
           <div className="cn-act">
-            <a className="cn-call" href={TEL}>
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M6.5 3h3l1.5 4-2 1.4a13 13 0 0 0 6.6 6.6L17 13l4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 5.2 2 2 0 0 1 5 3h1.5Z"
-                  stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" />
-              </svg>
-              {CONFIG.phone}
+            <a className="cn-call" href={contactHref} onClick={goContact}>
+              <MailIcon />
+              {t.emailBtn}
             </a>
             <span className="cn-free">{t.free}</span>
           </div>
@@ -416,12 +433,10 @@ export default function ConstructionPage({ lang: langProp }) {
           <div className="cn-mail">
             <p className="cn-mailtxt">{t.emailFirst}</p>
             <a className="cn-maillink" href={`mailto:${CONFIG.email}`}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M3 6h18v12H3z" stroke="currentColor" strokeWidth="1.9" />
-                <path d="m3 7 9 6 9-6" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" />
-              </svg>
+              <MailIcon size={16} />
               {CONFIG.email}
             </a>
+            <a className="cn-tellink" href={TEL}>{t.call} {CONFIG.phone}</a>
           </div>
 
           <div className="cn-kpi">
@@ -612,13 +627,14 @@ export default function ConstructionPage({ lang: langProp }) {
             <p className="cn-eb">{t.lastBody}</p>
           </div>
           <div className="cn-endr">
-            <a className="cn-num" href={TEL}>{CONFIG.phone}</a>
+            <a className="cn-num" href={`mailto:${CONFIG.email}`}>{CONFIG.email}</a>
             <p style={{ color: "#8FA0AE", fontSize: 14, margin: "16px 0 0", maxWidth: "46ch" }}>
               {t.emailFirst}
             </p>
             <div className="cn-alt">
+              <a href={contactHref} onClick={goContact}>{t.formLink}</a>
+              <a href={TEL}>{t.call} {CONFIG.phone}</a>
               {CONFIG.kakaoUrl ? <a href={CONFIG.kakaoUrl}>{t.kakao}</a> : null}
-              <a href={`mailto:${CONFIG.email}`}>{CONFIG.email}</a>
             </div>
           </div>
         </div>
@@ -634,8 +650,8 @@ export default function ConstructionPage({ lang: langProp }) {
       )}
 
       <div className="cn-stick">
-        <span className="cn-sl">{t.free} · {t.call}</span>
-        <a className="cn-sb" href={TEL}>{CONFIG.phone}</a>
+        <span className="cn-sl">{t.stickL}</span>
+        <a className="cn-sb" href={contactHref} onClick={goContact}>{t.emailBtn}</a>
       </div>
     </div>
   );

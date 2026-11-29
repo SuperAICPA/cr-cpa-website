@@ -47,13 +47,13 @@ export default function ClientInfoPage({ lang, colors, fonts, navigate }) {
 
   const steps = ko
     ? [
-        ["상담 요청", "전화(213-325-9800)나 문의 양식으로 연락 주세요."],
+        ["문의", "info.dkcpa@gmail.com으로 이메일을 보내시거나 문의 양식을 이용해 주세요. 이메일 문의는 무료로 답변드립니다. 전화는 213-325-9800입니다."],
         ["무료 30분 상담", "상황을 듣고 무엇이 필요한지 말씀드립니다."],
         ["범위와 비용 확인", "맡길 일과 비용을 업무 계약서(engagement letter)로 정리합니다."],
         ["서류와 결제 안내", "서류 보내는 방법과 결제 방법은 상담 후 이메일로 안내해 드립니다."],
       ]
     : [
-        ["Get in touch", "Call 213-325-9800 or send the contact form."],
+        ["Get in touch", "Email info.dkcpa@gmail.com or use the contact form. Email questions are answered at no charge. Phone: 213-325-9800."],
         ["Free 30-minute consultation", "I listen to your situation and tell you what it needs."],
         ["Scope and fee in writing", "The work and the fee go into an engagement letter."],
         ["Documents and payment", "After the consultation, I email you how to send documents and how to pay."],
@@ -170,7 +170,7 @@ export default function ClientInfoPage({ lang, colors, fonts, navigate }) {
           ))}
           <div style={{ marginTop: 28 }}>
             <button type="button" className="ci-cta" onClick={() => navigate("contact")}>
-              {ko ? "무료 30분 상담 예약" : "Book a free 30-minute consultation"}
+              {ko ? "이메일로 문의하기" : "Email your question"}
             </button>
           </div>
         </div>

@@ -66,8 +66,8 @@ function pageHtml(route) {
   }
   if (head.desc) {
     html = setTag(html, /<meta name="description" content="[^"]*"\s*\/?>/, head.desc);
-    html = setTag(html, /<meta property="og:description" content="[^"]*"\s*\/?>/, head.desc);
-    html = setTag(html, /<meta name="twitter:description" content="[^"]*"\s*\/?>/, head.desc);
+    html = setTag(html, /<meta property="og:description" content="[^"]*"\s*\/?>/, head.ogDesc || head.desc);
+    html = setTag(html, /<meta name="twitter:description" content="[^"]*"\s*\/?>/, head.ogDesc || head.desc);
   }
   html = setTag(html, /<link rel="canonical" href="[^"]*"\s*\/?>/, head.url);
   html = setTag(html, /<meta property="og:url" content="[^"]*"\s*\/?>/, head.url);

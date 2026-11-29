@@ -219,7 +219,7 @@ function IndustryModal({ item, lang, colors, fonts, onClose, navigate }) {
           {item.points[lang].map((p, i) => <li key={i}>{p}</li>)}
         </ul>
         <div className="ind-dlg-btns">
-          <button type="button" className="ind-btn-main" onClick={() => go("contact")}>{ko ? "상담 신청하기" : "Request a consultation"}</button>
+          <button type="button" className="ind-btn-main" onClick={() => go("contact")}>{ko ? "이메일로 문의하기" : "Email your question"}</button>
           {item.link && (
             <button type="button" className="ind-btn-sub" onClick={() => go(item.link)}>{ko ? "관련 서비스 보기 →" : "Related service →"}</button>
           )}

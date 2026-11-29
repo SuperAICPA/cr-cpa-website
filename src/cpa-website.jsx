@@ -101,9 +101,9 @@ const translations = {
     },
     contact: {
       title: "Get In Touch",
-      subtitle: "Call, email, or use the form below. The first 30 minutes are free.",
+      subtitle: "Email is the quickest way to reach me, and email questions are answered at no charge. You can also call or use the form. The first 30 minutes of a consultation are free.",
       info: {
-        address: "611 S Catalina St, Unit #216\nLos Angeles, CA 90005",
+        address: "611 S Catalina St, Ste 216\nLos Angeles, CA 90005",
         phone: "213-325-9800",
         email: "info.dkcpa@gmail.com",
         hours: "Mon – Fri: 9:00 AM – 6:00 PM\nSat: By Appointment"
@@ -115,8 +115,8 @@ const translations = {
         service: "Service Interested In",
         serviceOptions: ["Tax Services", "Bookkeeping & Payroll", "Business Formation & Consulting", "Bilingual CPA Services", "Other"],
         message: "How can I help?",
-        submit: "Request Consultation",
-        success: "Thank you. I'll be in touch within 24 hours."
+        submit: "Send question",
+        success: "Thank you. I'll reply within 24 hours."
       },
       multilingualTitle: "Write in your language",
       multilingualSubtitle: "English and Korean: by phone, at the office or by email. All other languages: the work is handled by email."
@@ -214,9 +214,9 @@ const translations = {
     },
     contact: {
       title: "문의하기",
-      subtitle: "전화, 이메일, 아래 양식 중 편한 방법으로 연락 주세요. 첫 상담 30분은 무료입니다.",
+      subtitle: "이메일로 문의하시는 게 가장 빠르고, 이메일 문의는 무료로 답변드립니다. 전화나 아래 양식도 괜찮습니다. 첫 상담 30분은 무료입니다.",
       info: {
-        address: "611 S Catalina St, Unit #216\nLos Angeles, CA 90005",
+        address: "611 S Catalina St, Ste 216\nLos Angeles, CA 90005",
         phone: "213-325-9800",
         email: "info.dkcpa@gmail.com",
         hours: "월 – 금: 오전 9시 – 오후 6시\n토요일: 예약제"
@@ -228,8 +228,8 @@ const translations = {
         service: "관심 서비스",
         serviceOptions: ["세무 서비스", "장부 관리 & 급여", "법인 설립 & 경영 컨설팅", "이중 언어 CPA 서비스", "기타"],
         message: "문의 내용을 입력해 주세요",
-        submit: "상담 신청하기",
-        success: "감사합니다! 24시간 이내에 연락드리겠습니다."
+        submit: "문의 보내기",
+        success: "감사합니다. 24시간 이내에 답변드리겠습니다."
       },
       multilingualTitle: "어떤 언어로든 문의해 주세요",
       multilingualSubtitle: "영어와 한국어는 전화·방문·이메일로, 그 밖의 언어는 이메일로 업무를 진행합니다."
@@ -633,7 +633,7 @@ FIRM INFO:
 - Services: Tax Services, Bookkeeping & Payroll, Business Formation & Consulting, Bilingual CPA Services
 - Industry Specialties: Construction companies (job costing, subcontractor compliance), BBQ franchise & multi-location restaurants (food cost analysis, multi-location accounting)
 - Specialties: Korean-speaking clients, immigrant tax (FBAR/FATCA), multi-state, LLC/S-Corp setup
-- Location: 611 S Catalina St #216, Los Angeles, CA 90005 (Koreatown)
+- Location: 611 S Catalina St, Ste 216, Los Angeles, CA 90005 (Koreatown)
 - Phone: 213-325-9800 | Email: info.dkcpa@gmail.com | Hours: Mon-Fri 9-6, Sat by appt
 
 SERVICE PRICING:
@@ -773,7 +773,7 @@ function ContactForm({ lang, t, colors, fonts }) {
       setTimeout(() => setSubmitted(false), 4000);
       contactDraft = { ...EMPTY_CONTACT };
       setFd({ ...EMPTY_CONTACT });
-    }).catch(() => { alert("Failed to send. Please call 213-325-9800."); });
+    }).catch(() => { alert(lang === "en" ? "Failed to send. Please email info.dkcpa@gmail.com or call 213-325-9800." : "전송되지 않았습니다. info.dkcpa@gmail.com으로 이메일을 보내 주시거나 213-325-9800으로 전화 주세요."); });
   };
 
   const inputStyle = {
@@ -785,10 +785,10 @@ function ContactForm({ lang, t, colors, fonts }) {
   return (
     <div className="contact-form-box" style={{ background: colors.white, padding: 48, borderRadius: 4, border: `1px solid ${colors.lightGray}`, boxShadow: "0 4px 24px rgba(0,0,0,0.04)" }}>
       <h3 style={{ fontFamily: fonts.display, fontSize: 24, color: colors.navy, marginBottom: 8 }}>
-        {lang === "en" ? "Request a Consultation" : "상담 신청"}
+        {lang === "en" ? "Send your question" : "문의 보내기"}
       </h3>
       <p style={{ fontSize: 14, color: colors.gray, marginBottom: 32 }}>
-        {lang === "en" ? "Fill out the form and I'll get back to you within 24 hours." : "아래 양식을 작성하시면 24시간 이내에 연락드리겠습니다."}
+        {lang === "en" ? "This goes to my email like any other message. I reply within 24 hours, at no charge." : "보내 주신 내용은 이메일로 저에게 옵니다. 24시간 이내에 무료로 답변드립니다."}
       </p>
       {submitted && (
         <div style={{ background: "#E8F5E9", border: "1px solid #66BB6A", color: "#2E7D32", padding: "16px 20px", borderRadius: 4, marginBottom: 24, fontSize: 14, fontWeight: 500 }}>
@@ -1218,22 +1218,22 @@ function ServiceDetailPage({ service, lang, colors, fonts, navigate }) {
         {/* CTA */}
         <div style={{ background: `linear-gradient(135deg, ${catColor}, ${catColor}bb)`, borderRadius: 8, padding: "clamp(32px, 5vw, 48px) clamp(20px, 5vw, 48px)", textAlign: "center" }}>
           <h3 style={{ fontFamily: fonts.display, fontSize: 26, color: "#fff", marginBottom: 12 }}>
-            {isKo ? "지금 바로 상담을 시작하세요" : "Schedule a Free Consultation"}
+            {isKo ? "이메일로 먼저 물어보세요" : "Send me your question by email"}
           </h3>
           <p style={{ fontSize: 14, color: "#ffffffbb", marginBottom: 24 }}>
-            {isKo ? "첫 상담 30분 무료 · LA 코리아타운 · 이메일 문의 무료" : "First 30 minutes free · Koreatown, LA · Email questions are free"}
+            {isKo ? "이메일 문의는 무료로 답변드리며, 전화보다 대개 더 빠르고 정확합니다. 첫 상담 30분 무료." : "Email questions are answered at no charge, usually faster and more precisely than a call. First consultation: 30 minutes free."}
           </p>
           <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap", marginBottom: 20 }}>
             <button onClick={() => navigate("contact")} style={{ background: colors.gold, border: "none", color: colors.darkNavy, fontFamily: fonts.sans, fontSize: 13, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", padding: "16px 40px", cursor: "pointer", borderRadius: 4 }}>
-              {isKo ? "상담 신청하기" : "Request Consultation"}
+              {isKo ? "이메일로 문의하기" : "Email your question"}
             </button>
             <button onClick={() => navigate("services")} style={{ background: "transparent", border: "2px solid #ffffff88", color: "#fff", fontFamily: fonts.sans, fontSize: 13, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", padding: "14px 40px", cursor: "pointer", borderRadius: 4 }}>
               {isKo ? "전체 서비스 보기" : "All Services"}
             </button>
           </div>
           <p style={{ fontSize: 13, color: "#ffffffaa", display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: "6px 16px" }}>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><LineIcon name="phone" size={14} />213-325-9800</span>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><LineIcon name="mail" size={14} />info.dkcpa@gmail.com</span>
+            <a href="mailto:info.dkcpa@gmail.com" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "inherit", textDecoration: "none" }}><LineIcon name="mail" size={14} />info.dkcpa@gmail.com</a>
+            <a href="tel:+12133259800" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "inherit", textDecoration: "none" }}><LineIcon name="phone" size={14} />213-325-9800</a>
             <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><LineIcon name="globe" size={14} />dkcpala.com</span>
           </p>
         </div>
@@ -1279,57 +1279,59 @@ const PAGE_HEAD = {
   home: {
     title: { en: "Danny Kim, CPA | LA Korean CPA — Construction & Franchise Accounting", ko: "Danny Kim, CPA | LA 한인 CPA, 건설업·프랜차이즈 회계" },
     desc: {
-      en: "CR Accountancy & Consulting — LA's CPA for Korean-owned businesses. Specialized in construction job costing, BBQ franchise accounting, and high-net-worth tax planning. 한인 비즈니스 전문 세무·회계사. 건설업·프랜차이즈 특화. Los Angeles, CA.",
-      ko: "LA 코리아타운의 캘리포니아 CPA. 한인 사업체와 개인의 세금 신고, 장부, 급여, 판매세, IRS·FTB 통지서 대응을 맡습니다. 건설업 현장별 원가와 BBQ·프랜차이즈 다점포 회계. 한국어와 영어로 상담합니다.",
+      en: "Koreatown LA CPA for Korean-owned businesses: tax, bookkeeping, payroll, sales tax, IRS letters, construction and franchise accounting. Email questions answered free.",
+      ko: "LA 코리아타운 CPA. 한인 사업체의 세금 신고, 장부, 급여, 판매세, IRS·FTB 통지서, 건설업·프랜차이즈 회계. 이메일 문의는 무료로 답변드립니다.",
     },
+    // Link previews (KakaoTalk, Facebook) of the home page stay in Korean
+    ogDesc: "LA 한인 비즈니스 전문 CPA. 세금·장부·급여·판매세, 건설업 현장별 원가, BBQ·프랜차이즈 다점포 회계. 이메일 문의 무료: info.dkcpa@gmail.com",
   },
   services: {
     title: { en: "Tax, Bookkeeping & Payroll Services in Los Angeles", ko: "세금·회계·급여 서비스 안내" },
     desc: {
-      en: "Tax returns, bookkeeping, payroll, tax resolution, business formation, FBAR, crypto, estate planning and nonprofit work for individuals and businesses in Los Angeles. Korean and English.",
-      ko: "LA 개인과 사업체를 위한 세금 신고, 장부, 급여, 세금 문제 해결, 법인 설립, 해외 계좌(FBAR), 암호화폐, 상속 계획, 비영리단체 업무. 한국어와 영어로 상담합니다.",
+      en: "Tax returns, bookkeeping, payroll, tax resolution, business formation, FBAR, crypto, estate and nonprofit work in Los Angeles. Email questions answered free.",
+      ko: "LA 개인과 사업체의 세금 신고, 장부, 급여, 세금 문제 해결, 법인 설립, FBAR, 암호화폐, 상속, 비영리 업무. 이메일 문의는 무료로 답변드립니다.",
     },
   },
   about: {
     title: { en: "About Danny Kim, CPA | Engineer Turned CPA in Koreatown LA", ko: "Danny Kim, CPA 소개 | 엔지니어 출신 LA 코리아타운 CPA" },
     desc: {
-      en: "Danny Kim is a California CPA in Koreatown, Los Angeles, with a background in civil and structural engineering. A one-CPA office for small businesses and their owners, in Korean and English.",
-      ko: "토목·구조 엔지니어링을 거친 LA 코리아타운의 캘리포니아 CPA Danny Kim. 중소 사업체와 사업주를 맡는 1인 CPA 사무소로, 한국어와 영어로 상담합니다.",
+      en: "Danny Kim is a California CPA in Koreatown, Los Angeles, with a civil and structural engineering background. Korean and English. Email questions answered free.",
+      ko: "토목·구조 엔지니어링을 거친 LA 코리아타운의 캘리포니아 CPA Danny Kim. 한국어·영어 상담. 이메일 문의는 무료로 답변드립니다.",
     },
   },
   contact: {
     title: { en: "Contact Danny Kim, CPA | Koreatown, Los Angeles", ko: "문의하기 | LA 코리아타운 CPA Danny Kim" },
     desc: {
-      en: "Email info.dkcpa@gmail.com or call 213-325-9800. Email questions are answered at no charge, and the first 30-minute consultation is free. Koreatown, Los Angeles.",
-      ko: "info.dkcpa@gmail.com 또는 213-325-9800. 이메일 문의는 무료로 답변드리고, 첫 30분 상담도 무료입니다. LA 코리아타운.",
+      en: "Email info.dkcpa@gmail.com. Questions are answered free, usually faster than by phone. Phone 213-325-9800. Koreatown, Los Angeles.",
+      ko: "info.dkcpa@gmail.com으로 보내 주시면 무료로, 전화보다 대개 더 빨리 답변드립니다. 전화 213-325-9800. LA 코리아타운.",
     },
   },
   resources: {
     title: { en: "How to Pay the IRS, FTB and EDD | Tax Resources", ko: "IRS·FTB·EDD 납부 방법 | 세금 자료실" },
     desc: {
-      en: "How to pay the IRS, the California FTB and the EDD online or by check, with mailing addresses for returns and payments.",
-      ko: "IRS, 캘리포니아 FTB, EDD에 온라인이나 수표로 세금을 내는 방법과 신고서·납부 우편 주소.",
+      en: "How to pay the IRS, the California FTB and the EDD online or by check, with mailing addresses. Email questions answered free.",
+      ko: "IRS, 캘리포니아 FTB, EDD에 온라인이나 수표로 세금을 내는 방법과 우편 주소. 이메일 문의는 무료로 답변드립니다.",
     },
   },
   "industries/construction": {
     title: { en: "Construction Accounting & Job Costing in LA", ko: "건설업 회계·현장별 원가 관리" },
     desc: {
-      en: "Job costing, WIP and retainage, bank and surety packages, and tax for Los Angeles contractors, from a CPA with a civil and structural engineering background. Korean and English.",
-      ko: "LA 건설업체의 현장별 원가, WIP와 유보금(retainage), 은행·보증 서류, 세금 신고. 토목·구조 엔지니어링 출신 CPA가 한국어와 영어로 맡습니다.",
+      en: "Job costing, WIP, retainage, bank and surety packages, and tax for LA contractors, from a CPA with an engineering background. Email questions answered free.",
+      ko: "LA 건설업체의 현장별 원가, WIP와 유보금, 은행·보증 서류, 세금 신고. 엔지니어링 출신 CPA. 이메일 문의는 무료로 답변드립니다.",
     },
   },
   "client-info": {
     title: { en: "Client Info", ko: "고객 안내" },
     desc: {
-      en: "How to get started, sending documents, paying your fee, 2027 tax deadlines and common questions.",
-      ko: "처음 맡기실 때의 순서, 서류와 결제 안내, 2027년 세금 마감일, 자주 묻는 질문.",
+      en: "How to get started, sending documents, paying your fee, 2027 tax deadlines and common questions. Email questions answered free.",
+      ko: "처음 맡기실 때의 순서, 서류와 결제 안내, 2027년 세금 마감일, 자주 묻는 질문. 이메일 문의는 무료로 답변드립니다.",
     },
   },
   "s-corp-calculator": {
     title: { en: "S Corp Tax Calculator for California", ko: "S corp 계산기 (캘리포니아)" },
     desc: {
-      en: "Compare self-employment tax with S corp payroll and California taxes. A quick estimate for California business owners.",
-      ko: "개인 사업자·1인 LLC의 자영업세와 S corp 급여세·캘리포니아 세금을 비교하는 계산기.",
+      en: "Compare self-employment tax with S corp payroll and California taxes. A quick estimate for California owners. Email questions answered free.",
+      ko: "개인 사업자·1인 LLC의 자영업세와 S corp 급여세·캘리포니아 세금을 비교하는 계산기. 이메일 문의는 무료로 답변드립니다.",
     },
   },
   "case-studies": {
@@ -1351,22 +1353,24 @@ export function pageHead(page, lang) {
   let title = null;
   let desc = null;
   let noindex = false;
+  let ogDesc = null;
   if (landing) { title = pick(landing.seo.title); desc = pick(landing.seo.desc); }
   else if (svcItem) {
     title = `${pick(svcItem.title)} | ${BRAND}`;
     desc = ko
-      ? `${svcItem.tagline.ko} LA 코리아타운의 캘리포니아 CPA Danny Kim이 한국어와 영어로 맡습니다.`
-      : `${svcItem.tagline.en} Danny Kim, a California CPA in Koreatown, Los Angeles, in Korean and English.`;
+      ? `${svcItem.tagline.ko} LA 코리아타운 캘리포니아 CPA. 이메일 문의는 무료로 답변드립니다.`
+      : `${svcItem.tagline.en} California CPA in Koreatown, Los Angeles. Email questions answered free.`;
   }
   else if (fixed) {
     const t = pick(fixed.title);
     title = /Danny Kim/.test(t) ? t : `${t} | ${BRAND}`; // no second "| Danny Kim, CPA" when the name is already in it
     desc = pick(fixed.desc);
     noindex = !!fixed.noindex;
+    ogDesc = fixed.ogDesc || null;
   }
   else { title = pick(PAGE_HEAD.home.title); desc = pick(PAGE_HEAD.home.desc); }
   const url = SITE + (page === "home" ? "" : `/${page}`);
-  return { title, desc, url, noindex };
+  return { title, desc, url, noindex, ogDesc: ogDesc || desc };
 }
 
 export default function CRAccountancy() {
@@ -1421,16 +1425,16 @@ export default function CRAccountancy() {
 
   // Per-page title, description and canonical address for search engines
   useEffect(() => {
-    const { title, desc, url, noindex } = pageHead(page, lang);
+    const { title, desc, url, noindex, ogDesc } = pageHead(page, lang);
     document.title = title;
     const set = (sel, attr, val) => { const el = document.querySelector(sel); if (el && val) el.setAttribute(attr, val); };
     set('meta[name="description"]', "content", desc);
     set('link[rel="canonical"]', "href", url);
     set('meta[property="og:url"]', "content", url);
     set('meta[property="og:title"]', "content", title);
-    set('meta[property="og:description"]', "content", desc);
+    set('meta[property="og:description"]', "content", ogDesc);
     set('meta[name="twitter:title"]', "content", title);
-    set('meta[name="twitter:description"]', "content", desc);
+    set('meta[name="twitter:description"]', "content", ogDesc);
     let robots = document.querySelector('meta[name="robots"]');
     if (noindex && !robots) { robots = document.createElement("meta"); robots.setAttribute("name", "robots"); document.head.appendChild(robots); }
     if (robots) { if (noindex) robots.setAttribute("content", "noindex"); else robots.remove(); }
@@ -1572,10 +1576,13 @@ export default function CRAccountancy() {
           </p>
           <div className="hero2-cta">
             <button type="button" className="hero2-btn" onClick={() => navigate("contact")}>
-              {lang === "ko" ? "상담 예약하기" : "Book a consultation"} <span aria-hidden="true">→</span>
+              {lang === "ko" ? "이메일로 문의하기" : "Email your question"} <span aria-hidden="true">→</span>
             </button>
-            <a className="hero2-call" href="tel:+12133259800">{lang === "ko" ? "첫 상담 30분 무료 · 213-325-9800" : "First 30 minutes free · 213-325-9800"}</a>
+            <a className="hero2-call" href="tel:+12133259800">{lang === "ko" ? "전화 213-325-9800" : "Or call 213-325-9800"}</a>
           </div>
+          <p className="hero2-note">{lang === "ko"
+            ? "이메일 문의는 무료로 답변드리며, 전화보다 대개 더 빠르고 정확합니다. 첫 상담 30분 무료."
+            : "Email questions are answered at no charge, usually faster and more precisely than a call. First consultation: 30 minutes free."}</p>
           <button type="button" className="hero2-proof" onClick={() => { const el = document.getElementById("reviews"); if (el) el.scrollIntoView({ behavior: "smooth" }); }}>
             {gStats ? (
               <>
@@ -1738,10 +1745,13 @@ export default function CRAccountancy() {
           <p className="cta-final-sub">{lang === "en" ? "Tell me where things stand. I'll lay out what it takes, and what it doesn't." : "지금 상황을 말씀해 주시면, 무엇이 필요하고 무엇은 필요 없는지 정리해 드립니다."}</p>
           <div className="hero2-cta cta-final-row">
             <button type="button" className="hero2-btn" onClick={() => navigate("contact")}>
-              {lang === "ko" ? "상담 예약하기" : "Book a consultation"} <span aria-hidden="true">→</span>
+              {lang === "ko" ? "이메일로 문의하기" : "Email your question"} <span aria-hidden="true">→</span>
             </button>
-            <a className="hero2-call" href="tel:+12133259800">{lang === "ko" ? "첫 상담 30분 무료 · 213-325-9800" : "First 30 minutes free · 213-325-9800"}</a>
+            <a className="hero2-call" href="tel:+12133259800">{lang === "ko" ? "전화 213-325-9800" : "Or call 213-325-9800"}</a>
           </div>
+          <p className="hero2-note">{lang === "ko"
+            ? "이메일 문의는 무료로 답변드리며, 전화보다 대개 더 빠르고 정확합니다. 첫 상담 30분 무료."
+            : "Email questions are answered at no charge, usually faster and more precisely than a call. First consultation: 30 minutes free."}</p>
         </div>
       </section>
     </div>
@@ -1877,8 +1887,8 @@ export default function CRAccountancy() {
   const SVC_FILL = {
     "CORE TAX & ACCOUNTING": { to: "contact",
       k: { en: "Not sure where to start?", ko: "어떤 서비스가 필요한지 모르겠다면" },
-      t: { en: "Tell me what is going on. In the free 30-minute consultation we sort out what you need.", ko: "상황만 말씀해 주세요. 30분 무료 상담에서 무엇이 필요한지 같이 정리해 드립니다." },
-      a: { en: "Request a consultation →", ko: "상담 신청하기 →" } },
+      t: { en: "Email me what is going on and I'll tell you what you need. If it needs a closer look, the first 30-minute consultation is free.", ko: "상황을 이메일로 보내 주시면 무엇이 필요한지 말씀드립니다. 자세히 봐야 할 일이면 첫 상담 30분은 무료입니다." },
+      a: { en: "Email your question →", ko: "이메일로 문의하기 →" } },
     "BUSINESS & FINANCIAL ADVISORY": { to: "client-info",
       k: { en: "Fees and how we start", ko: "수수료와 진행 순서" },
       t: { en: "How fees are set, what the engagement letter covers, and what to bring to the first meeting.", ko: "수수료가 어떻게 정해지는지, 계약서에 무엇이 들어가는지, 첫 상담에 무엇을 가져오시면 되는지 정리했습니다." },
@@ -1988,11 +1998,11 @@ export default function CRAccountancy() {
             <div className="about-facts">
               <div><LineIcon name="hardhat" size={16} color={colors.gold} /><span>{lang === "en" ? "Civil & structural engineering background" : "토목·구조 엔지니어링 출신"}</span></div>
               <div><LineIcon name="globe" size={16} color={colors.gold} /><span>{lang === "en" ? "Korean · English" : "한국어 · English"}</span></div>
-              <div><LineIcon name="pin" size={16} color={colors.gold} /><span>611 S Catalina St #216, Los Angeles</span></div>
-              <div><LineIcon name="phone" size={16} color={colors.gold} /><a href="tel:2133259800">213-325-9800</a></div>
               <div><LineIcon name="mail" size={16} color={colors.gold} /><a href="mailto:info.dkcpa@gmail.com">info.dkcpa@gmail.com</a></div>
+              <div><LineIcon name="phone" size={16} color={colors.gold} /><a href="tel:2133259800">213-325-9800</a></div>
+              <div><LineIcon name="pin" size={16} color={colors.gold} /><span>611 S Catalina St, Ste 216, Los Angeles</span></div>
             </div>
-            <button type="button" className="about-cta" onClick={() => navigate("contact")}>{lang === "en" ? "Request a consultation" : "상담 신청하기"}</button>
+            <button type="button" className="about-cta" onClick={() => navigate("contact")}>{lang === "en" ? "Email your question" : "이메일로 문의하기"}</button>
           </div>
           <div>
             <h2 style={{ fontFamily: fonts.display, fontSize: 28, color: colors.navy, marginBottom: 24 }}>{t.about.subtitle}</h2>
@@ -2042,18 +2052,6 @@ export default function CRAccountancy() {
         <div className="stack-mobile" style={{ display: "grid", gridTemplateColumns: "1fr 1.5fr", gap: 60, alignItems: "start" }}>
           {/* Contact Info */}
           <div>
-            <div style={{ marginBottom: 36 }}>
-              <div style={{ fontSize: 11, letterSpacing: 3, color: colors.gold, textTransform: "uppercase", marginBottom: 16, fontWeight: 600 }}>
-                {lang === "en" ? "Office Address" : "사무실 주소"}
-              </div>
-              <p style={{ fontSize: 15, color: colors.navy, lineHeight: 1.8, whiteSpace: "pre-line" }}>{t.contact.info.address}</p>
-            </div>
-            <div style={{ marginBottom: 36 }}>
-              <div style={{ fontSize: 11, letterSpacing: 3, color: colors.gold, textTransform: "uppercase", marginBottom: 16, fontWeight: 600 }}>
-                {lang === "en" ? "Phone" : "전화"}
-              </div>
-              <a href="tel:2133259800" style={{ fontSize: 15, color: colors.navy, textDecoration: "none", fontWeight: 600 }}>{t.contact.info.phone}</a>
-            </div>
             <div className="mail-free" style={{ marginBottom: 36, background: colors.navy, borderTop: `3px solid ${colors.gold}`, borderRadius: 8, padding: "22px 24px 24px" }}>
               <div style={{ fontSize: 11, letterSpacing: 3, color: colors.lightGold, textTransform: "uppercase", marginBottom: 12, fontWeight: 600 }}>
                 {lang === "en" ? "Email · No charge" : "이메일 문의 · 무료"}
@@ -2061,9 +2059,24 @@ export default function CRAccountancy() {
               <a href="mailto:info.dkcpa@gmail.com" style={{ fontSize: 18, color: colors.white, textDecoration: "none", fontWeight: 600, borderBottom: `1px solid ${colors.gold}88`, paddingBottom: 2, wordBreak: "break-all" }}>{t.contact.info.email}</a>
               <p style={{ fontSize: 14, color: "rgba(255,255,255,0.82)", lineHeight: 1.75, marginTop: 14, wordBreak: "keep-all" }}>
                 {lang === "en"
-                  ? "Email me and I'll answer at no charge, faster and more precisely than on a call. If you received a notice, attach a photo of it with SSNs and account numbers covered."
-                  : "이메일로 보내 주시면 비용 없이, 더 빠르고 정확하게 답변드립니다. 받으신 통지서가 있으면 사진을 함께 보내 주세요. SSN과 계좌번호는 가리고 보내 주시면 됩니다."}
+                  ? "Email questions are answered at no charge, usually faster and more precisely than a phone call, because I can check the details before I reply. If you received a notice, attach a photo of it with SSNs and account numbers covered."
+                  : "이메일 문의는 무료로 답변드립니다. 내용을 확인하고 답할 수 있어서 전화보다 대개 더 빠르고 정확합니다. 받으신 통지서가 있으면 SSN과 계좌번호를 가리고 사진을 함께 보내 주세요."}
               </p>
+            </div>
+            <div style={{ marginBottom: 36 }}>
+              <div style={{ fontSize: 11, letterSpacing: 3, color: colors.gold, textTransform: "uppercase", marginBottom: 16, fontWeight: 600 }}>
+                {lang === "en" ? "Phone" : "전화"}
+              </div>
+              <a href="tel:2133259800" style={{ fontSize: 15, color: colors.navy, textDecoration: "none", fontWeight: 600 }}>{t.contact.info.phone}</a>
+              <p style={{ fontSize: 13.5, color: colors.gray, lineHeight: 1.6, marginTop: 6, wordBreak: "keep-all" }}>
+                {lang === "en" ? "If I can't pick up, email gets you an answer sooner." : "전화를 받지 못할 때는 이메일로 보내 주시면 더 빨리 답을 받으실 수 있습니다."}
+              </p>
+            </div>
+            <div style={{ marginBottom: 36 }}>
+              <div style={{ fontSize: 11, letterSpacing: 3, color: colors.gold, textTransform: "uppercase", marginBottom: 16, fontWeight: 600 }}>
+                {lang === "en" ? "Office Address" : "사무실 주소"}
+              </div>
+              <p style={{ fontSize: 15, color: colors.navy, lineHeight: 1.8, whiteSpace: "pre-line" }}>{t.contact.info.address}</p>
             </div>
             <div style={{ marginBottom: 36 }}>
               <div style={{ fontSize: 11, letterSpacing: 3, color: colors.gold, textTransform: "uppercase", marginBottom: 16, fontWeight: 600 }}>
@@ -2158,7 +2171,9 @@ export default function CRAccountancy() {
               {lang === "en" ? "Contact" : "연락처"}
             </div>
             <p style={{ fontSize: 13, color: colors.gray, lineHeight: 2 }}>
-              213-325-9800<br />info.dkcpa@gmail.com<br />611 S Catalina St #216<br />Los Angeles, CA 90005
+              <a href="mailto:info.dkcpa@gmail.com" style={{ color: "inherit", textDecoration: "none" }}>info.dkcpa@gmail.com</a><br />
+              <a href="tel:+12133259800" style={{ color: "inherit", textDecoration: "none" }}>213-325-9800</a><br />
+              611 S Catalina St, Ste 216<br />Los Angeles, CA 90005
             </p>
           </div>
         </div>
@@ -2178,7 +2193,7 @@ export default function CRAccountancy() {
     ? <ServiceDetailPage service={svc} lang={lang} colors={colors} fonts={fonts} navigate={navigate} />
     : page === "resources"
     ? <ResourcesPage lang={lang} colors={colors} fonts={fonts} />
-    : page === "industries/construction" ? <ConstructionPage lang={lang} />
+    : page === "industries/construction" ? <ConstructionPage lang={lang} navigate={navigate} />
     : page === "case-studies" ? <CaseStudies lang={lang} colors={colors} fonts={fonts} navigate={navigate} />
     : page === "client-info" ? <ClientInfoPage lang={lang} colors={colors} fonts={fonts} navigate={navigate} />
     : page === "s-corp-calculator" ? <SCorpCalculator lang={lang} colors={colors} fonts={fonts} navigate={navigate} />
@@ -2265,7 +2280,10 @@ export default function CRAccountancy() {
         .hero2-btn:hover { transform: translateY(-2px); box-shadow: 0 18px 48px ${colors.gold}55; }
         .hero2-call { color: #FFFFFFCC; font-size: 15px; font-weight: 600; text-decoration: none; border-bottom: 1px solid #FFFFFF40; padding-bottom: 2px; }
         .hero2-call:hover { color: #fff; border-color: #fff; }
-        .hero2-proof { display: inline-flex; align-items: center; gap: 8px; margin-top: 44px; background: none; border: 0; cursor: pointer; padding: 0;
+        .hero2-note { margin: 16px 0 0; max-width: 36em; font-size: 14px; line-height: 1.6; color: #FFFFFFA6; }
+        .hero2[data-ko="1"] .hero2-note, .cta-final[data-ko="1"] .hero2-note { word-break: keep-all; }
+        .cta-final .hero2-note { margin-left: auto; margin-right: auto; }
+        .hero2-proof { display: inline-flex; align-items: center; gap: 8px; margin-top: 32px; background: none; border: 0; cursor: pointer; padding: 0;
           color: #FFFFFF99; font-family: ${fonts.sans}; font-size: 14px; font-weight: 500; }
         .hero2-proof:hover { color: #fff; }
         .hero2-star { color: ${colors.lightGold}; font-size: 16px; }
@@ -2486,6 +2504,7 @@ export default function CRAccountancy() {
           .hero2-cta { flex-direction: column; align-items: stretch; gap: 16px; }
           .hero2-btn { justify-content: center; }
           .hero2-call { align-self: center; }
+          .hero2-note { text-align: center; margin-left: auto; margin-right: auto; }
           .hero2-proof { margin-top: 32px; display: flex; width: 100%; justify-content: center; }
           .calc-band { flex-direction: column; align-items: stretch; }
           .calc-band-btn { width: 100%; }

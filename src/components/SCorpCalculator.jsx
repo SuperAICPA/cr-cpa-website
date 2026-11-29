@@ -200,7 +200,7 @@ export default function SCorpCalculator({ lang, colors, fonts, navigate }) {
             </div>
 
             <button type="button" className="sc-cta" onClick={() => navigate("contact")}>
-              {ko ? "내 숫자로 정확히 따져 보기 → 무료 상담" : "Check it with your real numbers → free consultation"}
+              {ko ? "내 숫자로 정확히 따져 보기 → 이메일로 문의하기" : "Check it with your real numbers → email your question"}
             </button>
           </div>
         </div>
