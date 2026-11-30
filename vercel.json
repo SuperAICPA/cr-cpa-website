@@ -62,11 +62,11 @@
       "destination": "/industries/:slug/index.html"
     },
     {
-      "source": "/services/:slug(irs-ftb-notice-response|cdtfa-sales-tax|payroll-tax)",
+      "source": "/services/:slug(irs-ftb-notice-response|cdtfa-sales-tax|payroll-tax|california-software-tax)",
       "destination": "/services/:slug/index.html"
     },
     {
-      "source": "/services/:slug(irs-ftb-notice-response|cdtfa-sales-tax|payroll-tax)/",
+      "source": "/services/:slug(irs-ftb-notice-response|cdtfa-sales-tax|payroll-tax|california-software-tax)/",
       "destination": "/services/:slug/index.html"
     },
     {

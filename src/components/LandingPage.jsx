@@ -5,6 +5,7 @@
      /services/irs-ftb-notice-response   IRS / FTB / EDD / CDTFA letters
      /services/cdtfa-sales-tax           California sales and use tax
      /services/payroll-tax               payroll and payroll tax filings
+     /services/california-software-tax   software and SaaS sales tax from Jan 1, 2027 (SB 122)
    (Old addresses /restaurant-tax, /irs-ftb-letter and /svc_3 redirect here, see vercel.json.)
    Copy lives in LANDINGS below. To show a starting price later,
    fill in `price` for that page (leave null to hide it).
@@ -520,6 +521,101 @@ export const LANDINGS = {
       { q: { en: "How much does it cost?", ko: "비용은 얼마인가요?" },
         a: { en: "It depends on the number of employees and how often you pay. Once I know the scope, I quote a fixed monthly fee in writing.",
              ko: "직원 수와 급여 주기에 따라 다릅니다. 범위를 확인한 뒤 월 고정 비용을 서면으로 드립니다." } },
+    ],
+  },
+
+  // SB 122 (signed June 29, 2026). CDTFA's emergency regulations were still
+  // proposed as of Nov 18, 2026: re-check the note and FAQ once they are final.
+  "services/california-software-tax": {
+    price: null,
+    seo: {
+      title: {
+        en: "California Software & SaaS Sales Tax Advisory (SB 122, 2027) | Danny Kim, CPA",
+        ko: "캘리포니아 소프트웨어·SaaS 판매세 자문 (2027년 1월 시행) | Danny Kim, CPA",
+      },
+      desc: {
+        en: "Starting January 1, 2027, California sales tax applies to downloaded software and SaaS. Advice for software sellers and buyers on what is taxable, seller's permits, contracts that run into 2027 and use tax. Email questions answered free.",
+        ko: "2027년 1월 1일부터 내려받는 소프트웨어와 SaaS에도 캘리포니아 판매세가 붙습니다. 소프트웨어를 파는 회사와 사서 쓰는 사업체에 과세 여부, 판매세 허가, 2027년으로 넘어가는 계약, 사용세를 자문합니다. 이메일 문의는 무료로 답변드립니다.",
+      },
+    },
+    eyebrow: { en: "California software tax advisory · SB 122", ko: "캘리포니아 소프트웨어 세무 자문 · SB 122" },
+    h1: { en: "Software and SaaS become taxable in California on January 1, 2027", ko: "2027년 1월 1일부터 소프트웨어와 SaaS에도 판매세가 붙습니다" },
+    lede: {
+      en: "Until now, California generally taxed software only when it came on a disc or other physical media. Under SB\u00a0122, downloads and software used online, SaaS included, are taxed too. I help companies that sell software, and businesses that pay for it, work out what is taxable and how to bill or report it.",
+      ko: "지금까지 캘리포니아는 대체로 디스크 같은 실물에 담긴 소프트웨어에만 판매세를 매겼습니다. SB\u00a0122에 따라 내려받는 소프트웨어와 SaaS처럼 온라인으로 쓰는 소프트웨어도 과세됩니다. 소프트웨어를 파는 회사와 소프트웨어 비용을 내는 사업체가 무엇이 과세되는지, 어떻게 청구하고 신고할지 정리해 드립니다.",
+    },
+    note: {
+      title: { en: "What changes", ko: "달라지는 점" },
+      items: [
+        { en: "SB\u00a0122 was signed on June 29, 2026. From January 1, 2027, California sales and use tax applies to prewritten software whether it comes on a disc, is downloaded or is accessed online. SaaS is included.",
+          ko: "SB\u00a0122는 2026년 6월 29일 서명됐습니다. 2027년 1월 1일부터 미리 만들어 파는 소프트웨어(prewritten software)는 디스크든, 다운로드든, 온라인 접속이든 캘리포니아 판매세·사용세 대상입니다. SaaS도 포함됩니다." },
+        { en: "Custom software written for one customer stays exempt. As with other taxable sales, local and district taxes apply on top of the state rate.",
+          ko: "한 고객을 위해 따로 만든 맞춤형 소프트웨어(custom software)는 계속 면세입니다. 다른 과세 판매와 마찬가지로 주 세율에 지역 세율이 더해집니다." },
+        { en: "CDTFA released revised emergency regulations on November 18, 2026, covering where a sale is taxed, contracts signed before 2027 and maintenance plans. They still need final approval, so details can change.",
+          ko: "CDTFA는 2026년 11월 18일 수정된 긴급 규정안을 냈습니다. 어느 지역 세율을 적용할지, 2027년 전에 맺은 계약, 유지보수 계약 등을 다룹니다. 아직 최종 승인 전이라 세부 내용은 바뀔 수 있습니다." },
+      ],
+    },
+    includesTitle: { en: "What I help with", ko: "도와드리는 일" },
+    includes: [
+      { t: { en: "Is it taxable?", ko: "과세 대상인지 검토" },
+        d: { en: "Each product or plan checked against the new rules: prewritten or custom, software or a service that is mainly human work, and bundles with hardware or support.",
+             ko: "판매하는 제품과 요금제를 새 규정에 맞춰 봅니다. 기성품인지 맞춤형인지, 소프트웨어인지 사람이 하는 서비스가 중심인지, 기기나 지원 서비스와 묶어 파는지 확인합니다." } },
+      { t: { en: "Seller's permit and billing", ko: "판매세 허가와 청구" },
+        d: { en: "CDTFA registration if you need a permit, and invoices or subscription billing set up to charge tax at the rate for the customer's California address.",
+             ko: "판매세 허가가 필요하면 CDTFA에 등록하고, 고객의 캘리포니아 주소 기준 세율로 청구되도록 인보이스나 구독 결제 설정을 맞춥니다." } },
+      { t: { en: "Contracts around January 1", ko: "1월 1일 전후 계약" },
+        d: { en: "Annual plans, renewals and contracts signed in late 2026 checked against CDTFA's timing rules, so you know which payments are taxed.",
+             ko: "연간 요금제, 갱신, 2026년 말에 맺은 계약을 CDTFA의 시점 규정에 맞춰 보고, 어떤 결제에 세금이 붙는지 정리합니다." } },
+      { t: { en: "Software you buy", ko: "사서 쓰는 소프트웨어" },
+        d: { en: "Subscription and license bills checked from January on. Where a vendor doesn't charge California tax, I report the use tax.",
+             ko: "1월부터 구독료와 라이선스 청구서를 확인합니다. 업체가 캘리포니아 세금을 붙이지 않은 경우 사용세를 신고합니다." } },
+      { t: { en: "Returns and CDTFA letters", ko: "신고와 CDTFA 편지" },
+        d: { en: "Sales tax returns that include software sales, and answers when CDTFA asks about them.",
+             ko: "소프트웨어 매출을 반영해 판매세를 신고하고, CDTFA가 그에 대해 물어 오면 답합니다." } },
+    ],
+    includesFill: {
+      t: { en: "Not sure this applies to you?", ko: "해당되는지 잘 모르겠다면" },
+      d: { en: "Email me what you sell or buy and how customers get it. I'll tell you whether the change affects you.",
+           ko: "무엇을 팔거나 사는지, 고객이 어떻게 받는지 이메일로 알려 주세요. 해당되는지 답해 드립니다." },
+    },
+    fitTitle: { en: "Who this is for", ko: "이런 사업체에 필요합니다" },
+    fit: [
+      { en: "Companies selling software, apps or subscriptions to customers in California, including POS, kiosk, booking and ordering systems sold to restaurants and shops.",
+        ko: "캘리포니아 고객에게 소프트웨어, 앱, 구독 서비스를 파는 회사. 식당·매장에 파는 POS, 키오스크, 예약·주문 시스템도 포함됩니다." },
+      { en: "Developers who build programs for clients and need to know whether the work counts as custom or prewritten.",
+        ko: "고객 의뢰로 프로그램을 만드는데, 그 작업이 맞춤형인지 기성품인지 판단이 필요한 개발사." },
+      { en: "Software companies outside California, including in Korea, with customers here.",
+        ko: "한국 등 캘리포니아 밖에 있으면서 캘리포니아에 고객이 있는 소프트웨어 회사." },
+      { en: "Businesses that pay every month for accounting, POS, design or other software and want to know what changes on the bill.",
+        ko: "회계, POS, 디자인 등 소프트웨어 이용료를 매달 내면서 청구서에 무엇이 달라지는지 알고 싶은 사업체." },
+    ],
+    steps: [
+      { t: { en: "Start with an email", ko: "이메일로 시작" },
+        d: { en: "Tell me what software you sell or buy, how customers get it (download, online or on a device) and where they are. No charge.",
+             ko: "어떤 소프트웨어를 팔거나 쓰는지, 고객이 어떻게 받는지(다운로드, 온라인 접속, 기기에 설치), 고객이 어디 있는지 알려 주세요. 무료입니다." } },
+      { t: { en: "Scope and fee in writing", ko: "범위와 비용을 서면으로" },
+        d: { en: "What I will review and a fixed fee go into an engagement letter before work starts.",
+             ko: "일을 시작하기 전에 검토할 범위와 고정 비용을 업무 계약서로 정리합니다." } },
+      { t: { en: "Review", ko: "검토" },
+        d: { en: "I go through your products, price lists and contracts and show you what looks taxable under the new rules, and why.",
+             ko: "제품, 가격표, 계약서를 보고 새 규정상 과세로 보이는 것과 그 이유를 설명드립니다." } },
+      { t: { en: "Ready for 2027", ko: "2027년 준비" },
+        d: { en: "Permit, billing and the first returns set up so 2027 sales are reported on time.",
+             ko: "판매세 허가, 청구 방식, 첫 신고를 준비해서 2027년 매출을 기한 안에 신고하게 합니다." } },
+    ],
+    faq: [
+      { q: { en: "We only sell SaaS. Do we have to charge sales tax now?", ko: "SaaS만 파는데, 이제 판매세를 받아야 하나요?" },
+        a: { en: "From January 1, 2027, prewritten software accessed online is taxable in California, so most SaaS sold to California customers will be. Custom software written for one customer, and services that are mainly human work, stay exempt. Which side you fall on depends on what the customer actually gets.",
+             ko: "2027년 1월 1일부터 온라인으로 쓰는 기성 소프트웨어는 캘리포니아에서 과세되므로, 캘리포니아 고객에게 파는 SaaS는 대부분 해당됩니다. 한 고객을 위해 만든 맞춤형 소프트웨어와 사람이 하는 일이 중심인 서비스는 계속 면세입니다. 어느 쪽인지는 고객이 실제로 받는 것이 무엇인지에 따라 달라집니다." } },
+      { q: { en: "We signed a contract in December 2026. Is it taxed?", ko: "2026년 12월에 계약했는데 세금이 붙나요?" },
+        a: { en: "Under CDTFA's proposed rules, the sale happens when the customer gets the right to use the software. If access starts in December 2026, payments over that contract term generally aren't taxed. If the license starts January 1, 2027, it is. Monthly renewals after January 1 count as new sales. These rules are still proposed, so check the contract against the final text.",
+             ko: "CDTFA 규정안에 따르면 고객이 소프트웨어를 쓸 권리를 받는 시점에 판매가 이뤄집니다. 2026년 12월부터 바로 쓸 수 있었다면 그 계약 기간의 결제에는 대체로 세금이 붙지 않고, 라이선스가 2027년 1월 1일에 시작되면 과세됩니다. 1월 1일 이후의 월 갱신은 새 판매로 봅니다. 아직 규정안 단계이므로 최종 규정이 나오면 계약 내용과 맞춰 보셔야 합니다." } },
+      { q: { en: "We only buy software. Does anything change for us?", ko: "소프트웨어를 사서 쓰기만 하는데, 달라지는 게 있나요?" },
+        a: { en: "Yes. Starting in 2027, many software bills will include California sales tax. If a vendor doesn't charge it on software you use here, you generally owe use tax yourself.",
+             ko: "네. 2027년부터 소프트웨어 청구서 상당수에 캘리포니아 판매세가 붙습니다. 캘리포니아에서 쓰는 소프트웨어에 업체가 세금을 붙이지 않았다면, 보통 사용세를 직접 내셔야 합니다." } },
+      { q: { en: "How much does it cost?", ko: "비용은 얼마인가요?" },
+        a: { en: "It depends on how many products and contracts need review. Once I know the scope, I quote a fixed fee in writing.",
+             ko: "검토할 제품과 계약의 수에 따라 다릅니다. 범위를 확인한 뒤 고정 비용을 서면으로 드립니다." } },
     ],
   },
 };

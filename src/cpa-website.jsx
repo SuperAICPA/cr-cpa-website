@@ -76,7 +76,7 @@ const translations = {
     about: {
       title: "About",
       subtitle: "An engineer turned CPA, who looks at the numbers and the system behind them",
-      bio: "Danny Kim, CPA brings over 25 years of experience serving individuals and businesses across diverse industries. Tax and bookkeeping aren't treated as separate jobs here: I follow the numbers from the way the books are kept to the return that gets filed.",
+      bio: "Danny Kim, CPA brings over 25 years of experience serving individuals and businesses across diverse industries. Tax and bookkeeping aren't treated as separate jobs here: I follow the numbers from the way the books are kept to the return that gets filed. I also hold an MBA and am a Certified QuickBooks Online ProAdvisor, so QuickBooks setup, cleanup and month-end close are everyday work here.",
       bioEng: "I started out in civil and structural engineering before becoming a CPA. That is a big part of why construction is one of the industries I focus on: job costing, progress billing and change orders are easier to keep straight in the books when you know how a project actually gets built.",
       bio2: "I mainly work with small and mid-sized LA businesses and their owners. It's a one-CPA office, so the person you meet at the first consultation is the person who reviews your books and signs your return. Repetitive work runs on automated tools, and the time saved goes into review.",
       values: [
@@ -112,7 +112,7 @@ const translations = {
         email: "Email Address",
         phone: "Phone Number",
         service: "Service Interested In",
-        serviceOptions: ["Tax Services", "Bookkeeping & Payroll", "Business Formation & Consulting", "Bilingual CPA Services", "Other"],
+        serviceOptions: ["Tax Services", "Bookkeeping & Payroll", "Business Formation & Consulting", "Bilingual CPA Services", "Software & SaaS Sales Tax", "Other"],
         message: "How can I help?",
         submit: "Send question",
         success: "Thank you. I'll reply within 24 hours."
@@ -189,7 +189,7 @@ const translations = {
     about: {
       title: "사무실 소개",
       subtitle: "엔지니어로 시작해, 숫자와 그 숫자가 만들어지는 과정을 함께 보는 CPA",
-      bio: "Danny Kim, CPA는 25년 이상의 경력으로 다양한 산업의 개인 및 기업 고객에게 서비스를 제공하고 있습니다. 세무와 회계를 따로 보지 않고, 장부가 만들어지는 과정부터 신고서까지 한 사람이 끝까지 봅니다.",
+      bio: "Danny Kim, CPA는 25년 이상의 경력으로 다양한 산업의 개인 및 기업 고객에게 서비스를 제공하고 있습니다. 세무와 회계를 따로 보지 않고, 장부가 만들어지는 과정부터 신고서까지 한 사람이 끝까지 봅니다. MBA(경영학 석사)를 마쳤고 QuickBooks Online 인증 전문가(Certified ProAdvisor)이기도 해서, QuickBooks 설정과 장부 정리, 월말 마감은 늘 하는 일입니다.",
       bioEng: "CPA가 되기 전에는 토목·구조 엔지니어링 일을 했습니다. 건설업을 주력 업종으로 삼는 것도 그 때문입니다. 공사가 실제로 어떻게 진행되는지 알면 현장별 원가, 기성 청구, 변경 계약(change order)을 장부에 맞게 정리하기가 훨씬 수월합니다.",
       bio2: "주로 LA의 중소기업과 사업주 개인을 맡습니다. 1인 사무소라서 처음 상담한 사람이 장부를 검토하고 신고서에 서명합니다. 반복 작업은 자동화 도구로 처리하고, 그렇게 아낀 시간을 검토에 씁니다.",
       values: [
@@ -225,7 +225,7 @@ const translations = {
         email: "이메일 주소",
         phone: "전화번호",
         service: "관심 서비스",
-        serviceOptions: ["세무 서비스", "장부 관리 & 급여", "법인 설립 & 경영 컨설팅", "이중 언어 CPA 서비스", "기타"],
+        serviceOptions: ["세무 서비스", "장부 관리 & 급여", "법인 설립 & 경영 컨설팅", "이중 언어 CPA 서비스", "소프트웨어·SaaS 판매세", "기타"],
         message: "문의 내용을 입력해 주세요",
         submit: "문의 보내기",
         success: "감사합니다. 24시간 이내에 답변드리겠습니다."
@@ -599,6 +599,12 @@ const serviceDetails = [
       { q: { en: "Do you serve non-Korean clients as well?", ko: "한국어를 못하는 고객도 서비스를 받을 수 있나요?" }, a: { en: "Yes. Every service is available in English. Korean is there for clients who want it, not a requirement.", ko: "네. 모든 서비스를 영어로도 똑같이 진행합니다. 한국어는 원하시는 분께 드리는 선택지일 뿐 조건이 아닙니다." } }
     ]
   }
+  ,{
+    // Card on the Services page only; the content is the landing page in LandingPage.jsx.
+    id: "svc_15", goto: "services/california-software-tax", icon: "💻", category: "SPECIALTY SERVICES",
+    title: { en: "California Software Tax Advisory", ko: "캘리포니아 소프트웨어 세무 자문" },
+    tagline: { en: "Sales tax on software and SaaS, starting January 1, 2027.", ko: "소프트웨어·SaaS 판매세, 2027년 1월 1일 시행." },
+  }
 ];
 
 // Home page service card → subpage mapping
@@ -632,6 +638,8 @@ FIRM INFO:
 - Services: Tax Services, Bookkeeping & Payroll, Business Formation & Consulting, Bilingual CPA Services
 - Industry Specialties: Construction companies (job costing, subcontractor compliance), BBQ franchise & multi-location restaurants (food cost analysis, multi-location accounting)
 - Specialties: Korean-speaking clients, immigrant tax (FBAR/FATCA), multi-state, LLC/S-Corp setup
+- California software & SaaS sales tax advisory: under SB 122, prewritten software including downloads and SaaS is subject to California sales and use tax from January 1, 2027 (page: dkcpala.com/services/california-software-tax)
+- Credentials: CPA, MBA, Certified QuickBooks Online ProAdvisor
 - Location: 611 S Catalina St, Ste 216, Los Angeles, CA 90005 (Koreatown)
 - Phone: 213-325-9800 | Email: info.dkcpa@gmail.com | Hours: Mon-Fri 9-6, Sat by appt
 
@@ -1294,8 +1302,8 @@ const PAGE_HEAD = {
   about: {
     title: { en: "About Danny Kim, CPA | Engineer Turned CPA in Koreatown LA", ko: "Danny Kim, CPA 소개 | 엔지니어 출신 LA 코리아타운 CPA" },
     desc: {
-      en: "Danny Kim is a California CPA in Koreatown, Los Angeles, with a civil and structural engineering background. Korean and English. Email questions answered free.",
-      ko: "토목·구조 엔지니어링을 거친 LA 코리아타운의 캘리포니아 CPA Danny Kim. 한국어·영어 상담. 이메일 문의는 무료로 답변드립니다.",
+      en: "Danny Kim is a California CPA in Koreatown, Los Angeles, with an MBA and a civil and structural engineering background. Certified QuickBooks Online ProAdvisor. Korean and English. Email questions answered free.",
+      ko: "토목·구조 엔지니어링을 거친 LA 코리아타운의 캘리포니아 CPA Danny Kim. MBA, QuickBooks Online 인증 전문가(Certified ProAdvisor). 한국어·영어 상담. 이메일 문의는 무료로 답변드립니다.",
     },
   },
   contact: {
@@ -1671,6 +1679,14 @@ export default function CRAccountancy() {
               </div>
             ))}
           </div>
+          <a className="svc2-feat" href={hrefFor("services/california-software-tax")} onClick={goTo("services/california-software-tax")}>
+            <span className="svc2-feat-k">{lang === "ko" ? "새 서비스 · 2027년 1월 1일 시행" : "New · Takes effect January 1, 2027"}</span>
+            <span className="svc2-feat-t">{lang === "ko" ? "캘리포니아 소프트웨어·SaaS 세무 자문" : "California software & SaaS tax advisory"}</span>
+            <span className="svc2-feat-d">{lang === "ko"
+              ? "내려받는 소프트웨어와 SaaS에도 판매세가 붙습니다. 소프트웨어를 파는 회사도, 사서 쓰는 사업체도 확인할 것이 있습니다."
+              : "Downloaded software and SaaS become subject to California sales tax. Companies that sell software and businesses that pay for it both have something to check."}</span>
+            <span className="svc2-feat-a">{lang === "ko" ? "자세히 보기 →" : "See what changes →"}</span>
+          </a>
         </div>
       </section>
 
@@ -2015,10 +2031,18 @@ export default function CRAccountancy() {
               ? <img src={FOUNDER_PHOTO} alt="Danny Kim, CPA" width="140" height="140" style={{ width: 140, height: 140, borderRadius: "50%", objectFit: "cover", display: "block", margin: "0 auto 24px", border: "3px solid #fff", boxShadow: `0 0 0 1px ${colors.lightGold}88, 0 10px 30px rgba(26,35,50,.15)` }} />
               : <div style={{ width: 120, height: 120, borderRadius: "50%", background: `linear-gradient(135deg, ${colors.gold}, ${colors.lightGold})`, margin: "0 auto 24px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 40, fontFamily: fonts.display, color: colors.darkNavy, fontWeight: 700 }}>DK</div>}
             <h3 style={{ fontFamily: fonts.display, fontSize: 24, color: colors.navy, marginBottom: 8 }}>Danny Kim</h3>
-            <div style={{ fontSize: 13, color: colors.gold, letterSpacing: 2, textTransform: "uppercase", marginBottom: 16 }}>CPA</div>
+            <div style={{ fontSize: 13, color: colors.gold, letterSpacing: 2, textTransform: "uppercase", marginBottom: 16 }}>CPA · MBA</div>
             <div style={{ width: 40, height: 1, background: colors.gold, margin: "0 auto 16px" }} />
             <p style={{ fontSize: 13, color: colors.gray, lineHeight: 1.6 }}>{t.about.credentials}</p>
+            <div className="about-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={colors.navy} strokeWidth="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8 12.3l2.7 2.7L16.2 9.5" /></svg>
+              <span className="about-badge-tx">
+                <span className="about-badge-k">{lang === "en" ? "Certified" : "인증 전문가 · Certified"}</span>{" "}
+                <span className="about-badge-t">QuickBooks Online ProAdvisor</span>
+              </span>
+            </div>
             <div className="about-facts">
+              <div><LineIcon name="cap" size={16} color={colors.gold} /><span>{lang === "en" ? "MBA (Master of Business Administration)" : "MBA (경영학 석사)"}</span></div>
               <div><LineIcon name="hardhat" size={16} color={colors.gold} /><span>{lang === "en" ? "Civil & structural engineering background" : "토목·구조 엔지니어링 출신"}</span></div>
               <div><LineIcon name="globe" size={16} color={colors.gold} /><span>{lang === "en" ? "Korean · English" : "한국어 · English"}</span></div>
               <div><LineIcon name="mail" size={16} color={colors.gold} /><a href="mailto:info.dkcpa@gmail.com">info.dkcpa@gmail.com</a></div>
@@ -2179,6 +2203,7 @@ export default function CRAccountancy() {
               { p: "services/irs-ftb-notice-response", en: "IRS · FTB Letters", ko: "IRS·FTB 통지서" },
               { p: "services/cdtfa-sales-tax", en: "Sales Tax (CDTFA)", ko: "판매세 (CDTFA)" },
               { p: "services/payroll-tax", en: "Payroll Tax", ko: "급여세 신고" },
+              { p: "services/california-software-tax", en: "Software & SaaS Sales Tax", ko: "소프트웨어·SaaS 판매세" },
               { p: "s-corp-calculator", en: "S Corp Calculator", ko: "S corp 계산기" },
               ...(HAS_PUBLISHED_CASES ? [{ p: "case-studies", en: "Case Studies", ko: "처리 사례" }] : []),
             ].map((l) => (
@@ -2270,6 +2295,16 @@ export default function CRAccountancy() {
         .svc2-row:hover { background: #F6F4F0; padding-left: 14px; padding-right: 14px; }
         .svc2-row:hover .svc2-arrow { color: ${colors.gold}; transform: translateX(3px); }
         .svc2-row:focus-visible { outline: 2px solid ${colors.gold}; outline-offset: -2px; }
+        .svc2-feat { margin-top: 44px; display: grid; grid-template-columns: 1fr auto; gap: 6px 36px; align-items: center; text-decoration: none;
+          background: ${colors.navy}; color: #fff; border-left: 4px solid ${colors.gold}; border-radius: 4px; padding: 26px 30px; transition: transform .2s, box-shadow .2s; }
+        .svc2-feat:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(15,23,32,.18); }
+        .svc2-feat:focus-visible { outline: 2px solid ${colors.gold}; outline-offset: 3px; }
+        .svc2-feat-k { grid-column: 1; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: ${colors.lightGold}; font-weight: 700; }
+        .svc2-feat-t { grid-column: 1; font-family: ${fonts.display}; font-size: clamp(21px, 2.3vw, 27px); line-height: 1.25; }
+        .svc2[data-ko="1"] .svc2-feat-t { font-family: ${fonts.sans}; font-weight: 700; letter-spacing: -0.3px; }
+        .svc2-feat-d { grid-column: 1; font-size: 15px; line-height: 1.65; color: #ffffffbf; max-width: 70ch; }
+        .svc2-feat-a { grid-column: 2; grid-row: 1 / span 3; background: linear-gradient(135deg, ${colors.gold}, ${colors.lightGold}); color: ${colors.darkNavy};
+          font-size: 14.5px; font-weight: 700; padding: 13px 22px; border-radius: 3px; white-space: nowrap; }
 
         /* ── Home: first screen ── */
         .hero2 { position: relative; overflow: hidden; color: #fff;
@@ -2466,6 +2501,12 @@ export default function CRAccountancy() {
         }
 
         /* About card */
+        .about-badge { display: inline-flex; align-items: center; gap: 11px; margin: 14px auto 0; padding: 9px 18px 9px 13px; background: #fff;
+          border: 1px solid ${colors.lightGold}; border-radius: 10px; text-align: left; }
+        .about-badge svg { flex-shrink: 0; }
+        .about-badge-tx { display: flex; flex-direction: column; gap: 2px; }
+        .about-badge-k { font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase; color: ${colors.gold}; font-weight: 700; line-height: 1.3; }
+        .about-badge-t { font-size: 13.5px; font-weight: 700; color: ${colors.navy}; line-height: 1.3; white-space: nowrap; }
         .about-facts { margin: 22px auto 0; padding-top: 20px; border-top: 1px solid ${colors.lightGray}; display: grid; gap: 11px; text-align: left; max-width: 280px; }
         .about-facts > div { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: ${colors.navy}; line-height: 1.4; }
         .about-facts a { color: ${colors.navy}; text-decoration: none; border-bottom: 1px solid ${colors.gold}55; }
@@ -2549,6 +2590,8 @@ export default function CRAccountancy() {
           .svc2-head { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 32px; }
           .svc2-cols { grid-template-columns: 1fr; gap: 40px; }
           .svc2-row { font-size: 16px; padding: 16px 2px; }
+          .svc2-feat { grid-template-columns: 1fr; padding: 22px 20px; margin-top: 36px; }
+          .svc2-feat-a { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 10px; }
           .hero2 { min-height: auto; padding: 120px 16px 150px; }
           .hero2-sky { height: 120px; }
           .hero2-rings { width: 420px; height: 420px; right: -220px; top: 30%; opacity: .6; }
