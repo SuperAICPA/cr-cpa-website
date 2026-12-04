@@ -8,6 +8,7 @@ import ClientStories from "./components/ClientStories";
 import SCorpCalculator from "./components/SCorpCalculator";
 import ClientInfoPage from "./components/ClientInfoPage";
 import CaseStudies, { HAS_PUBLISHED_CASES } from "./components/CaseStudies";
+import LetterReviewPage, { LR_PRICE_TEXT, LR_LAUNCH, LR_PRICE_NOW } from "./components/LetterReviewPage";
 
 // About page photo (public/danny-kim.jpg). Left empty, the DK monogram is shown.
 const FOUNDER_PHOTO = "/danny-kim.jpg";
@@ -337,6 +338,7 @@ const serviceDetails = [
       { to: "services/irs-ftb-notice-response", en: "Got an IRS or FTB letter?", ko: "IRS·FTB 통지서를 받으셨다면" },
       { to: "services/cdtfa-sales-tax", en: "CDTFA sales tax notices and audits", ko: "CDTFA 판매세 통지서와 감사" },
       { to: "services/payroll-tax", en: "IRS and EDD payroll tax notices", ko: "IRS·EDD 급여세 통지서" },
+      { to: "services/letter-review", en: "Any business letter reviewed in writing", ko: "사업체 우편물 서면 검토" },
     ],
     title: { en: "Tax Resolution", ko: "세금 분쟁 해결" },
     tagline: { en: "When the IRS, FTB, EDD or CDTFA writes, I respond as your representative.", ko: "IRS·FTB·EDD·CDTFA에서 연락이 오면, 대리인으로 대응합니다." },
@@ -1255,7 +1257,7 @@ function ServiceDetailPage({ service, lang, colors, fonts, navigate }) {
 // ============================================================
 // URL routing: /services, /contact, /industries/construction, /services/payroll-tax, /svc_1 …
 // ============================================================
-const ROUTES = ["home", "services", "about", "resources", "contact", "industries/construction", "client-info", "s-corp-calculator", "case-studies", ...Object.keys(LANDINGS)];
+const ROUTES = ["home", "services", "about", "resources", "contact", "industries/construction", "client-info", "s-corp-calculator", "case-studies", "services/letter-review", ...Object.keys(LANDINGS)];
 // Old addresses → new ones. vercel.json sends a permanent redirect for these too; this only covers local runs.
 export const LEGACY_ROUTES = {
   construction: "industries/construction",
@@ -1348,6 +1350,13 @@ const PAGE_HEAD = {
       ko: "익명으로 정리한 처리 사례. 처음 상황, 한 일, 결과를 고객 동의를 받아 공개합니다.",
     },
     noindex: !HAS_PUBLISHED_CASES,
+  },
+  "services/letter-review": {
+    title: { en: "Letter Review for Individuals & Businesses: IRS, State & Bank Mail", ko: "개인·사업체 우편물 검토 | IRS·주 정부·은행 편지" },
+    desc: {
+      en: `Got a letter from the IRS, the state, the city, a bank or an insurer, for you or your business? I reply in Korean or English with what it is, the deadline and what to do. ${LR_PRICE_TEXT.en.charAt(0).toUpperCase() + LR_PRICE_TEXT.en.slice(1)}.`,
+      ko: `개인이나 사업체 앞으로 IRS, 주 정부, 시청, 은행, 보험사에서 온 편지를 보내 주시면 무슨 편지인지, 기한, 해야 할 일을 한국어나 영어로 정리해 드립니다. ${LR_PRICE_TEXT.ko}.`,
+    },
   },
 };
 
@@ -1468,7 +1477,7 @@ export default function CRAccountancy() {
   };
   const baseStyles = {
     page: { minHeight: "100vh", background: colors.white, fontFamily: fonts.sans, color: colors.navy, overflowX: "clip" },
-    nav: { position: "fixed", top: 0, left: 0, right: 0, zIndex: 1000, padding: scrolled ? "12px 0" : "20px 0", background: scrolled ? "rgba(10, 22, 40, 0.97)" : "rgba(10, 22, 40, 0.9)", backdropFilter: "blur(20px)", transition: "all 0.4s ease", borderBottom: scrolled ? `1px solid ${colors.gold}33` : "none" },
+    nav: { position: "fixed", top: "var(--strip-h)", left: 0, right: 0, zIndex: 1000, padding: scrolled ? "12px 0" : "20px 0", background: scrolled ? "rgba(10, 22, 40, 0.97)" : "rgba(10, 22, 40, 0.9)", backdropFilter: "blur(20px)", transition: "all 0.4s ease", borderBottom: scrolled ? `1px solid ${colors.gold}33` : "none" },
     navInner: { maxWidth: 1200, margin: "0 auto", padding: "0 40px", display: "flex", alignItems: "center", justifyContent: "space-between" },
     section: { maxWidth: 1200, margin: "0 auto", padding: "100px clamp(16px, 5vw, 40px)" }
   };
@@ -1476,6 +1485,21 @@ export default function CRAccountancy() {
   // ============================================================
   // NAVBAR — Language selector: EN / KO only
   // ============================================================
+  // Thin bar above the nav on every page, linking to the letter review service.
+  // To take it down, set SHOW_TOP_STRIP to false (the nav and pages move back up on their own).
+  const SHOW_TOP_STRIP = true;
+  const TopStrip = () => (
+    <a className="top-strip" href={hrefFor("services/letter-review")} onClick={goTo("services/letter-review")}>
+      <span className="top-strip-k">{lang === "ko" ? "새 서비스" : "New"}</span>
+      <span className="top-strip-name">{lang === "ko" ? "우편물 검토" : "Letter Review"}</span>
+      {LR_LAUNCH && <span className="top-strip-p">{lang === "ko" ? `오픈 기념 $${LR_PRICE_NOW}` : `$${LR_PRICE_NOW} launch price`}</span>}
+      <span className="top-strip-d">{lang === "ko"
+        ? "개인·사업체 앞으로 온 IRS, 주 정부, 은행 편지가 무슨 내용인지 정리해 드립니다"
+        : "A letter from the IRS, the state or your bank? I'll tell you what it means and what to do"}</span>
+      <span className="top-strip-a" aria-hidden="true">→</span>
+    </a>
+  );
+
   const NavBar = () => (
     <nav style={baseStyles.nav}>
       <div className="nav-inner" style={baseStyles.navInner}>
@@ -2201,6 +2225,7 @@ export default function CRAccountancy() {
               { p: "industries/construction", en: "Construction", ko: "건설업" },
               { p: "industries/korean-bbq-franchise", en: "Korean BBQ & Franchise", ko: "한식 BBQ·프랜차이즈" },
               { p: "services/irs-ftb-notice-response", en: "IRS · FTB Letters", ko: "IRS·FTB 통지서" },
+              { p: "services/letter-review", en: "Letter Review", ko: "우편물 검토" },
               { p: "services/cdtfa-sales-tax", en: "Sales Tax (CDTFA)", ko: "판매세 (CDTFA)" },
               { p: "services/payroll-tax", en: "Payroll Tax", ko: "급여세 신고" },
               { p: "services/california-software-tax", en: "Software & SaaS Sales Tax", ko: "소프트웨어·SaaS 판매세" },
@@ -2245,6 +2270,7 @@ export default function CRAccountancy() {
     : page === "case-studies" ? <CaseStudies lang={lang} colors={colors} fonts={fonts} navigate={navigate} />
     : page === "client-info" ? <ClientInfoPage lang={lang} colors={colors} fonts={fonts} navigate={navigate} />
     : page === "s-corp-calculator" ? <SCorpCalculator lang={lang} colors={colors} fonts={fonts} navigate={navigate} />
+    : page === "services/letter-review" ? <LetterReviewPage lang={lang} colors={colors} fonts={fonts} />
     : LANDINGS[page] ? <LandingPage id={page} lang={lang} colors={colors} fonts={fonts}
         form={<ContactForm lang={lang} t={t} colors={colors} fonts={fonts} />} />
     : page === "home" ? <HomePage />
@@ -2255,7 +2281,7 @@ export default function CRAccountancy() {
   const pages = {}; // kept for reference — routing handled above
 
   return (
-    <div className="site" data-ko={lang === "ko" ? "1" : "0"} style={baseStyles.page}>
+    <div className={SHOW_TOP_STRIP ? "site has-strip" : "site"} data-ko={lang === "ko" ? "1" : "0"} style={baseStyles.page}>
       <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:wght@400&family=Source+Serif+4:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@500;700;800&family=Poppins:wght@500;700&display=swap" rel="stylesheet" />
       <style>{`
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -2465,6 +2491,23 @@ export default function CRAccountancy() {
         /* Korean: break lines between words, never inside a word */
         .site[data-ko="1"] { word-break: keep-all; overflow-wrap: break-word; }
 
+        /* ── Top strip (letter review). The whole page moves down by its height. ── */
+        .site { --strip-h: 0px; }
+        .site.has-strip { --strip-h: 36px; padding-top: var(--strip-h); }
+        .top-strip { position: fixed; top: 0; left: 0; right: 0; z-index: 1001; height: var(--strip-h);
+          display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 16px;
+          background: linear-gradient(90deg, ${colors.gold}, ${colors.lightGold}); color: ${colors.darkNavy};
+          text-decoration: none; font-family: ${fonts.sans}; font-size: 13.5px; line-height: 1; white-space: nowrap; overflow: hidden; }
+        .top-strip-k { font-size: 10.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; background: ${colors.darkNavy}; color: ${colors.lightGold}; padding: 4px 7px; border-radius: 3px; }
+        .site[data-ko="1"] .top-strip-k { letter-spacing: 0; font-size: 11.5px; }
+        .top-strip-name { font-weight: 800; }
+        .top-strip-p { font-weight: 800; background: #ffffff59; padding: 3px 7px; border-radius: 3px; }
+        .top-strip-d { font-weight: 500; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+        .top-strip-a { font-weight: 800; }
+        .top-strip:hover .top-strip-name { text-decoration: underline; }
+        @media (max-width: 640px) { .top-strip-d { display: none; } }
+        #lp-form, #lr-form { scroll-margin-top: calc(80px + var(--strip-h)) !important; }
+
         /* Services list: 1 / 2 / 3 columns, with a filler card so no row ends with a gap */
         .svc-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
         .svc-fill { display: none; flex-direction: column; justify-content: center; gap: 10px; text-align: left; cursor: pointer; font-family: ${fonts.sans}; background: ${colors.cream}; border: 1px dashed ${colors.gold}88; border-radius: 6px; padding: 26px 28px; transition: border-color .2s, background .2s; }
@@ -2621,6 +2664,7 @@ export default function CRAccountancy() {
           .mobile-menu-btn { display: none !important; }
         }
       `}</style>
+      {SHOW_TOP_STRIP && <TopStrip />}
       <NavBar />
       {/* transform must end as "none": any transform here would stop position:fixed bars inside a page
           (the construction page's bottom bar on phones) from sticking to the screen */}
