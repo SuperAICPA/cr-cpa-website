@@ -1491,7 +1491,7 @@ export default function CRAccountancy() {
   const TopStrip = () => (
     <a className="top-strip" href={hrefFor("services/letter-review")} onClick={goTo("services/letter-review")}>
       <span className="top-strip-k">{lang === "ko" ? "새 서비스" : "New"}</span>
-      <span className="top-strip-name">{lang === "ko" ? "우편물 검토" : "Letter Review"}</span>
+      <span className="top-strip-name">{lang === "ko" ? "우편물 검토" : <>Letter Review<span className="top-strip-svc"> Service</span></>}</span>
       {LR_LAUNCH && <span className="top-strip-p">{lang === "ko" ? `오픈 기념 $${LR_PRICE_NOW}` : `$${LR_PRICE_NOW} launch price`}</span>}
       <span className="top-strip-d">{lang === "ko"
         ? "개인·사업체 앞으로 온 IRS, 주 정부, 은행 편지가 무슨 내용인지 정리해 드립니다"
@@ -2505,7 +2505,7 @@ export default function CRAccountancy() {
         .top-strip-d { font-weight: 500; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
         .top-strip-a { font-weight: 800; }
         .top-strip:hover .top-strip-name { text-decoration: underline; }
-        @media (max-width: 640px) { .top-strip-d { display: none; } }
+        @media (max-width: 640px) { .top-strip-d, .top-strip-svc { display: none; } }
         #lp-form, #lr-form { scroll-margin-top: calc(80px + var(--strip-h)) !important; }
 
         /* Services list: 1 / 2 / 3 columns, with a filler card so no row ends with a gap */
