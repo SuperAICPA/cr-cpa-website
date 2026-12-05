@@ -46,11 +46,11 @@
   ],
   "rewrites": [
     {
-      "source": "/:page(services|about|resources|contact|client-info|s-corp-calculator|case-studies|bookkeeping-payroll|svc_1|svc_2|svc_4|svc_5|svc_6|svc_7|svc_8|svc_10|svc_11|svc_12|svc_13|svc_14)",
+      "source": "/:page(services|about|resources|contact|client-info|s-corp-calculator|case-studies|bookkeeping-payroll|svc_1|svc_2|svc_4|svc_5|svc_6|svc_7|svc_8|svc_10|svc_11|svc_12|svc_13|svc_14|notices)",
       "destination": "/:page/index.html"
     },
     {
-      "source": "/:page(services|about|resources|contact|client-info|s-corp-calculator|case-studies|bookkeeping-payroll|svc_1|svc_2|svc_4|svc_5|svc_6|svc_7|svc_8|svc_10|svc_11|svc_12|svc_13|svc_14)/",
+      "source": "/:page(services|about|resources|contact|client-info|s-corp-calculator|case-studies|bookkeeping-payroll|svc_1|svc_2|svc_4|svc_5|svc_6|svc_7|svc_8|svc_10|svc_11|svc_12|svc_13|svc_14|notices)/",
       "destination": "/:page/index.html"
     },
     {
@@ -68,6 +68,54 @@
     {
       "source": "/services/:slug(irs-ftb-notice-response|cdtfa-sales-tax|payroll-tax|california-software-tax|letter-review)/",
       "destination": "/services/:slug/index.html"
+    },
+    {
+      "source": "/notices/:slug(irs-cp14|irs-cp2000|irs-cp504|irs-lt11-letter-1058|irs-letter-5071c|ftb-notice-of-proposed-assessment|ftb-demand-for-tax-return|cdtfa-notice-of-determination)",
+      "destination": "/notices/:slug/index.html"
+    },
+    {
+      "source": "/notices/:slug(irs-cp14|irs-cp2000|irs-cp504|irs-lt11-letter-1058|irs-letter-5071c|ftb-notice-of-proposed-assessment|ftb-demand-for-tax-return|cdtfa-notice-of-determination)/",
+      "destination": "/notices/:slug/index.html"
+    },
+    {
+      "source": "/ko",
+      "destination": "/ko/index.html"
+    },
+    {
+      "source": "/ko/",
+      "destination": "/ko/index.html"
+    },
+    {
+      "source": "/ko/:page(services|about|resources|contact|client-info|s-corp-calculator|case-studies|bookkeeping-payroll|svc_1|svc_2|svc_4|svc_5|svc_6|svc_7|svc_8|svc_10|svc_11|svc_12|svc_13|svc_14|notices)",
+      "destination": "/ko/:page/index.html"
+    },
+    {
+      "source": "/ko/:page(services|about|resources|contact|client-info|s-corp-calculator|case-studies|bookkeeping-payroll|svc_1|svc_2|svc_4|svc_5|svc_6|svc_7|svc_8|svc_10|svc_11|svc_12|svc_13|svc_14|notices)/",
+      "destination": "/ko/:page/index.html"
+    },
+    {
+      "source": "/ko/industries/:slug(construction|korean-bbq-franchise)",
+      "destination": "/ko/industries/:slug/index.html"
+    },
+    {
+      "source": "/ko/industries/:slug(construction|korean-bbq-franchise)/",
+      "destination": "/ko/industries/:slug/index.html"
+    },
+    {
+      "source": "/ko/services/:slug(irs-ftb-notice-response|cdtfa-sales-tax|payroll-tax|california-software-tax|letter-review)",
+      "destination": "/ko/services/:slug/index.html"
+    },
+    {
+      "source": "/ko/services/:slug(irs-ftb-notice-response|cdtfa-sales-tax|payroll-tax|california-software-tax|letter-review)/",
+      "destination": "/ko/services/:slug/index.html"
+    },
+    {
+      "source": "/ko/notices/:slug(irs-cp14|irs-cp2000|irs-cp504|irs-lt11-letter-1058|irs-letter-5071c|ftb-notice-of-proposed-assessment|ftb-demand-for-tax-return|cdtfa-notice-of-determination)",
+      "destination": "/ko/notices/:slug/index.html"
+    },
+    {
+      "source": "/ko/notices/:slug(irs-cp14|irs-cp2000|irs-cp504|irs-lt11-letter-1058|irs-letter-5071c|ftb-notice-of-proposed-assessment|ftb-demand-for-tax-return|cdtfa-notice-of-determination)/",
+      "destination": "/ko/notices/:slug/index.html"
     },
     {
       "source": "/((?!api/).*)",

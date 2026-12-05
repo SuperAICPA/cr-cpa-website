@@ -122,7 +122,7 @@ export default function CaseStudies({ lang, colors, fonts, navigate }) {
           {ko ? "결과는 사안마다 다릅니다." : "Results depend on each situation."}
         </p>
         <div className="cs-cta">
-          <a href={ko ? "/contact?lang=ko" : "/contact"} onClick={(e) => { e.preventDefault(); navigate("contact"); }}>
+          <a href={ko ? "/ko/contact" : "/contact"} onClick={(e) => { e.preventDefault(); navigate("contact"); }}>
             {ko ? "이메일로 문의하기" : "Email your question"}
           </a>
         </div>

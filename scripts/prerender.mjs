@@ -10,7 +10,9 @@
 // with the page text, title, description and canonical address filled in.
 // In the browser the app then renders itself as before (see src/index.js).
 //
-// Pages are built in English (the site's default language). ?lang=ko still works in the browser.
+// Every page is built twice: English at /<page> and Korean at /ko/<page>. Each version names the
+// other with hreflang links, so Google can index the Korean pages too. (?lang=ko links still work
+// in the browser and are moved to the /ko address.)
 
 import { build } from "esbuild";
 import { createRequire } from "module";
@@ -54,11 +56,16 @@ const setTag = (html, re, value) => {
   return html.replace(re, (m) => m.replace(/(content|href)="[^"]*"/, `$1="${esc(value)}"`));
 };
 
-function pageHtml(route) {
-  global.__PRERENDER_PATH__ = route === "home" ? "/" : `/${route}`;
+function pageHtml(route, lang) {
+  global.__PRERENDER_PATH__ = site.urlFor(route, lang);
   const body = renderToString(React.createElement(App));
-  const head = site.pageHead(route, "en");
+  const head = site.pageHead(route, lang);
   let html = template.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+  if (lang === "ko") {
+    html = html.replace(/<html lang="[^"]*"/, '<html lang="ko"');
+    html = setTag(html, /<meta property="og:locale" content="[^"]*"\s*\/?>/, "ko_KR");
+    html = setTag(html, /<meta property="og:locale:alternate" content="[^"]*"\s*\/?>/, "en_US");
+  }
   if (head.title) {
     html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(head.title)}</title>`);
     html = setTag(html, /<meta property="og:title" content="[^"]*"\s*\/?>/, head.title);
@@ -72,33 +79,53 @@ function pageHtml(route) {
   html = setTag(html, /<link rel="canonical" href="[^"]*"\s*\/?>/, head.url);
   html = setTag(html, /<meta property="og:url" content="[^"]*"\s*\/?>/, head.url);
   if (head.noindex) html = html.replace("</head>", '<meta name="robots" content="noindex" />\n  </head>');
+  else {
+    const alt = head.alternates;
+    html = html.replace("</head>",
+      `<link rel="alternate" hreflang="en" href="${esc(alt.en)}" />\n    ` +
+      `<link rel="alternate" hreflang="ko" href="${esc(alt.ko)}" />\n    ` +
+      `<link rel="alternate" hreflang="x-default" href="${esc(alt.en)}" />\n  </head>`);
+  }
   return html;
 }
 
-// 3. Write every page.
+// 3. Write every page, in English and in Korean. The English home page goes last because
+//    build/index.html is also the template the steps above read from.
 const routes = site.PRERENDER_ROUTES();
-for (const route of routes) {
-  const dir = path.join(OUT, route);
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), pageHtml(route));
+for (const lang of ["en", "ko"]) {
+  for (const route of lang === "ko" ? ["home", ...routes] : routes) {
+    const dir = path.join(OUT, lang === "ko" ? "ko" : "", route === "home" ? "" : route);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "index.html"), pageHtml(route, lang));
+  }
 }
-fs.writeFileSync(path.join(OUT, "index.html"), pageHtml("home"));
+fs.writeFileSync(path.join(OUT, "index.html"), pageHtml("home", "en"));
 
 // 4. sitemap.xml from the same page list, so a new page is listed automatically.
+//    Both language versions are listed, each with its hreflang pair.
 //    Pages marked noindex (case-studies until a case is published) are left out.
-const urls = ["home", ...routes]
-  .map((r) => site.pageHead(r, "en"))
-  .filter((h) => !h.noindex)
-  .map((h) => (h.url === "https://dkcpala.com" ? "https://dkcpala.com/" : h.url))
-  .concat(["https://dkcpala.com/privacy.html"]);
+const slash = (u) => (u === "https://dkcpala.com" ? "https://dkcpala.com/" : u);
+const entries = [];
+for (const r of ["home", ...routes]) {
+  const h = site.pageHead(r, "en");
+  if (h.noindex) continue;
+  const alt = { en: slash(h.alternates.en), ko: h.alternates.ko };
+  const links =
+    `\n    <xhtml:link rel="alternate" hreflang="en" href="${alt.en}"/>` +
+    `\n    <xhtml:link rel="alternate" hreflang="ko" href="${alt.ko}"/>` +
+    `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${alt.en}"/>`;
+  entries.push(`  <url>\n    <loc>${alt.en}</loc>${links}\n  </url>`);
+  entries.push(`  <url>\n    <loc>${alt.ko}</loc>${links}\n  </url>`);
+}
+entries.push("  <url>\n    <loc>https://dkcpala.com/privacy.html</loc>\n  </url>");
 fs.writeFileSync(
   path.join(OUT, "sitemap.xml"),
-  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    urls.map((u) => `  <url><loc>${u}</loc></url>`).join("\n") +
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
+    entries.join("\n") +
     "\n</urlset>\n"
 );
 fs.rmSync(TMP, { recursive: true, force: true });
-console.log(`prerender: wrote ${routes.length + 1} pages (home + ${routes.join(", ")}) and sitemap.xml (${urls.length} URLs)`);
+console.log(`prerender: wrote ${(routes.length + 1) * 2} pages (English and Korean: home + ${routes.join(", ")}) and sitemap.xml (${entries.length} URLs)`);
 
 // 5. Each page needs a matching rewrite in vercel.json, or a refresh on that page would show the home HTML first.
 try {
@@ -106,7 +133,8 @@ try {
   const patterns = (vercel.rewrites || [])
     .filter((r) => r.destination !== "/index.html")
     .map((r) => new RegExp("^" + r.source.replace(/:\w+\(([^)]*)\)/g, "($1)") + "$"));
-  const missing = routes.filter((r) => !patterns.some((re) => re.test(`/${r}`)));
+  const missing = [...routes.map((r) => `/${r}`), "/ko", ...routes.map((r) => `/ko/${r}`)]
+    .filter((u) => !patterns.some((re) => re.test(u)));
   if (missing.length) console.warn(`prerender: WARNING – add a rewrite in vercel.json for: ${missing.join(", ")}`);
 } catch (e) {
   console.warn("prerender: could not check vercel.json:", e.message);

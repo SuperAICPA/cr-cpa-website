@@ -358,17 +358,17 @@ export default function LetterReviewPage({ lang, colors, fonts }) {
     if (q.get("paid") !== "1") return;
     let saved = null;
     try { saved = JSON.parse(window.sessionStorage.getItem("dk_lr") || "null"); } catch (e) { saved = null; }
-    // Stripe returns to one fixed address: reopen in Korean if the request was made in Korean.
-    if (saved && saved.lang === "ko" && q.get("lang") !== "ko") {
-      q.set("lang", "ko");
-      window.location.replace(`${window.location.pathname}?${q.toString()}`);
+    // Stripe returns to one fixed address: reopen at the Korean address if the request was made in Korean.
+    if (saved && saved.lang === "ko" && lang !== "ko") {
+      q.delete("lang");
+      window.location.replace(`/ko${window.location.pathname}?${q.toString()}`);
       return;
     }
     setDone({ ...(saved || { ref: null }), pay: "card" });
     draft = { ...EMPTY };
     draftFiles = [];
     window.scrollTo(0, 0);
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const set = (k, v) => {
     setErr("");
@@ -528,6 +528,8 @@ export default function LetterReviewPage({ lang, colors, fonts }) {
         .lr-card p { font-size: 14.5px; line-height: 1.7; color: ${colors.gray}; margin: 0; }
         .lr-types { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; column-gap: 40px; }
         @media (min-width: 760px) { .lr-types { grid-template-columns: 1fr 1fr; } }
+        .lr-guides { margin: 18px 0 0; font-size: 15px; line-height: 1.6; color: #374151; }
+        .lr-guides a { color: ${colors.navy}; font-weight: 600; }
         .lr-types li { padding: 14px 0; border-top: 1px solid ${colors.lightGray}; font-size: 15px; line-height: 1.6; color: #374151; }
         .lr-types b { display: block; color: ${colors.navy}; font-size: 15px; margin-bottom: 2px; }
         .lr-scope { display: grid; grid-template-columns: 1fr; gap: 16px; }
@@ -640,6 +642,9 @@ export default function LetterReviewPage({ lang, colors, fonts }) {
           <ul className="lr-types">
             {C.types.map((g, i) => <li key={i}><b>{tx(g.t)}</b>{tx(g.d)}</li>)}
           </ul>
+          <p className="lr-guides">{ko
+            ? <>IRS, FTB, CDTFA에서 자주 오는 편지는 <a href="/ko/notices">통지서별 안내</a>에서 먼저 확인해 보실 수 있습니다.</>
+            : <>For common IRS, FTB and CDTFA letters, the <a href="/notices">notice guides</a> explain each one.</>}</p>
         </div>
       </section>
 

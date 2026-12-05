@@ -10,11 +10,14 @@
    Copy lives in LANDINGS below. To show a starting price later,
    fill in `price` for that page (leave null to hide it).
    Optional blocks: fit (who it's for), docs (what to have ready),
-   includesFill (an email card that fills the last spot in the grid).
+   includesFill (an email card that fills the last spot in the grid),
+   promo (a card that points to another page, e.g. letter review),
+   note items with `to` (adds a link to that notice guide, e.g. "notices/irs-cp2000").
    ============================================================ */
 
 import ReviewsSection from "./ReviewsSection";
 import ClientStories from "./ClientStories";
+import { LR_PRICE_TEXT } from "./LetterReviewPage";
 
 const PHONE = "213-325-9800";
 const TEL = "tel:+12133259800";
@@ -240,18 +243,27 @@ export const LANDINGS = {
       title: { en: "Common letters", ko: "자주 받는 편지" },
       items: [
         { en: "IRS CP2000: income reported to the IRS doesn't match your return. Answer by the date on the notice, usually 30 days.",
-          ko: "IRS CP2000: IRS에 보고된 소득과 신고서가 다릅니다. 편지에 적힌 날짜까지 답해야 하며, 보통 30일입니다." },
+          ko: "IRS CP2000: IRS에 보고된 소득과 신고서가 다릅니다. 편지에 적힌 날짜까지 답해야 하며, 보통 30일입니다.", to: "notices/irs-cp2000" },
         { en: "IRS CP14, CP501, CP503: balance due reminders. Interest and penalties keep adding up.",
-          ko: "IRS CP14, CP501, CP503: 체납 안내입니다. 이자와 벌금이 계속 붙습니다." },
+          ko: "IRS CP14, CP501, CP503: 체납 안내입니다. 이자와 벌금이 계속 붙습니다.", to: "notices/irs-cp14" },
         { en: "IRS CP504: notice of intent to levy. The IRS can take your state tax refund and move toward other levies.",
-          ko: "IRS CP504: 압류 예고입니다. 주 세금 환급금을 가져갈 수 있고 다른 압류로 이어집니다." },
+          ko: "IRS CP504: 압류 예고입니다. 주 세금 환급금을 가져갈 수 있고 다른 압류로 이어집니다.", to: "notices/irs-cp504" },
         { en: "IRS LT11 or Letter 1058: final notice before levy. You have 30 days to request a Collection Due Process hearing.",
-          ko: "IRS LT11 또는 Letter 1058: 압류 전 최종 통지입니다. 30일 안에 징수 절차 심리(CDP hearing)를 요청할 수 있습니다." },
+          ko: "IRS LT11 또는 Letter 1058: 압류 전 최종 통지입니다. 30일 안에 징수 절차 심리(CDP hearing)를 요청할 수 있습니다.", to: "notices/irs-lt11-letter-1058" },
         { en: "FTB Notice of Proposed Assessment: you generally have 60 days to file a protest.",
-          ko: "FTB Notice of Proposed Assessment: 보통 60일 안에 이의(protest)를 제기할 수 있습니다." },
+          ko: "FTB Notice of Proposed Assessment: 보통 60일 안에 이의(protest)를 제기할 수 있습니다.", to: "notices/ftb-notice-of-proposed-assessment" },
         { en: "EDD and CDTFA letters: payroll tax and sales tax notices, often tied to an audit.",
-          ko: "EDD·CDTFA 편지: 급여세와 판매세 통지로, 감사와 연결되는 경우가 많습니다." },
+          ko: "EDD·CDTFA 편지: 급여세와 판매세 통지로, 감사와 연결되는 경우가 많습니다.", to: "notices" },
       ],
+    },
+    promo: {
+      k: { en: "Want it in writing first?", ko: "먼저 서면으로 정리받고 싶으시다면" },
+      d: { en: "Send me the letter and I'll write back in Korean or English with what it is, the deadline and what to do next, before you decide on anything else.",
+           ko: "편지를 보내 주시면 무슨 편지인지, 기한, 해야 할 일을 한국어나 영어로 서면 정리해 드립니다. 대응을 맡기실지는 그다음에 정하셔도 됩니다." },
+      to: "services/letter-review",
+      a: { en: "Letter review →", ko: "우편물 검토 보기 →" },
+      to2: "notices",
+      a2: { en: "Notice guides →", ko: "통지서별 안내 보기 →" },
     },
     includesTitle: { en: "What I handle", ko: "제가 맡는 일" },
     includesFill: { t: { en: "Not sure which letter it is?", ko: "어떤 편지인지 모르겠다면" },
@@ -358,6 +370,15 @@ export const LANDINGS = {
         { en: "Sales records have to be kept for at least four years, longer if an audit is open. If your POS deletes old data, export it before it does.",
           ko: "판매 기록은 최소 4년, 감사가 진행 중이면 그보다 오래 보관해야 합니다. POS가 오래된 자료를 지운다면 지워지기 전에 따로 받아 두세요." },
       ],
+    },
+    promo: {
+      k: { en: "Got a CDTFA letter?", ko: "CDTFA에서 편지가 왔다면" },
+      d: { en: "A Notice of Determination leaves only 30 days to appeal. Send me the letter and I'll write back with what it is, the deadline and what to do next.",
+           ko: "Notice of Determination은 이의 기간이 30일뿐입니다. 편지를 보내 주시면 무슨 편지인지, 기한, 해야 할 일을 서면으로 정리해 드립니다." },
+      to: "services/letter-review",
+      a: { en: "Letter review →", ko: "우편물 검토 보기 →" },
+      to2: "notices/cdtfa-notice-of-determination",
+      a2: { en: "Notice of Determination guide →", ko: "Notice of Determination 안내 →" },
     },
     includesTitle: { en: "What I handle", ko: "제가 맡는 일" },
     includes: [
@@ -620,11 +641,20 @@ export const LANDINGS = {
   },
 };
 
-export default function LandingPage({ id, lang, colors, fonts, form }) {
+export default function LandingPage({ id, lang, colors, fonts, form, navigate, hrefFor }) {
   const L = LANDINGS[id];
   if (!L) return null;
   const ko = lang === "ko";
   const tx = (o) => (o ? (ko ? o.ko : o.en) : "");
+  // Link to another page of the site: real href for crawlers, opened in place when possible
+  const link = (p) => ({
+    href: hrefFor ? hrefFor(p) : `/${p}`,
+    onClick: (e) => {
+      if (!navigate || e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault();
+      navigate(p);
+    },
+  });
   const goForm = () => {
     const el = document.getElementById("lp-form");
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -660,6 +690,15 @@ export default function LandingPage({ id, lang, colors, fonts, form }) {
         .lp-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
         @media (min-width: 600px) { .lp-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (min-width: 1000px) { .lp-grid { grid-template-columns: repeat(var(--cols), 1fr); } }
+        .lp-note li a { color: ${colors.navy}; font-weight: 600; white-space: nowrap; text-decoration: none; border-bottom: 1px solid ${colors.navy}40; }
+        .lp-promo { display: grid; grid-template-columns: 1fr; gap: 14px 28px; align-items: center; background: ${colors.navy}; color: #fff;
+          border-left: 4px solid ${colors.gold}; padding: 24px 26px; }
+        @media (min-width: 820px) { .lp-promo { grid-template-columns: 1fr auto; } }
+        .lp-promo h3 { margin: 0 0 6px; font-size: 18px; color: #fff; }
+        .lp-promo p { margin: 0; font-size: 15px; line-height: 1.7; color: #ffffffcc; }
+        .lp-promo .lp-promo-price { display: block; margin-top: 8px; color: ${colors.lightGold}; font-weight: 600; }
+        .lp-promo-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+        .lp-promo-btns a { text-decoration: none; }
         .lp-card-fill { display: block; text-decoration: none; background: #F6F4F0; border: 1px dashed ${colors.gold}99; border-top: 3px solid ${colors.gold}; }
         .lp-card-fill span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 700; color: ${colors.navy}; border-bottom: 1px solid ${colors.navy}40; }
         .lp-card { background: #fff; border: 1px solid ${colors.lightGray}; border-top: 3px solid ${colors.navy}; padding: 22px 22px 20px; }
@@ -722,7 +761,28 @@ export default function LandingPage({ id, lang, colors, fonts, form }) {
           <section className="lp-sec alt">
             <div className="lp-in lp-note">
               <h3>{tx(L.note.title)}</h3>
-              <ul>{L.note.items.map((it, i) => <li key={i}>{tx(it)}</li>)}</ul>
+              <ul>{L.note.items.map((it, i) => (
+                <li key={i}>{tx(it)}{it.to && <>{" "}<a {...link(it.to)}>{ko ? "자세히 →" : "Details →"}</a></>}</li>
+              ))}</ul>
+            </div>
+          </section>
+        )}
+
+        {L.promo && (
+          <section className={L.note ? "lp-sec alt" : "lp-sec"} style={L.note ? { paddingTop: 0 } : undefined}>
+            <div className="lp-in lp-promo">
+              <div>
+                <h3>{tx(L.promo.k)}</h3>
+                <p>{tx(L.promo.d)}
+                  {L.promo.to === "services/letter-review" && (
+                    <span className="lp-promo-price">{ko ? LR_PRICE_TEXT.ko : LR_PRICE_TEXT.en.charAt(0).toUpperCase() + LR_PRICE_TEXT.en.slice(1)}</span>
+                  )}
+                </p>
+              </div>
+              <div className="lp-promo-btns">
+                <a className="lp-btn lp-btn-gold" {...link(L.promo.to)}>{tx(L.promo.a)}</a>
+                {L.promo.to2 && <a className="lp-btn lp-btn-line" {...link(L.promo.to2)}>{tx(L.promo.a2)}</a>}
+              </div>
             </div>
           </section>
         )}

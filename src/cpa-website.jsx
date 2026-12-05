@@ -9,6 +9,8 @@ import SCorpCalculator from "./components/SCorpCalculator";
 import ClientInfoPage from "./components/ClientInfoPage";
 import CaseStudies, { HAS_PUBLISHED_CASES } from "./components/CaseStudies";
 import LetterReviewPage, { LR_PRICE_TEXT, LR_LAUNCH, LR_PRICE_NOW } from "./components/LetterReviewPage";
+import NoticeGuidePage, { NoticeHub } from "./components/NoticeGuidePage";
+import { NOTICE_ROUTES, guideFor } from "./components/noticeGuides";
 
 // About page photo (public/danny-kim.jpg). Left empty, the DK monogram is shown.
 const FOUNDER_PHOTO = "/danny-kim.jpg";
@@ -1217,7 +1219,7 @@ function ServiceDetailPage({ service, lang, colors, fonts, navigate }) {
           <nav className="sd-related" aria-label={isKo ? "관련 페이지" : "Related pages"}>
             <span className="sd-related-k">{isKo ? "관련 페이지" : "Related"}</span>
             {service.related.map((r) => (
-              <a key={r.to} href={`/${r.to}${isKo ? "?lang=ko" : ""}`} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); navigate(r.to); }}>
+              <a key={r.to} href={`${isKo ? "/ko" : ""}/${r.to}`} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); navigate(r.to); }}>
                 {isKo ? r.ko : r.en} →
               </a>
             ))}
@@ -1257,7 +1259,7 @@ function ServiceDetailPage({ service, lang, colors, fonts, navigate }) {
 // ============================================================
 // URL routing: /services, /contact, /industries/construction, /services/payroll-tax, /svc_1 …
 // ============================================================
-const ROUTES = ["home", "services", "about", "resources", "contact", "industries/construction", "client-info", "s-corp-calculator", "case-studies", "services/letter-review", ...Object.keys(LANDINGS)];
+const ROUTES = ["home", "services", "about", "resources", "contact", "industries/construction", "client-info", "s-corp-calculator", "case-studies", "services/letter-review", ...Object.keys(LANDINGS), ...NOTICE_ROUTES];
 // Old addresses → new ones. vercel.json sends a permanent redirect for these too; this only covers local runs.
 export const LEGACY_ROUTES = {
   construction: "industries/construction",
@@ -1265,10 +1267,24 @@ export const LEGACY_ROUTES = {
   "irs-ftb-letter": "services/irs-ftb-notice-response",
   svc_3: "services/payroll-tax",
 };
-function pathToPage() {
+// Korean pages live under /ko (/ko, /ko/services, /ko/notices/irs-cp14 …), so search engines index them
+// separately (hreflang). Older ?lang=ko links still open Korean and are moved to the /ko address.
+function rawPath() {
   // At build time (scripts/prerender.mjs) there is no window: the page path comes from the build script.
-  const raw = typeof window !== "undefined" ? window.location.pathname : ((typeof global !== "undefined" && global.__PRERENDER_PATH__) || "/");
-  const p = raw.replace(/^\/+|\/+$/g, "");
+  return typeof window !== "undefined" ? window.location.pathname : ((typeof global !== "undefined" && global.__PRERENDER_PATH__) || "/");
+}
+const KO_PREFIX = /^\/ko(?=\/|$)/;
+export function pathLang() {
+  if (KO_PREFIX.test(rawPath())) return "ko";
+  try { return new URLSearchParams(window.location.search).get("lang") === "ko" ? "ko" : "en"; } catch (e) { return "en"; }
+}
+// Address of a page in a language: urlFor("services", "ko") → "/ko/services", urlFor("home", "en") → "/"
+export function urlFor(p, lang) {
+  const tail = p === "home" ? "" : `/${p}`;
+  return lang === "ko" ? `/ko${tail}` : (tail || "/");
+}
+function pathToPage() {
+  const p = rawPath().replace(KO_PREFIX, "").replace(/^\/+|\/+$/g, "");
   if (LEGACY_ROUTES[p]) return LEGACY_ROUTES[p];
   if (ROUTES.includes(p) || serviceDetails.some(s => s.id === p && !s.goto)) return p;
   return "home";
@@ -1351,6 +1367,13 @@ const PAGE_HEAD = {
     },
     noindex: !HAS_PUBLISHED_CASES,
   },
+  notices: {
+    title: { en: "IRS, FTB & CDTFA Notices Explained", ko: "IRS·FTB·CDTFA 통지서 한국어 안내" },
+    desc: {
+      en: "Plain explanations of common IRS, FTB and CDTFA letters: CP14, CP2000, CP504, LT11, 5071C, FTB proposed assessments and demands, CDTFA determinations. In English and Korean.",
+      ko: "CP14, CP2000, CP504, LT11, 5071C, FTB 추가 부과·신고 요구, CDTFA 판매세 통지까지 자주 받는 세금 편지를 한국어로 쉽게 정리했습니다.",
+    },
+  },
   "services/letter-review": {
     title: { en: "Letter Review for Individuals & Businesses: IRS, State & Bank Mail", ko: "개인·사업체 우편물 검토 | IRS·주 정부·은행 편지" },
     desc: {
@@ -1366,11 +1389,13 @@ export function pageHead(page, lang) {
   const svcItem = serviceDetails.find(s => s.id === page);
   const landing = LANDINGS[page];
   const fixed = PAGE_HEAD[page];
+  const guide = guideFor(page);
   let title = null;
   let desc = null;
   let noindex = false;
   let ogDesc = null;
   if (landing) { title = pick(landing.seo.title); desc = pick(landing.seo.desc); }
+  else if (guide) { title = `${pick(guide.seo.title)} | ${BRAND}`; desc = pick(guide.seo.desc); }
   else if (svcItem) {
     title = `${pick(svcItem.title)} | ${BRAND}`;
     desc = ko
@@ -1385,15 +1410,15 @@ export function pageHead(page, lang) {
     ogDesc = fixed.ogDesc || null;
   }
   else { title = pick(PAGE_HEAD.home.title); desc = pick(PAGE_HEAD.home.desc); }
-  const url = SITE + (page === "home" ? "" : `/${page}`);
-  return { title, desc, url, noindex, ogDesc: ogDesc || desc };
+  // Each page has an English and a Korean address; each version is its own canonical, linked by hreflang.
+  const alternates = { en: SITE + urlFor(page, "en").replace(/^\/$/, ""), ko: SITE + urlFor(page, "ko") };
+  const url = ko ? alternates.ko : alternates.en;
+  return { title, desc, url, alternates, noindex, ogDesc: ogDesc || desc };
 }
 
 export default function CRAccountancy() {
-  // ?lang=ko opens the Korean version (used for Korean-language ads and KakaoTalk links)
-  const [lang, setLang] = useState(() => {
-    try { return new URLSearchParams(window.location.search).get("lang") === "ko" ? "ko" : "en"; } catch (e) { return "en"; }
-  });
+  // /ko/... addresses (and older ?lang=ko links, used in Korean ads and KakaoTalk) open the Korean version
+  const [lang, setLang] = useState(pathLang);
   const [page, setPage] = useState(pathToPage);
   const [gStats, setGStats] = useState(null); // Google rating + review count for the first screen
   useEffect(() => {
@@ -1420,12 +1445,20 @@ export default function CRAccountancy() {
     setPage(p);
     setMenuOpen(false);
     setIndustryOpen(null);
-    const url = p === "home" ? "/" : `/${p}`;
+    const url = urlFor(p, lang);
     if (window.location.pathname !== url) window.history.pushState({ page: p }, "", url);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+  // EN / KO switch: same page, other language's address
+  const changeLang = (l) => {
+    setLang(l);
+    const q = new URLSearchParams(window.location.search);
+    q.delete("lang");
+    const qs = q.toString();
+    window.history.replaceState({ page }, "", urlFor(page, l) + (qs ? `?${qs}` : "") + window.location.hash);
+  };
   // Real links (crawlers follow href), opened in place by navigate()
-  const hrefFor = (p) => (p === "home" ? "/" : `/${p}`) + (lang === "ko" ? "?lang=ko" : "");
+  const hrefFor = (p) => urlFor(p, lang);
   const goTo = (p) => (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // new tab / window
     e.preventDefault();
@@ -1434,15 +1467,16 @@ export default function CRAccountancy() {
 
   // Back / forward buttons
   useEffect(() => {
-    const onPop = () => setPage(pathToPage());
+    const onPop = () => { setPage(pathToPage()); setLang(pathLang()); };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
   // Per-page title, description and canonical address for search engines
   useEffect(() => {
-    const { title, desc, url, noindex, ogDesc } = pageHead(page, lang);
+    const { title, desc, url, noindex, ogDesc, alternates } = pageHead(page, lang);
     document.title = title;
+    document.documentElement.lang = lang;
     const set = (sel, attr, val) => { const el = document.querySelector(sel); if (el && val) el.setAttribute(attr, val); };
     set('meta[name="description"]', "content", desc);
     set('link[rel="canonical"]', "href", url);
@@ -1454,12 +1488,26 @@ export default function CRAccountancy() {
     let robots = document.querySelector('meta[name="robots"]');
     if (noindex && !robots) { robots = document.createElement("meta"); robots.setAttribute("name", "robots"); document.head.appendChild(robots); }
     if (robots) { if (noindex) robots.setAttribute("content", "noindex"); else robots.remove(); }
+    set('meta[property="og:locale"]', "content", lang === "ko" ? "ko_KR" : "en_US");
+    set('meta[property="og:locale:alternate"]', "content", lang === "ko" ? "en_US" : "ko_KR");
+    // hreflang: English and Korean versions point at each other
+    [["en", alternates.en], ["ko", alternates.ko], ["x-default", alternates.en]].forEach(([hl, href]) => {
+      let el = document.querySelector(`link[rel="alternate"][hreflang="${hl}"]`);
+      if (noindex) { if (el) el.remove(); return; }
+      if (!el) { el = document.createElement("link"); el.setAttribute("rel", "alternate"); el.setAttribute("hreflang", hl); document.head.appendChild(el); }
+      el.setAttribute("href", href);
+    });
   }, [page, lang]);
 
-  // An old address (/construction, /irs-ftb-letter …) shows the new one in the address bar
+  // An old address (/construction, /irs-ftb-letter …, or ?lang=ko) shows the current one in the address bar
   useEffect(() => {
-    const p = window.location.pathname.replace(/^\/+|\/+$/g, "");
-    if (LEGACY_ROUTES[p]) window.history.replaceState({ page }, "", `/${LEGACY_ROUTES[p]}${window.location.search}`);
+    const p = window.location.pathname.replace(KO_PREFIX, "").replace(/^\/+|\/+$/g, "");
+    const q = new URLSearchParams(window.location.search);
+    const oldKo = q.get("lang") === "ko";
+    if (!LEGACY_ROUTES[p] && !oldKo) return;
+    q.delete("lang");
+    const qs = q.toString();
+    window.history.replaceState({ page }, "", urlFor(page, lang) + (qs ? `?${qs}` : "") + window.location.hash);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const colors = {
@@ -1503,7 +1551,7 @@ export default function CRAccountancy() {
   const NavBar = () => (
     <nav style={baseStyles.nav}>
       <div className="nav-inner" style={baseStyles.navInner}>
-        <a href="/" className="brand" aria-label="Danny Kim, CPA — CR Accountancy & Consulting, home"
+        <a href={hrefFor("home")} className="brand" aria-label="Danny Kim, CPA — CR Accountancy & Consulting, home"
           onClick={(e) => { e.preventDefault(); navigate("home"); }}>
           <img src="/cr-mark.png" alt="" className="brand-mark" width="184" height="92" />
           <span className="brand-rule" aria-hidden="true" />
@@ -1543,7 +1591,7 @@ export default function CRAccountancy() {
           {/* Language Toggle: EN / KO only */}
           <div style={{ display: "flex", background: `${colors.gold}15`, borderRadius: 6, border: `1px solid ${colors.gold}33`, overflow: "hidden" }}>
             {[{ code: "en", label: "EN" }, { code: "ko", label: "KO" }].map((l) => (
-              <button key={l.code} className="lang-btn" onClick={() => setLang(l.code)} style={{
+              <button key={l.code} className="lang-btn" onClick={() => changeLang(l.code)} style={{
                 background: lang === l.code ? `${colors.gold}44` : "transparent", border: "none",
                 color: lang === l.code ? colors.white : `${colors.gold}aa`, fontSize: 12, fontWeight: 700,
                 padding: "8px 14px", cursor: "pointer", letterSpacing: 1, fontFamily: fonts.sans, transition: "all 0.3s"
@@ -2226,6 +2274,7 @@ export default function CRAccountancy() {
               { p: "industries/korean-bbq-franchise", en: "Korean BBQ & Franchise", ko: "한식 BBQ·프랜차이즈" },
               { p: "services/irs-ftb-notice-response", en: "IRS · FTB Letters", ko: "IRS·FTB 통지서" },
               { p: "services/letter-review", en: "Letter Review", ko: "우편물 검토" },
+              { p: "notices", en: "Notice Guides", ko: "통지서 안내" },
               { p: "services/cdtfa-sales-tax", en: "Sales Tax (CDTFA)", ko: "판매세 (CDTFA)" },
               { p: "services/payroll-tax", en: "Payroll Tax", ko: "급여세 신고" },
               { p: "services/california-software-tax", en: "Software & SaaS Sales Tax", ko: "소프트웨어·SaaS 판매세" },
@@ -2271,7 +2320,9 @@ export default function CRAccountancy() {
     : page === "client-info" ? <ClientInfoPage lang={lang} colors={colors} fonts={fonts} navigate={navigate} />
     : page === "s-corp-calculator" ? <SCorpCalculator lang={lang} colors={colors} fonts={fonts} navigate={navigate} />
     : page === "services/letter-review" ? <LetterReviewPage lang={lang} colors={colors} fonts={fonts} />
-    : LANDINGS[page] ? <LandingPage id={page} lang={lang} colors={colors} fonts={fonts}
+    : page === "notices" ? <NoticeHub lang={lang} colors={colors} fonts={fonts} navigate={navigate} hrefFor={hrefFor} />
+    : guideFor(page) ? <NoticeGuidePage guide={guideFor(page)} lang={lang} colors={colors} fonts={fonts} navigate={navigate} hrefFor={hrefFor} />
+    : LANDINGS[page] ? <LandingPage id={page} lang={lang} colors={colors} fonts={fonts} navigate={navigate} hrefFor={hrefFor}
         form={<ContactForm lang={lang} t={t} colors={colors} fonts={fonts} />} />
     : page === "home" ? <HomePage />
     : page === "services" ? <ServicesPage />

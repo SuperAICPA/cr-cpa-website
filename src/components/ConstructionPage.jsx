@@ -189,7 +189,7 @@ export default function ConstructionPage({ lang: langProp, navigate }) {
   const setLang = setOwnLang;
   const t = T[lang];
   // The email button opens the contact page (email address and form); without the main site, mailto
-  const contactHref = navigate ? (lang === "ko" ? "/contact?lang=ko" : "/contact") : `mailto:${CONFIG.email}`;
+  const contactHref = navigate ? (lang === "ko" ? "/ko/contact" : "/contact") : `mailto:${CONFIG.email}`;
   const goContact = (e) => {
     if (!navigate || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
