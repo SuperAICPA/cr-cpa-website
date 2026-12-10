@@ -545,25 +545,25 @@ export const LANDINGS = {
     ],
   },
 
-  // SB 122 (signed June 29, 2026). CDTFA's emergency regulations were still
-  // proposed as of Nov 18, 2026: re-check the note and FAQ once they are final.
+  // SB 122 (signed June 29, 2026). CDTFA sent its emergency regulations to OAL on
+  // Nov 30, 2026 (File No. 2026-1130-03E): re-check the note and FAQ once OAL approves.
   "services/california-software-tax": {
     price: null,
     seo: {
       title: {
-        en: "California Software & SaaS Sales Tax Advisory (SB 122, 2027) | Danny Kim, CPA",
-        ko: "캘리포니아 소프트웨어·SaaS 판매세 자문 (2027년 1월 시행) | Danny Kim, CPA",
+        en: "California Software & SaaS Sales Tax Advisory (SB 122) | LA Korean CPA Danny Kim",
+        ko: "캘리포니아 SaaS·소프트웨어 판매세 상담 (2027년 시행) | LA 한인 CPA Danny Kim",
       },
       desc: {
-        en: "Starting January 1, 2027, California sales tax applies to downloaded software and SaaS. Advice for software sellers and buyers on what is taxable, seller's permits, contracts that run into 2027 and use tax. Email questions answered free.",
-        ko: "2027년 1월 1일부터 내려받는 소프트웨어와 SaaS에도 캘리포니아 판매세가 붙습니다. 소프트웨어를 파는 회사와 사서 쓰는 사업체에 과세 여부, 판매세 허가, 2027년으로 넘어가는 계약, 사용세를 자문합니다. 이메일 문의는 무료로 답변드립니다.",
+        en: "Danny Kim, a CPA in Koreatown, Los Angeles, advises on California's sales tax on software and SaaS starting January 1, 2027: what is taxable, seller's permits, contracts that run into 2027 and use tax. English and Korean. Email questions answered free.",
+        ko: "LA 코리아타운의 한인 CPA Danny Kim이 2027년 1월 1일부터 시행되는 캘리포니아 소프트웨어·SaaS 판매세를 한국어로 상담합니다. 과세 여부, 판매세 허가, 2027년으로 넘어가는 계약, 사용세까지 봅니다. 이메일 문의는 무료로 답변드립니다.",
       },
     },
-    eyebrow: { en: "California software tax advisory · SB 122", ko: "캘리포니아 소프트웨어 세무 자문 · SB 122" },
-    h1: { en: "Software and SaaS become taxable in California on January 1, 2027", ko: "2027년 1월 1일부터 소프트웨어와 SaaS에도 판매세가 붙습니다" },
+    eyebrow: { en: "Koreatown, Los Angeles · SB\u00a0122", ko: "LA 코리아타운 한인 CPA · SB\u00a0122" },
+    h1: { en: "Software and SaaS become taxable in California on January\u00a01, 2027", ko: "2027년 1월 1일부터 소프트웨어와 SaaS에도 판매세가 붙습니다" },
     lede: {
-      en: "Until now, California generally taxed software only when it came on a disc or other physical media. Under SB\u00a0122, downloads and software used online, SaaS included, are taxed too. I help companies that sell software, and businesses that pay for it, work out what is taxable and how to bill or report it.",
-      ko: "지금까지 캘리포니아는 대체로 디스크 같은 실물에 담긴 소프트웨어에만 판매세를 매겼습니다. SB\u00a0122에 따라 내려받는 소프트웨어와 SaaS처럼 온라인으로 쓰는 소프트웨어도 과세됩니다. 소프트웨어를 파는 회사와 소프트웨어 비용을 내는 사업체가 무엇이 과세되는지, 어떻게 청구하고 신고할지 정리해 드립니다.",
+      en: "Until now, California generally taxed software only when it came on a disc or other physical media. Under SB\u00a0122, downloads and software used online, SaaS included, are taxed too. I help companies that sell software, and businesses that pay for it, work out what is taxable and how to bill or report it. My office is in Koreatown, Los Angeles, and I work in English and Korean.",
+      ko: "지금까지 캘리포니아는 대체로 디스크 같은 실물에 담긴 소프트웨어에만 판매세를 매겼습니다. SB\u00a0122에 따라 내려받는 소프트웨어와 SaaS처럼 온라인으로 쓰는 소프트웨어도 과세됩니다. 소프트웨어를 파는 회사와 소프트웨어 비용을 내는 사업체가 무엇이 과세되는지, 어떻게 청구하고 신고할지 정리해 드립니다. LA 코리아타운 사무실에서 한국어와 영어로 상담합니다.",
     },
     note: {
       title: { en: "What changes", ko: "달라지는 점" },
@@ -572,8 +572,8 @@ export const LANDINGS = {
           ko: "SB\u00a0122는 2026년 6월 29일 서명됐습니다. 2027년 1월 1일부터 미리 만들어 파는 소프트웨어(prewritten software)는 디스크든, 다운로드든, 온라인 접속이든 캘리포니아 판매세·사용세 대상입니다. SaaS도 포함됩니다." },
         { en: "Custom software written for one customer stays exempt. As with other taxable sales, local and district taxes apply on top of the state rate.",
           ko: "한 고객을 위해 따로 만든 맞춤형 소프트웨어(custom software)는 계속 면세입니다. 다른 과세 판매와 마찬가지로 주 세율에 지역 세율이 더해집니다." },
-        { en: "CDTFA released revised emergency regulations on November 18, 2026, covering where a sale is taxed, contracts signed before 2027 and maintenance plans. They still need final approval, so details can change.",
-          ko: "CDTFA는 2026년 11월 18일 수정된 긴급 규정안을 냈습니다. 어느 지역 세율을 적용할지, 2027년 전에 맺은 계약, 유지보수 계약 등을 다룹니다. 아직 최종 승인 전이라 세부 내용은 바뀔 수 있습니다." },
+        { en: "CDTFA's emergency regulations cover where a sale is taxed, contracts signed before 2027 and maintenance plans. CDTFA sent them to the Office of Administrative Law for approval on November 30, 2026, and approval is expected in December. Until then, details can change.",
+          ko: "CDTFA의 긴급 규정은 어느 지역 세율을 적용할지, 2027년 전에 맺은 계약, 유지보수 계약 등을 다룹니다. CDTFA는 2026년 11월 30일 이 규정을 행정법실(OAL)에 승인 요청했고, 승인은 12월 중으로 예상됩니다. 그 전까지는 세부 내용이 바뀔 수 있습니다." },
       ],
     },
     includesTitle: { en: "What I help with", ko: "도와드리는 일" },
