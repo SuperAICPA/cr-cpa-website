@@ -12,7 +12,8 @@
    Optional blocks: fit (who it's for), docs (what to have ready),
    includesFill (an email card that fills the last spot in the grid),
    promo (a card that points to another page, e.g. letter review),
-   note items with `to` (adds a link to that notice guide, e.g. "notices/irs-cp2000").
+   note items with `to` (adds a link to that notice guide, e.g. "notices/irs-cp2000"),
+   faq items with `link` ({ href, en, ko }: an outside link under the answer).
    ============================================================ */
 
 import ReviewsSection from "./ReviewsSection";
@@ -451,19 +452,19 @@ export const LANDINGS = {
     price: null,
     seo: {
       title: {
-        en: "Payroll & Payroll Tax Filings in LA (941, DE 9, W-2) | Danny Kim, CPA",
-        ko: "급여·급여세 신고 (941, DE 9, W-2) | LA 코리아타운 CPA Danny Kim",
+        en: "Payroll, Payroll Tax & CalSavers in LA (941, DE 9, W-2) | Danny Kim, CPA",
+        ko: "급여·급여세 신고와 CalSavers (941, DE 9, W-2) | LA 코리아타운 CPA Danny Kim",
       },
       desc: {
-        en: "Payroll and payroll tax filings for LA businesses: 941, 940, DE 9, DE 9C, W-2s, missed quarters and payroll notices. Email questions answered free.",
-        ko: "LA 사업체의 급여와 급여세 신고. 941, 940, DE 9, DE 9C, W-2, 밀린 분기, IRS·EDD 급여세 통지서. 이메일 문의는 무료로 답변드립니다.",
+        en: "Payroll and payroll tax filings for LA businesses: 941, 940, DE 9, DE 9C, W-2s, CalSavers registration and contributions, missed quarters and payroll notices. Email questions answered free.",
+        ko: "LA 사업체의 급여와 급여세 신고. 941, 940, DE 9, DE 9C, W-2, CalSavers 등록과 적립금 송금, 밀린 분기, IRS·EDD 급여세 통지서. 이메일 문의는 무료로 답변드립니다.",
       },
     },
     eyebrow: { en: "Payroll · 941 · DE 9 · W-2", ko: "급여 · 급여세 신고" },
     h1: { en: "Payroll and payroll tax, filed on time every quarter", ko: "급여와 급여세, 분기마다 기한 안에" },
     lede: {
-      en: "Payroll tax runs on a lot of deadlines: deposits during the quarter, the 941 and DE 9 after it, W-2s in January. I run payroll and file the federal and California returns that come with it. If quarters were missed, I start by catching them up.",
-      ko: "급여세는 기한이 많습니다. 분기 중에는 세금 납부, 분기가 끝나면 941과 DE 9, 1월에는 W-2가 있습니다. 급여를 처리하고 그에 따르는 연방·캘리포니아 신고를 맡습니다. 빠진 분기가 있으면 그것부터 정리합니다.",
+      en: "Payroll tax runs on a lot of deadlines: deposits during the quarter, the 941 and DE 9 after it, W-2s in January. I run payroll and file the federal and California returns that come with it. If quarters were missed, I start by catching them up. CalSavers, the state retirement program for employers without a plan, is part of the job too.",
+      ko: "급여세는 기한이 많습니다. 분기 중에는 세금 납부, 분기가 끝나면 941과 DE 9, 1월에는 W-2가 있습니다. 급여를 처리하고 그에 따르는 연방·캘리포니아 신고를 맡습니다. 빠진 분기가 있으면 그것부터 정리합니다. 퇴직연금이 없는 고용주가 챙겨야 하는 캘리포니아 CalSavers도 함께 맡습니다.",
     },
     note: {
       title: { en: "Due dates to know", ko: "알아 두실 기한" },
@@ -474,6 +475,8 @@ export const LANDINGS = {
           ko: "전년도 Form 940, W-2, 1099-NEC는 1월 31일까지입니다." },
         { en: "Starting with 2026 W-2s, tips and overtime are reported separately in box 12 (codes TP and TT).",
           ko: "2026년분 W-2부터 팁과 초과근무 수당을 12번 칸에 따로 적습니다 (코드 TP, TT)." },
+        { en: "CalSavers: new employees go on the roster within 30 days of hire, and contributions are sent every pay period.",
+          ko: "CalSavers: 새 직원은 입사 30일 안에 명단에 올리고, 적립금은 급여 때마다 보냅니다." },
       ],
     },
     includesTitle: { en: "What I handle", ko: "제가 맡는 일" },
@@ -496,13 +499,22 @@ export const LANDINGS = {
       { t: { en: "Missed quarters and notices", ko: "밀린 분기와 통지서" },
         d: { en: "Missing 941 or DE 9 quarters filed, IRS and EDD payroll notices answered, and penalty relief requested where it applies.",
              ko: "빠진 941·DE 9 분기를 신고하고, IRS·EDD 급여세 통지서에 답하며, 해당되면 벌금 감면을 요청합니다." } },
+      { t: { en: "CalSavers", ko: "CalSavers (주 퇴직연금)" },
+        d: { en: "Registration or exemption filed, the employee roster kept current, new hires added within 30 days, and contributions sent with each payroll.",
+             ko: "등록이나 면제 신고, 직원 명단 관리, 새 직원 30일 안 추가, 급여 때마다 적립금 송금." } },
     ],
+    includesFill: {
+      t: { en: "Not sure what's missing?", ko: "빠진 게 있는지 모르겠다면" },
+      d: { en: "Email me how many employees you have and what you file now. I'll tell you what's missing.",
+           ko: "직원 수와 지금 하고 있는 신고를 이메일로 알려 주세요. 빠진 것을 알려 드립니다." },
+    },
     fitTitle: { en: "Who this is for", ko: "이런 분께 필요합니다" },
     fit: [
       { en: "You have employees, or you own an S corp and pay yourself a salary.", ko: "직원이 있거나, S corp 오너로 본인 급여를 받습니다." },
       { en: "You run payroll yourself and aren't sure every quarter's filings went in.", ko: "급여를 직접 처리하는데 매 분기 신고가 제대로 들어갔는지 확실하지 않습니다." },
       { en: "A quarter was missed, or you got a payroll tax notice from the IRS or EDD.", ko: "빠진 분기가 있거나, IRS·EDD에서 급여세 통지서를 받았습니다." },
       { en: "You want to move off Gusto, ADP or another payroll provider.", ko: "Gusto, ADP 등 지금 쓰는 급여 업체에서 옮기고 싶습니다." },
+      { en: "You have employees and no retirement plan, and haven't registered with CalSavers.", ko: "직원은 있는데 퇴직연금이 없고, CalSavers 등록을 아직 하지 않았습니다." },
     ],
     steps: [
       { t: { en: "Start with an email", ko: "이메일로 시작" },
@@ -526,6 +538,7 @@ export const LANDINGS = {
       { en: "Payroll registers or pay stubs for this year so far", ko: "올해 지금까지의 급여 대장이나 급여명세서" },
       { en: "Recent 941, 940, DE 9 and DE 9C filings", ko: "최근 941, 940, DE 9, DE 9C 신고서" },
       { en: "Any IRS or EDD letters about payroll", ko: "받은 IRS·EDD 급여세 관련 편지" },
+      { en: "Any CalSavers or FTB letters about CalSavers (they carry your access code)", ko: "받은 CalSavers 안내문이나 FTB의 CalSavers 편지 (접근 코드가 적혀 있습니다)" },
     ],
     faq: [
       { q: { en: "How many employees do you need to start?", ko: "몇 명부터 맡기실 수 있나요?" },
@@ -539,6 +552,19 @@ export const LANDINGS = {
       { q: { en: "Can I switch from Gusto, ADP or Paychex?", ko: "Gusto, ADP, Paychex에서 옮길 수 있나요?" },
         a: { en: "Yes. January 1 or the start of a quarter is the easiest time, because the year-to-date numbers have to come over correctly.",
              ko: "네. 그해 누적 금액을 정확히 옮겨야 해서 1월 1일이나 분기 시작일이 가장 수월합니다." } },
+      { q: { en: "I have only one employee. Do I need CalSavers?", ko: "직원이 1명뿐인데 CalSavers를 해야 하나요?" },
+        a: { en: "In most cases, yes. Since January 1, 2026, California employers with at least one employee have to offer a qualified retirement plan, such as a 401(k), or register with CalSavers. Employees 18 and older count, part-time included. A company whose only employee is the owner is generally not covered, but if CalSavers sends you a notice, it still needs an answer.",
+             ko: "대부분 해야 합니다. 2026년 1월 1일부터 직원이 1명 이상인 캘리포니아 고용주는 401(k) 같은 적격 퇴직연금을 제공하거나 CalSavers에 등록해야 합니다. 만 18세 이상 직원이면 파트타임도 포함됩니다. 오너 본인만 급여를 받는 회사는 보통 대상이 아니지만, CalSavers에서 안내문이 왔다면 답은 해야 합니다." } },
+      { q: { en: "We already have a 401(k). Is there anything to do?", ko: "이미 401(k)가 있는데 할 일이 있나요?" },
+        a: { en: "If CalSavers has sent you a notice, yes: you certify the exemption in the CalSavers employer portal, so the state knows your employees are covered. It takes a few minutes.",
+             ko: "CalSavers에서 안내문을 받으셨다면 있습니다. CalSavers 고용주 포털에서 면제를 신고해야 주 정부가 이미 퇴직연금이 있다는 것을 압니다. 몇 분이면 됩니다." } },
+      { q: { en: "I got a CalSavers penalty notice from the FTB.", ko: "FTB에서 CalSavers 벌금 통지서가 왔어요." },
+        a: { en: "The FTB collects CalSavers penalties: $250 per eligible employee on the first notice, and another $500 per employee if you don't comply within 90 days. Register or file the exemption right away. An appeal has to be requested within 90 days of the first FTB notice. Send me the notice and I'll tell you what to do first.",
+             ko: "CalSavers 벌금은 FTB가 걷습니다. 첫 통지에 해당 직원 1명당 $250, 90일 안에 해결하지 않으면 1명당 $500이 더 붙습니다. 바로 등록하거나 면제를 신고하세요. 이의 신청은 FTB 첫 통지일로부터 90일 안에 해야 합니다. 통지서를 보내 주시면 무엇부터 할지 알려 드립니다." } },
+      { q: { en: "What exactly do you do for CalSavers?", ko: "CalSavers에서 정확히 무엇을 해 주나요?" },
+        a: { en: "I handle the employer side: registration or the exemption, the employee roster, new hires, and the contributions that go out with payroll. I don't advise employees on whether to join or how to invest. CalSavers rules keep employers out of that, and employees' questions go to CalSavers. CalSavers is a state program, and I'm not affiliated with it. My help is administrative, not legal advice.",
+             ko: "고용주 쪽 일을 맡습니다. 등록이나 면제 신고, 직원 명단, 새 직원 추가, 급여 때 나가는 적립금 송금입니다. 직원에게 가입할지, 어떻게 투자할지는 조언하지 않습니다. CalSavers 규정상 고용주가 관여하면 안 되는 부분이라 직원 질문은 CalSavers로 안내합니다. CalSavers는 주 정부 프로그램이며 저는 CalSavers와 관계가 없습니다. 제 일은 행정 지원이며 법률 자문이 아닙니다." },
+        link: { href: "https://www.calsavers.com/", en: "CalSavers official site (calsavers.com) →", ko: "CalSavers 공식 사이트 (calsavers.com) →" } },
       { q: { en: "How much does it cost?", ko: "비용은 얼마인가요?" },
         a: { en: "It depends on the number of employees and how often you pay. Once I know the scope, I quote a fixed monthly fee in writing.",
              ko: "직원 수와 급여 주기에 따라 다릅니다. 범위를 확인한 뒤 월 고정 비용을 서면으로 드립니다." } },
@@ -729,6 +755,7 @@ export default function LandingPage({ id, lang, colors, fonts, form, navigate, h
         .lp-faq details { border-bottom: 1px solid ${colors.lightGray}; padding: 16px 0; }
         .lp-faq summary { cursor: pointer; font-weight: 600; color: ${colors.navy}; font-size: 16px; line-height: 1.5; }
         .lp-faq p { margin: 10px 0 0; font-size: 15px; line-height: 1.75; color: #374151; }
+        .lp-faq .lp-faq-link a { color: ${colors.navy}; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
         #lp-form { scroll-margin-top: 80px; }
         .lp-contact { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: start; }
         .lp-contact .lp-ph { font-size: 26px; font-weight: 700; color: ${colors.navy}; text-decoration: none; }
@@ -862,6 +889,7 @@ export default function LandingPage({ id, lang, colors, fonts, form, navigate, h
               <details key={i}>
                 <summary>{tx(f.q)}</summary>
                 <p>{tx(f.a)}</p>
+                {f.link && <p className="lp-faq-link"><a href={f.link.href} target="_blank" rel="noopener noreferrer">{tx(f.link)}</a></p>}
               </details>
             ))}
           </div>
