@@ -680,7 +680,7 @@ export const LANDINGS = {
       },
     },
     eyebrow: { en: "Koreatown, Los Angeles · FBAR", ko: "LA 코리아타운 한인 CPA · 해외 계좌" },
-    h1: { en: "Unreported Korean accounts are easier to fix before an IRS exam starts", ko: "신고하지 않은 한국 계좌, IRS 조사가 시작되기 전에 정리하세요" },
+    h1: { en: "Unreported Korean accounts are easier to fix before an IRS exam starts", ko: "신고하지 않은 한국 계좌, IRS\u00a0조사가 시작되기 전에 정리하세요" },
     lede: {
       en: "If you never reported a Korean bank or brokerage account, an insurance policy, or money from your parents in Korea, there are ways to come into compliance. Some of them close once the IRS opens an exam, and in July 2026 the IRS dropped the procedure that let people file late FBARs without a penalty. I handle the yearly FBAR and Form 8938 as well as catching up on years that were missed. My office is in Koreatown, Los Angeles, and I work in Korean and English.",
       ko: "한국 은행·증권 계좌, 보험, 부모님께 받은 돈을 미국에 신고하지 않으셨다면 정리할 방법이 있습니다. 다만 IRS가 세무조사를 시작하면 쓸 수 없는 방법이 있고, 2026년 7월에는 IRS가 늦은 FBAR를 가산세 없이 받아 주던 절차도 없앴습니다. 매년 FBAR·8938 신고부터 몇 년 빠진 신고 정리까지 맡습니다. LA 코리아타운 사무실에서 한국어와 영어로 상담합니다.",
