@@ -6,14 +6,16 @@
      /services/cdtfa-sales-tax           California sales and use tax
      /services/payroll-tax               payroll and payroll tax filings
      /services/california-software-tax   software and SaaS sales tax from Jan 1, 2027 (SB 122)
-   (Old addresses /restaurant-tax, /irs-ftb-letter and /svc_3 redirect here, see vercel.json.)
+     /services/foreign-accounts-fbar     FBAR, unreported Korean accounts, Streamlined, Form 3520
+   (Old addresses /restaurant-tax, /irs-ftb-letter, /svc_3 and /svc_10 redirect here, see vercel.json.)
    Copy lives in LANDINGS below. To show a starting price later,
    fill in `price` for that page (leave null to hide it).
    Optional blocks: fit (who it's for), docs (what to have ready),
    includesFill (an email card that fills the last spot in the grid),
    promo (a card that points to another page, e.g. letter review),
    note items with `to` (adds a link to that notice guide, e.g. "notices/irs-cp2000"),
-   faq items with `link` ({ href, en, ko }: an outside link under the answer).
+   faq items with `link` ({ href, en, ko }: an outside link under the answer),
+   warn (a second box under the note, for penalties and other warnings; `foot` is a line under the list).
    ============================================================ */
 
 import ReviewsSection from "./ReviewsSection";
@@ -665,6 +667,140 @@ export const LANDINGS = {
              ko: "검토할 제품과 계약의 수에 따라 다릅니다. 범위를 확인한 뒤 고정 비용을 서면으로 드립니다." } },
     ],
   },
+  "services/foreign-accounts-fbar": {
+    price: null,
+    seo: {
+      title: {
+        en: "Unreported Korean Accounts, FBAR & Streamlined Filing | LA Korean CPA Danny Kim",
+        ko: "신고 안 한 한국 계좌 정리 · FBAR · Streamlined 상담 | LA 한인 CPA Danny Kim",
+      },
+      desc: {
+        en: "Danny Kim, a CPA in Koreatown, Los Angeles, helps people who never reported Korean bank, brokerage or insurance accounts, or gifts from parents in Korea: late FBARs, Streamlined filing, Forms 8938, 3520 and 5471. Updated for the IRS's July 2026 removal of the Delinquent FBAR Submission Procedures. English and Korean.",
+        ko: "LA 코리아타운의 한인 CPA Danny Kim이 미국에 신고하지 않은 한국 은행·증권 계좌, 보험, 부모님께 받은 증여·상속의 정리를 한국어로 상담합니다. 늦은 FBAR, Streamlined, Form 8938·3520·5471. 2026년 7월 IRS의 늦은 FBAR 무가산세 절차 폐지를 반영했습니다.",
+      },
+    },
+    eyebrow: { en: "Koreatown, Los Angeles · FBAR", ko: "LA 코리아타운 한인 CPA · 해외 계좌" },
+    h1: { en: "Unreported Korean accounts are easier to fix before an IRS exam starts", ko: "신고하지 않은 한국 계좌, IRS 조사가 시작되기 전에 정리하세요" },
+    lede: {
+      en: "If you never reported a Korean bank or brokerage account, an insurance policy, or money from your parents in Korea, there are ways to come into compliance. Some of them close once the IRS opens an exam, and in July 2026 the IRS dropped the procedure that let people file late FBARs without a penalty. I handle the yearly FBAR and Form 8938 as well as catching up on years that were missed. My office is in Koreatown, Los Angeles, and I work in Korean and English.",
+      ko: "한국 은행·증권 계좌, 보험, 부모님께 받은 돈을 미국에 신고하지 않으셨다면 정리할 방법이 있습니다. 다만 IRS가 세무조사를 시작하면 쓸 수 없는 방법이 있고, 2026년 7월에는 IRS가 늦은 FBAR를 가산세 없이 받아 주던 절차도 없앴습니다. 매년 FBAR·8938 신고부터 몇 년 빠진 신고 정리까지 맡습니다. LA 코리아타운 사무실에서 한국어와 영어로 상담합니다.",
+    },
+    note: {
+      title: { en: "What changed in 2026 (as of December 2026)", ko: "2026년에 바뀐 점 (2026년 12월 기준)" },
+      items: [
+        { en: "July 1, 2026: the IRS took its Delinquent FBAR Submission Procedures off irs.gov without any announcement. Those procedures were the IRS's published promise that if all your income had been reported and only the FBAR was missing, a late FBAR would not be penalized. That promise is gone. Late FBARs are now filed with a written explanation, and the IRS decides case by case whether to assess a penalty.",
+          ko: "2026년 7월 1일: IRS가 별도 발표 없이 '늦은 FBAR 제출 절차(Delinquent FBAR Submission Procedures)'를 홈페이지에서 내렸습니다. 소득은 모두 신고했고 FBAR만 빠진 경우 늦게 내도 가산세를 묻지 않겠다는, IRS가 공개적으로 해 온 약속이었습니다. 이 약속이 없어졌습니다. 이제는 늦은 FBAR를 사유서와 함께 내고, 가산세를 물릴지는 IRS가 건마다 판단합니다." },
+        { en: "December 11, 2026: the IRS announced a new Voluntary Disclosure Practice for applications from March 31, 2027. It is for people who failed to report on purpose. Penalties are fixed at 20% or 25% of the tax, plus 5% of the foreign account balances for each year disclosed.",
+          ko: "2026년 12월 11일: IRS가 자진신고 제도(Voluntary Disclosure Practice)를 바꾼다고 발표했습니다. 2027년 3월 31일 신청분부터 적용되며, 일부러 신고하지 않은 경우를 위한 제도입니다. 가산세는 세금의 20% 또는 25%로 정해지고, 해외 계좌가 있으면 공개하는 해마다 계좌 잔액의 5%가 더 붙습니다." },
+        { en: "The Streamlined Filing Compliance Procedures are still open as of December 2026. They cannot be used once the IRS has started an exam of your return for any year, even an exam that has nothing to do with foreign accounts.",
+          ko: "Streamlined 절차는 2026년 12월 현재 그대로 열려 있습니다. 다만 IRS가 어느 해든 세금 신고서 조사를 시작하면 쓸 수 없습니다. 해외 계좌와 관계없는 조사여도 마찬가지입니다." },
+      ],
+    },
+    warn: {
+      title: { en: "Penalties and interest that grow the longer it waits", ko: "늦어질수록 커지는 가산세와 이자" },
+      items: [
+        { en: "FBAR not filed: up to $16,536 per year's report if it wasn't willful. If the IRS decides it was willful, up to $165,353 or 50% of the account balance, whichever is greater, and criminal charges are possible.",
+          ko: "FBAR 미제출: 고의가 아니어도 한 해 보고서당 최대 $16,536입니다. 고의로 판단되면 $165,353과 계좌 잔액의 50% 중 큰 금액까지 부과될 수 있고, 형사 처벌 대상이 될 수도 있습니다." },
+        { en: "Form 8938 not filed: $10,000 a year. If it still isn't filed 90 days after an IRS notice, another $10,000 for every 30 days, up to $50,000 more.",
+          ko: "Form 8938 미제출: 한 해 $10,000입니다. IRS 통지를 받고 90일이 지나도 내지 않으면 30일마다 $10,000씩, 최대 $50,000이 더 붙습니다." },
+        { en: "Form 3520 not filed for gifts or inheritances over $100,000 a year from someone abroad: 5% of the amount for each month it is late, up to 25%.",
+          ko: "Form 3520 미제출 (외국에 있는 분께 한 해 $100,000 넘게 받은 증여·상속): 받은 금액의 매달 5%, 최대 25%입니다." },
+        { en: "Form 5471 not filed for a Korean company you own 10% or more of: $10,000 per form, and up to $50,000 more after an IRS notice.",
+          ko: "Form 5471 미제출 (지분 10% 이상인 한국 법인): 서식 한 장당 $10,000이고, IRS 통지 후 최대 $50,000이 더 붙습니다." },
+        { en: "Tax on income left off the return: interest runs from the original due date and compounds daily. An accuracy penalty of 20% can apply, or 40% when the shortfall comes from an undisclosed foreign financial asset.",
+          ko: "신고에서 빠진 소득의 세금: 원래 납부기한부터 이자가 매일 복리로 붙습니다. 과소신고 가산세 20%가 붙을 수 있고, 신고하지 않은 해외 금융자산 때문이면 40%입니다." },
+        { en: "Old years stay open: for a year in which Form 8938, 3520 or 5471 was required and not filed, the usual three-year period for the IRS to assess tax does not start. The IRS can come back to those years later.",
+          ko: "기한이 끝나지 않습니다: Form 8938·3520·5471을 내야 했는데 내지 않은 해는 IRS가 세금을 매길 수 있는 3년 기한이 시작되지 않습니다. 오래된 해도 계속 열려 있게 됩니다." },
+      ],
+      foot: { en: "These are the maximums set by law, adjusted for inflation through 2026. What is actually assessed depends on the facts, and no penalty applies where the IRS accepts reasonable cause.",
+              ko: "위 금액은 법이 정한 최대치(2026년 물가 조정 기준)입니다. 실제로 얼마가 부과되는지는 사안마다 다르고, IRS가 합리적 사유를 인정하면 가산세가 붙지 않습니다." },
+    },
+    includesTitle: { en: "What I do, case by case", ko: "경우별로 하는 일" },
+    includes: [
+      { t: { en: "Only the FBAR was missed", ko: "FBAR만 빠진 경우" },
+        d: { en: "All the income was on your US returns, but no FBAR was filed. I file the missing FBARs with a statement of reasonable cause. With the no-penalty procedure gone, how that statement is written matters more than it used to.",
+             ko: "소득은 미국 세금 신고에 모두 넣었는데 FBAR만 내지 않은 경우입니다. 빠진 해의 FBAR를 합리적 사유를 적은 사유서와 함께 냅니다. 무가산세 절차가 없어져서 사유서를 어떻게 쓰느냐가 전보다 중요해졌습니다." } },
+      { t: { en: "Income missed, living in the US", ko: "소득도 빠졌고 미국에 사는 경우" },
+        d: { en: "Streamlined Domestic: amended returns for three years, FBARs for six, and a one-time 5% of the highest year-end balance of the foreign assets, in place of the FBAR and other information-return penalties. You sign a statement (Form 14654) that the failure was not willful.",
+             ko: "Streamlined Domestic: 3년치 수정신고와 6년치 FBAR를 내고, 해외 자산의 연말 최고 잔액의 5%를 한 번 냅니다. 이 5%가 FBAR와 정보신고서 가산세를 대신합니다. 고의가 아니었다는 진술서(Form 14654)에 본인이 서명합니다." } },
+      { t: { en: "Income missed, living outside the US", ko: "해외에 사는 경우" },
+        d: { en: "Streamlined Foreign: the same returns and FBARs, with no 5% penalty, if you meet the non-residency test (Form 14653). The test is strict, so I check it first.",
+             ko: "Streamlined Foreign: 미국 밖 거주 요건을 충족하면 같은 서류를 내고 5% 가산세가 없습니다(Form 14653). 거주 요건이 까다로워 먼저 확인합니다." } },
+      { t: { en: "Gifts or inheritance from Korea", ko: "부모님께 받은 증여·상속" },
+        d: { en: "Money from parents in Korea usually isn't taxable to you, but over $100,000 in a year has to be reported on Form 3520. Late forms go in with a reasonable cause statement.",
+             ko: "한국 부모님께 받은 돈은 보통 받는 사람에게 소득세가 없지만, 한 해 $100,000이 넘으면 Form 3520으로 신고해야 합니다. 늦었다면 합리적 사유를 적은 사유서와 함께 냅니다." } },
+      { t: { en: "Every year after, and other cross-border work", ko: "정리 후 매년 신고와 그 밖의 국제 세무" },
+        d: { en: "The yearly FBAR and Form 8938 filed on time. Form 5471 for Korean companies, the US-Korea tax treaty, and nonresident returns (1040-NR) too.",
+             ko: "매년 FBAR와 Form 8938을 기한 안에 냅니다. 한국 법인 지분(Form 5471), 한미 조세조약, 비거주자 신고(1040-NR)도 맡습니다." } },
+    ],
+    includesFill: {
+      t: { en: "Not sure which case you are?", ko: "어느 경우인지 모르겠다면" },
+      d: { en: "Email me what accounts you have, roughly how much was in them, and which years were missed. I'll tell you where to start.",
+           ko: "어떤 계좌가 있는지, 잔액이 대략 얼마였는지, 몇 년이 빠졌는지 이메일로 알려 주세요. 어디서부터 시작할지 답해 드립니다." },
+    },
+    notTitle: { en: "What I don't take", ko: "맡지 않는 일" },
+    not: [
+      { en: "If the accounts or income were hidden on purpose, that can be a criminal matter, and you should see a tax attorney first. I don't take those cases, and I will tell you at the start if yours looks like one.",
+        ko: "계좌나 소득을 일부러 숨긴 경우는 형사 문제가 될 수 있어 세무 변호사를 먼저 만나셔야 합니다. 이런 사건은 맡지 않으며, 해당될 것 같으면 처음 연락하실 때 말씀드립니다." },
+    ],
+    fitTitle: { en: "Who this is for", ko: "이런 분께 필요합니다" },
+    fit: [
+      { en: "Your Korean bank and brokerage accounts added up to more than $10,000 at some point in a year, and you have never filed an FBAR.",
+        ko: "한국 은행·증권 계좌 잔액 합계가 한 해 중 한 번이라도 $10,000을 넘었는데 FBAR를 낸 적이 없는 분." },
+      { en: "Interest, dividends, stock gains or rent from Korea never made it onto your US return.",
+        ko: "한국에서 생긴 이자, 배당, 주식 매매 이익, 임대 소득을 미국 세금 신고에 넣지 않은 분." },
+      { en: "You received more than $100,000 in a year from parents or family in Korea.",
+        ko: "한국에 계신 부모님이나 가족에게 한 해 $100,000 넘게 받은 분." },
+      { en: "You own shares in a Korean company, or have a Korean savings-type insurance policy or pension.",
+        ko: "한국 법인 지분, 저축성 보험이나 연금이 있는 분." },
+      { en: "You kept the Korean accounts you had before getting a green card or citizenship.",
+        ko: "영주권이나 시민권을 받기 전부터 있던 한국 계좌를 그대로 두신 분." },
+    ],
+    steps: [
+      { t: { en: "Start with an email", ko: "이메일로 시작" },
+        d: { en: "Tell me what accounts you have, roughly the highest balance, which years were missed, and whether the income was reported. No charge.",
+             ko: "어떤 계좌가 있는지, 대략적인 최고 잔액, 빠진 연도, 소득을 신고했는지 알려 주세요. 무료입니다." } },
+      { t: { en: "First review", ko: "1단계 검토" },
+        d: { en: "I go through your statements and past returns, tell you which case you are in, and lay out the options and their cost. Scope and fee go into an engagement letter first.",
+             ko: "잔액 내역과 지난 세금 신고서를 보고 어느 경우인지, 어떤 방법이 있고 각각 비용이 얼마인지 설명드립니다. 범위와 비용은 먼저 업무 계약서로 정합니다." } },
+      { t: { en: "Prepare and file", ko: "서류 준비와 제출" },
+        d: { en: "Amended returns, FBARs and the other forms prepared, reviewed with you and filed.",
+             ko: "수정신고서, FBAR, 그 밖의 서식을 준비해 함께 확인한 뒤 제출합니다." } },
+      { t: { en: "After filing", ko: "제출 후" },
+        d: { en: "If the IRS writes back, I answer it with you.",
+             ko: "IRS에서 편지가 오면 함께 대응합니다." } },
+    ],
+    docsTitle: { en: "What to have ready", ko: "준비하실 서류" },
+    docsNote: { en: "For the first email, rough figures are enough.", ko: "처음 이메일에는 대략적인 내용만 적으셔도 됩니다." },
+    docs: [
+      { en: "Year-end and highest balances for each account (Korean bank or brokerage statements)", ko: "계좌별 연말 잔액과 연중 최고 잔액 (한국 은행·증권사 잔액증명서, 거래내역)" },
+      { en: "Interest, dividend and sale records from Korea", ko: "한국에서 받은 이자, 배당, 주식 매매 내역" },
+      { en: "Your US tax returns for the last three to six years", ko: "최근 3~6년 미국 세금 신고서" },
+      { en: "Transfer records and papers for gifts or inheritances", ko: "증여·상속 송금 내역과 관련 서류" },
+      { en: "Financial statements of any Korean company you own shares in", ko: "지분이 있는 한국 법인의 재무제표" },
+      { en: "Any letter you have received from the IRS", ko: "IRS에서 받은 편지가 있다면 그 편지" },
+    ],
+    faq: [
+      { q: { en: "I missed several years of FBARs. Can I just file them now?", ko: "FBAR를 몇 년 안 냈습니다. 지금 내기만 하면 되나요?" },
+        a: { en: "It depends on whether the income was reported. If it was, the late FBARs go in with a reasonable cause statement. If it wasn't, filing only the FBARs is a so-called quiet disclosure, which the IRS warns against. The returns need to be fixed too.",
+             ko: "소득을 모두 신고했는지에 따라 다릅니다. 소득을 다 신고했다면 늦은 FBAR를 사유서와 함께 냅니다. 소득이 빠졌는데 FBAR만 내면 IRS가 경고하는 '조용한 신고(quiet disclosure)'가 되므로 세금 신고도 함께 고쳐야 합니다." } },
+      { q: { en: "Can the IRS find out about my Korean accounts?", ko: "IRS가 제 한국 계좌를 알 수 있나요?" },
+        a: { en: "Yes. Under the US-Korea FATCA agreement, Korean financial institutions report accounts held by US persons to Korea's National Tax Service, which passes the information to the IRS.",
+             ko: "네. 한미 FATCA 협정에 따라 한국 금융기관은 미국 납세자의 계좌 정보를 한국 국세청에 보고하고, 이 정보가 IRS로 넘어갑니다." } },
+      { q: { en: "I already got a letter from the IRS. Can I still use Streamlined?", ko: "IRS 편지를 이미 받았는데 Streamlined를 쓸 수 있나요?" },
+        a: { en: "Not if the IRS has opened an exam of any year's return. Many IRS letters are not exams, though, so the first step is to read the letter. Send it to me before you reply to the IRS.",
+             ko: "어느 해든 세무조사가 시작됐다면 쓸 수 없습니다. 다만 IRS 편지가 모두 조사 통지는 아니므로 편지 내용부터 확인해야 합니다. IRS에 답하시기 전에 편지를 보내 주세요." } },
+      { q: { en: "Do I pay tax on money my parents in Korea gave me?", ko: "한국 부모님께 받은 돈에도 세금을 내나요?" },
+        a: { en: "Usually not. If it was more than $100,000 in a year, it still has to be reported on Form 3520. The penalty for a late form can reach 25% of the amount, so it is worth fixing even when no tax is due.",
+             ko: "보통은 내지 않습니다. 다만 한 해 $100,000이 넘으면 Form 3520으로 신고해야 합니다. 늦으면 받은 금액의 최대 25%까지 가산세가 붙을 수 있어, 낼 세금이 없어도 정리해 두셔야 합니다." } },
+      { q: { en: "Who decides whether it was willful?", ko: "고의였는지는 누가 판단하나요?" },
+        a: { en: "For Streamlined, you sign a statement under penalty of perjury that it was not willful, and the IRS can test that statement later. So I hear the facts first and tell you whether Streamlined fits before anything is filed.",
+             ko: "Streamlined에서는 고의가 아니었다는 진술서에 본인이 위증 처벌을 전제로 서명하고, IRS는 나중에 그 내용을 따져 볼 수 있습니다. 그래서 무엇을 내기 전에 사실관계를 먼저 듣고 Streamlined가 맞는지 말씀드립니다." } },
+      { q: { en: "How much does it cost?", ko: "비용은 얼마인가요?" },
+        a: { en: "It depends on how many years, accounts and forms are involved. Email questions are free. The first review of your documents is a paid step, and after it I quote a fixed fee in writing.",
+             ko: "빠진 연도, 계좌, 서식의 수에 따라 다릅니다. 이메일 문의는 무료이고, 서류를 보는 1단계 검토부터 유료입니다. 검토 후 고정 비용을 서면으로 드립니다." } },
+    ],
+  },
 };
 
 export default function LandingPage({ id, lang, colors, fonts, form, navigate, hrefFor }) {
@@ -713,6 +849,9 @@ export default function LandingPage({ id, lang, colors, fonts, form, navigate, h
         .lp-note h3 { font-size: 16px; color: ${colors.navy}; margin: 0 0 12px; }
         .lp-note ul, .lp-fit ul { margin: 0; padding-left: 20px; }
         .lp-note li, .lp-fit li { font-size: 15.5px; line-height: 1.7; color: #374151; margin-bottom: 8px; }
+        .lp-warn { margin-top: 20px; border-left-color: #A33A2B; }
+        .lp-warn h3 { color: #8A2E22; }
+        .lp-warn-foot { margin: 6px 0 0; font-size: 14px; line-height: 1.65; color: ${colors.gray}; }
         .lp-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
         @media (min-width: 600px) { .lp-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (min-width: 1000px) { .lp-grid { grid-template-columns: repeat(var(--cols), 1fr); } }
@@ -784,14 +923,23 @@ export default function LandingPage({ id, lang, colors, fonts, form, navigate, h
           </div>
         </header>
 
-        {L.note && (
+        {(L.note || L.warn) && (
           <section className="lp-sec alt">
-            <div className="lp-in lp-note">
-              <h3>{tx(L.note.title)}</h3>
-              <ul>{L.note.items.map((it, i) => (
-                <li key={i}>{tx(it)}{it.to && <>{" "}<a {...link(it.to)}>{ko ? "자세히 →" : "Details →"}</a></>}</li>
-              ))}</ul>
-            </div>
+            {L.note && (
+              <div className="lp-in lp-note">
+                <h3>{tx(L.note.title)}</h3>
+                <ul>{L.note.items.map((it, i) => (
+                  <li key={i}>{tx(it)}{it.to && <>{" "}<a {...link(it.to)}>{ko ? "자세히 →" : "Details →"}</a></>}</li>
+                ))}</ul>
+              </div>
+            )}
+            {L.warn && (
+              <div className="lp-in lp-note lp-warn">
+                <h3>{tx(L.warn.title)}</h3>
+                <ul>{L.warn.items.map((it, i) => <li key={i}>{tx(it)}</li>)}</ul>
+                {L.warn.foot && <p className="lp-warn-foot">{tx(L.warn.foot)}</p>}
+              </div>
+            )}
           </section>
         )}
 

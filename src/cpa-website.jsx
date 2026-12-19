@@ -115,7 +115,7 @@ const translations = {
         email: "Email Address",
         phone: "Phone Number",
         service: "Service Interested In",
-        serviceOptions: ["Tax Services", "Bookkeeping & Payroll", "Business Formation & Consulting", "Bilingual CPA Services", "Software & SaaS Sales Tax", "Other"],
+        serviceOptions: ["Tax Services", "Bookkeeping & Payroll", "Business Formation & Consulting", "Bilingual CPA Services", "Software & SaaS Sales Tax", "Foreign Accounts & FBAR", "Other"],
         message: "How can I help?",
         submit: "Send question",
         success: "Thank you. I'll reply within 24 hours."
@@ -228,7 +228,7 @@ const translations = {
         email: "이메일 주소",
         phone: "전화번호",
         service: "관심 서비스",
-        serviceOptions: ["세무 서비스", "장부 관리 & 급여", "법인 설립 & 경영 컨설팅", "이중 언어 CPA 서비스", "소프트웨어·SaaS 판매세", "기타"],
+        serviceOptions: ["세무 서비스", "장부 관리 & 급여", "법인 설립 & 경영 컨설팅", "이중 언어 CPA 서비스", "소프트웨어·SaaS 판매세", "해외 계좌·FBAR", "기타"],
         message: "문의 내용을 입력해 주세요",
         submit: "문의 보내기",
         success: "감사합니다. 24시간 이내에 답변드리겠습니다."
@@ -470,30 +470,10 @@ const serviceDetails = [
     ]
   },
   {
-    id: "svc_10", icon: "🌏", category: "SPECIALTY SERVICES",
-    title: { en: "International Tax", ko: "국제 세무" },
-    tagline: { en: "Foreign accounts, foreign income and filings on both sides of the Pacific.", ko: "해외 계좌, 해외 소득, 한국과 미국 양쪽의 신고까지." },
-    intro: { en: "For people and companies with income, accounts or businesses in both Korea and the US. I handle FBAR and FATCA reporting, foreign tax credits, the US-Korea tax treaty, and the filings that come with owning a foreign company.", ko: "한국과 미국 양쪽에 소득이나 계좌, 회사가 있는 분들의 신고를 맡습니다. FBAR와 FATCA 신고, 외국납부세액공제, 한미 조세조약 적용, 외국 법인을 가진 경우의 신고까지 봅니다." },
-    items: [
-      { en: "FBAR / FATCA Filing", ko: "FBAR / FATCA 신고 — 해외 금융계좌 신고(FinCEN 114) 및 Form 8938. 미신고 시 고액 패널티 방지." },
-      { en: "US-Korea Tax Treaty", ko: "미-한 조세 조약 — 한미 조세조약을 적용해 같은 소득에 두 번 세금을 내지 않도록 하고 원천징수율을 맞춥니다." },
-      { en: "Foreign Corporate Filing", ko: "외국 법인 신고 — Form 5471 (외국 법인), Form 8865 (외국 파트너십), Form 8858 (외국 지점)." },
-      { en: "Non-Resident Tax", ko: "비거주자 세무 — NRA(Non-Resident Alien) 세금 신고, Form 1040-NR 처리." },
-      { en: "Foreign Gifts & Inheritances", ko: "해외 증여·상속 — 해외로부터 받은 증여(Form 3520) 및 상속 신고. 해외 재산 관련 컴플라이언스." },
-      { en: "US Entity Setup for Korean Businesses", ko: "미국 법인 설립 자문 — 한국 기업이 미국에 진출할 때 법인 형태와 세무 구조를 정합니다." }
-    ],
-    process: [
-      { en: "International Tax Assessment", ko: "국제 세무 현황 파악 — 해외 계좌, 외국 법인 소유 여부, 해외 소득 유형 등을 종합 파악합니다." },
-      { en: "Filing Obligation Review", ko: "신고 의무 확인 — FBAR, FATCA, Form 5471 등 각 상황별 신고 의무를 정확히 확인합니다." },
-      { en: "Return Preparation & Filing", ko: "신고서 작성·제출 — 기한 내 정확한 신고서를 작성하고 IRS에 제출합니다." },
-      { en: "Ongoing Compliance", ko: "지속 컴플라이언스 — 매년 변경되는 국제 세법에 맞춰 지속적인 컴플라이언스를 유지합니다." }
-    ],
-    docs: ["Foreign Account Details (Institution & Balance)", "Foreign Corporate Financial Statements", "Korean Tax Returns", "US Tax Returns", "Foreign Income Documentation", "Passport & Visa Information"],
-    faq: [
-      { q: { en: "I missed FBAR filings — what should I do?", ko: "FBAR를 모르고 신고를 못 했는데 어떻게 하나요?" }, a: { en: "The Streamlined Filing Compliance Procedure allows you to voluntarily correct past non-filings with potential penalty reduction. Contact us quickly.", ko: "Streamlined Filing Compliance Procedure를 통해 과거 미신고를 자발적으로 수정할 수 있습니다. 패널티 감면 가능성이 있으므로 빠른 상담을 권합니다." } },
-      { q: { en: "Do I need to report just having a Korean bank account?", ko: "한국에 계좌만 있어도 신고해야 하나요?" }, a: { en: "US residents (citizens, green card holders, tax residents) must file FBAR if combined foreign account balances exceed $10,000 at any point.", ko: "미국 거주자(시민권자·영주권자·세법상 거주자)는 해외 금융계좌 합산 잔액이 $10,000을 초과하면 FBAR 신고 의무가 있습니다." } },
-      { q: { en: "I own shares in a Korean company — do I need to file?", ko: "한국 법인의 지분을 보유하고 있으면 신고해야 하나요?" }, a: { en: "Owning 10%+ of a foreign corporation triggers Form 5471 filing. Failure to file can result in penalties of $10,000+.", ko: "외국 법인 지분 10% 이상 보유 시 Form 5471 신고 의무가 발생합니다. 미신고 시 $10,000 이상의 패널티가 부과될 수 있습니다." } }
-    ]
+    id: "svc_10", goto: "services/foreign-accounts-fbar", // its own page now: /svc_10 redirects there
+    icon: "🌏", category: "SPECIALTY SERVICES",
+    title: { en: "Foreign Accounts & FBAR", ko: "해외 계좌 신고 (FBAR)" },
+    tagline: { en: "Yearly FBAR, and unreported Korean accounts put right.", ko: "매년 FBAR 신고와 신고하지 않은 한국 계좌 정리." }
   },
   {
     id: "svc_11", icon: "₿", category: "SPECIALTY SERVICES",
@@ -643,6 +623,7 @@ FIRM INFO:
 - Industry Specialties: Construction companies (job costing, subcontractor compliance), BBQ franchise & multi-location restaurants (food cost analysis, multi-location accounting)
 - Specialties: Korean-speaking clients, immigrant tax (FBAR/FATCA), multi-state, LLC/S-Corp setup
 - California software & SaaS sales tax advisory: under SB 122, prewritten software including downloads and SaaS is subject to California sales and use tax from January 1, 2027 (page: dkcpala.com/services/california-software-tax)
+- Unreported foreign (Korean) accounts: yearly FBAR and Form 8938; catch-up with late FBARs, Streamlined (domestic 5%, foreign 0%), Forms 3520 and 5471 (page: dkcpala.com/services/foreign-accounts-fbar). The IRS removed its Delinquent FBAR Submission Procedures on July 1, 2026. Streamlined can't be used once the IRS has opened an exam. Willful cases go to a tax attorney; Danny doesn't take them. Never promise penalty relief.
 - Credentials: CPA, MBA, Certified QuickBooks Online ProAdvisor
 - Location: 611 S Catalina St, Ste 216, Los Angeles, CA 90005 (Koreatown)
 - Phone: 213-325-9800 | Email: info.dkcpa@gmail.com | Hours: Mon-Fri 9-6, Sat by appt
@@ -653,7 +634,7 @@ SERVICE PRICING:
 - Bookkeeping: from $299/mo
 - Business Formation: from $599
 - Payroll: from $199/mo
-- FBAR/FATCA: from $199
+- Foreign accounts / FBAR catch-up: fee quoted in writing after a paid first review
 - Tax Planning Session: $299
 
 GOALS: Greet warmly, identify needs, ask relevant questions, provide general info, recommend services, offer to schedule consultation.
@@ -1266,6 +1247,7 @@ export const LEGACY_ROUTES = {
   "restaurant-tax": "industries/korean-bbq-franchise",
   "irs-ftb-letter": "services/irs-ftb-notice-response",
   svc_3: "services/payroll-tax",
+  svc_10: "services/foreign-accounts-fbar",
 };
 // Korean pages live under /ko (/ko, /ko/services, /ko/notices/irs-cp14 …), so search engines index them
 // separately (hreflang). Older ?lang=ko links still open Korean and are moved to the /ko address.
@@ -1643,6 +1625,14 @@ export default function CRAccountancy() {
         <div className="hero2-rings" aria-hidden="true"><span /><span /><span /></div>
         <img className="hero2-sky" src="/hero-skyline.svg" alt="" aria-hidden="true" />
         <div className="hero2-in">
+          <a className="hero2-upd" href={hrefFor("services/foreign-accounts-fbar")} onClick={goTo("services/foreign-accounts-fbar")}>
+            <span className="hero2-upd-k">{lang === "ko" ? "업데이트" : "Update"}</span>
+            <span className="hero2-upd-t">{lang === "ko" ? "해외 계좌 미신고, 정리 방법이 바뀌었습니다" : "Unreported foreign accounts: the IRS options changed"}</span>
+            <span className="hero2-upd-d">{lang === "ko"
+              ? "IRS가 늦은 FBAR 무가산세 절차를 발표 없이 없앴고, IRS 조사가 시작되면 쓸 수 없는 방법도 있습니다."
+              : "The IRS quietly dropped its no-penalty procedure for late FBARs, and some options close once an IRS exam starts."}</span>
+            <span className="hero2-upd-a" aria-hidden="true">→</span>
+          </a>
           <div className="hero2-who">{lang === "ko" ? "Danny Kim, CPA · LA 코리아타운" : "Danny Kim, CPA · Koreatown, Los Angeles"}</div>
           <h1 className="hero2-h1">
             {lang === "ko"
@@ -1718,7 +1708,7 @@ export default function CRAccountancy() {
                 links: [
                   { id: "svc_1", en: "Tax preparation", ko: "세금 신고" },
                   { id: "services/irs-ftb-notice-response", en: "IRS and FTB letters", ko: "IRS·FTB 통지서" },
-                  { id: "svc_10", en: "Foreign accounts (FBAR)", ko: "해외 계좌 신고 (FBAR)" },
+                  { id: "services/foreign-accounts-fbar", en: "Foreign accounts (FBAR)", ko: "해외 계좌 신고 (FBAR)" },
                   { id: "svc_11", en: "Crypto tax", ko: "암호화폐 세금" },
                   { id: "svc_7", en: "Wealth planning", ko: "자산 플래닝" },
                   { id: "svc_8", en: "Estate and legacy planning", ko: "상속 계획" },
@@ -2274,6 +2264,7 @@ export default function CRAccountancy() {
               { p: "industries/korean-bbq-franchise", en: "Korean BBQ & Franchise", ko: "한식 BBQ·프랜차이즈" },
               { p: "services/irs-ftb-notice-response", en: "IRS · FTB Letters", ko: "IRS·FTB 통지서" },
               { p: "services/letter-review", en: "Letter Review", ko: "우편물 검토" },
+              { p: "services/foreign-accounts-fbar", en: "Foreign Accounts & FBAR", ko: "해외 계좌·FBAR" },
               { p: "notices", en: "Notice Guides", ko: "통지서 안내" },
               { p: "services/cdtfa-sales-tax", en: "Sales Tax (CDTFA)", ko: "판매세 (CDTFA)" },
               { p: "services/payroll-tax", en: "Payroll Tax", ko: "급여세 신고" },
@@ -2420,6 +2411,17 @@ export default function CRAccountancy() {
         .hs-note { font-size: 10.5px; color: #9CA3AF; margin-top: 8px; }
         .hs-chip { position: absolute; left: -46px; bottom: -22px; background: ${colors.navy}; color: #fff; border: 1px solid ${colors.lightGold}88; border-radius: 999px; padding: 10px 16px; font-size: 13px; font-weight: 600; box-shadow: 0 14px 30px rgba(0,0,0,.35); }
         .hs-chip b { color: ${colors.lightGold}; }
+        .hero2-upd { display: grid; grid-template-columns: auto 1fr auto; gap: 3px 12px; align-items: center; max-width: 620px; margin: 0 0 30px;
+          padding: 11px 16px 11px 12px; border: 1px solid ${colors.lightGold}66; border-radius: 10px; background: rgba(255,255,255,.06);
+          color: #fff; text-decoration: none; transition: background .2s, border-color .2s; }
+        .hero2-upd:hover { background: rgba(255,255,255,.11); border-color: ${colors.lightGold}; }
+        .hero2-upd:focus-visible { outline: 2px solid ${colors.gold}; outline-offset: 3px; }
+        .hero2-upd-k { grid-row: 1 / span 2; align-self: start; margin-top: 1px; background: ${colors.lightGold}; color: ${colors.darkNavy};
+          font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 4px 8px; border-radius: 4px; white-space: nowrap; }
+        .hero2-upd-t { grid-column: 2; font-size: 15px; font-weight: 700; line-height: 1.4; }
+        .hero2-upd-d { grid-column: 2; font-size: 13.5px; line-height: 1.55; color: #FFFFFFB3; }
+        .hero2-upd-a { grid-column: 3; grid-row: 1 / span 2; color: ${colors.lightGold}; font-size: 18px; font-weight: 700; }
+        .hero2[data-ko="1"] .hero2-upd { word-break: keep-all; }
         .hero2-who { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 1.5px;
           color: ${colors.lightGold}; margin-bottom: 28px; }
         .hero2-who::before { content: ""; width: 32px; height: 1px; background: ${colors.lightGold}; }
@@ -2689,6 +2691,9 @@ export default function CRAccountancy() {
           .hero2 { min-height: auto; padding: 120px 16px 150px; }
           .hero2-sky { height: 120px; }
           .hero2-rings { width: 420px; height: 420px; right: -220px; top: 30%; opacity: .6; }
+          .hero2-upd { margin-bottom: 24px; padding: 10px 12px 10px 10px; gap: 3px 10px; }
+          .hero2-upd-t { font-size: 14px; }
+          .hero2-upd-d { font-size: 12.5px; }
           .hero2-who { font-size: 12px; margin-bottom: 22px; }
           .hero2-sub { margin-bottom: 32px; }
           .hero2-cta { flex-direction: column; align-items: stretch; gap: 16px; }
