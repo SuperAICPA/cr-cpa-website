@@ -120,7 +120,7 @@ export const INDUSTRY_GROUPS = [
         },
       },
       {
-        id: "wholesale", icon: "package", link: "svc_10",
+        id: "wholesale", icon: "package", link: "services/foreign-accounts-fbar",
         name: { en: "Wholesale & Import", ko: "도매·수입 유통" },
         summary: { en: "Freight and duties built into inventory cost, resale certificates on file, and payments to overseas suppliers recorded properly.", ko: "운임과 관세를 재고 원가에 넣고, 재판매 증명서를 챙기고, 해외 공급처 송금을 제대로 기록합니다." },
         points: {
@@ -174,7 +174,7 @@ export const INDUSTRY_GROUPS = [
         },
       },
       {
-        id: "cosmetics", icon: "bottle", link: "svc_10",
+        id: "cosmetics", icon: "bottle", link: "services/foreign-accounts-fbar",
         name: { en: "K-Beauty & Cosmetics", ko: "K-뷰티·화장품 유통" },
         summary: { en: "For brands selling Korean products in the US, wholesale and online: inventory, related-party payments and foreign-owned company filings.", ko: "한국 제품을 미국에서 도매·온라인으로 파는 회사의 재고, 한국 본사와의 거래, 외국인 소유 법인 신고를 봅니다." },
         points: {
