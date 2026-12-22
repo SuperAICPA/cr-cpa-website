@@ -353,7 +353,7 @@ const serviceDetails = [
       { en: "Wage Garnishment Release", ko: "임금 압류 해제 — 임금 압류 해제. 고용주 연락 창구 차단 및 해제 절차 진행." },
       { en: "Bank Levy Release", ko: "은행 계좌 압류 해제 — 압류된 은행 계좌의 해제 절차 진행. 신속한 대응으로 자금 접근성 복구." },
       { en: "Tax Lien Response", ko: "세금 담보(Lien) 해제 — IRS·FTB 세금 담보(Federal/State Tax Lien) 해제 신청과 대응." },
-      { en: "Delinquent Returns", ko: "미신고 연도 정리 — 연체된 세금 신고서 작성 및 제출. IRS Voluntary Disclosure 프로그램 연계." }
+      { en: "Delinquent Returns", ko: "미신고 연도 정리 — 연체된 세금 신고서 작성 및 제출. 고의로 볼 여지가 있으면 세무 변호사와 함께 IRS 자진신고 제도(VDP)를 검토합니다." }
     ],
     process: [
       { en: "Problem Assessment", ko: "문제 파악 — IRS/FTB 통지서, 체납 내역 등을 확인하고 상황을 정확히 파악합니다." },
@@ -623,7 +623,7 @@ FIRM INFO:
 - Industry Specialties: Construction companies (job costing, subcontractor compliance), BBQ franchise & multi-location restaurants (food cost analysis, multi-location accounting)
 - Specialties: Korean-speaking clients, immigrant tax (FBAR/FATCA), multi-state, LLC/S-Corp setup
 - California software & SaaS sales tax advisory: under SB 122, prewritten software including downloads and SaaS is subject to California sales and use tax from January 1, 2027 (page: dkcpala.com/services/california-software-tax)
-- Unreported foreign (Korean) accounts: yearly FBAR and Form 8938; catch-up with late FBARs, Streamlined (domestic 5%, foreign 0%), Forms 3520 and 5471 (page: dkcpala.com/services/foreign-accounts-fbar). The IRS removed its Delinquent FBAR Submission Procedures on July 1, 2026. Streamlined can't be used once the IRS has opened an exam. Willful cases go to a tax attorney; Danny doesn't take them. Never promise penalty relief.
+- Unreported foreign (Korean) accounts: yearly FBAR and Form 8938; catch-up with late FBARs, Streamlined (domestic 5%, foreign 0%), Forms 3520 and 5471 (page: dkcpala.com/services/foreign-accounts-fbar). The IRS removed its Delinquent FBAR Submission Procedures on July 1, 2026. Streamlined can't be used once the IRS has opened an exam, and it was not changed by the IRS's December 11, 2026 announcement. That announcement revised the IRS Voluntary Disclosure Practice (VDP) for applications from March 31, 2027; the VDP is only for willful noncompliance. If it may have been willful, Danny works on it together with a tax attorney. Don't quote penalty percentages; say the details are covered in a consultation. Never promise penalty relief or outcomes.
 - Credentials: CPA, MBA, Certified QuickBooks Online ProAdvisor
 - Location: 611 S Catalina St, Ste 216, Los Angeles, CA 90005 (Koreatown)
 - Phone: 213-325-9800 | Email: info.dkcpa@gmail.com | Hours: Mon-Fri 9-6, Sat by appt
